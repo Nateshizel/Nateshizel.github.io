@@ -1,0 +1,54 @@
+---
+layout: room
+room: build
+permalink: /build/
+title: "The Workshop · Building My Home"
+description: "Nathan's build log: learning construction in Agoura Hills, CA, on the way to building his own home."
+hero_title: "Building<br>My Home"
+lede: >-
+  In September 2023 I moved to Agoura Hills, about an hour north of downtown LA, to learn how to build my own home in the next couple of years. This room is the build log.
+---
+<!-- ================= TRACKER ================= -->
+    <section class="block">
+      <div class="block-head"><h2>Build tracker</h2><span class="count">Updated as I go</span></div>
+      <div class="progress reveal" id="build-progress">
+        <div class="bar"><div class="bar-fill"></div></div>
+        <div class="bar-meta"><span>Ground zero</span><span><span class="bar-pct">0%</span> of the way to move-in</span></div>
+      </div>
+      <!-- EDIT: set each phase's data-status to "done", "active" or "planned".
+           The progress bar above updates itself. -->
+      <ol class="phases reveal" data-phases="#build-progress">
+        <li data-status="active"><span><b>Learn the trades</b><small>Plumbing, water systems, connections, and everything else</small></span></li>
+        <li data-status="planned"><span><b>Land &amp; plans</b><small>Find the lot, draw the plans</small></span></li>
+        <li data-status="planned"><span><b>Permits</b><small>The paperwork part</small></span></li>
+        <li data-status="planned"><span><b>Foundation</b><small>Everything sits on this</small></span></li>
+        <li data-status="planned"><span><b>Framing</b><small>Walls go up</small></span></li>
+        <li data-status="planned"><span><b>Plumbing &amp; electrical</b><small>Where the water-systems practice pays off</small></span></li>
+        <li data-status="planned"><span><b>Finish &amp; move in</b><small>Riley gets the first tour</small></span></li>
+      </ol>
+    </section>
+
+    <!-- ================= LOG ================= -->
+    <!-- Entries come from _posts/ files with "categories: build". Newest first. -->
+    <section class="block" id="log">
+      <div class="block-head"><h2>Build log</h2><span class="count">{{ site.categories.build.size }} entries · newest first</span></div>
+      <ol class="log">
+        {%- for post in site.categories.build %}
+        <li class="reveal">
+          <div class="when">{{ post.date | date: "%B %Y" }}</div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <div class="prose">{{ post.content }}</div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="block">
+      <div class="block-head"><h2>From the job site</h2></div>
+      <div class="gallery">
+        <figure class="reveal"><div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/build-1.jpg' | relative_url }}" data-ph="Job site photo #1" alt="Job site photo"></div></figure>
+        <figure class="reveal"><div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/build-2.jpg' | relative_url }}" data-ph="Job site photo #2" alt="Job site photo"></div></figure>
+        <figure class="reveal"><div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/build-3.jpg' | relative_url }}" data-ph="Tools / your workbench" alt="Tools and workbench"></div></figure>
+      </div>
+    </section>

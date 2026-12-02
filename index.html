@@ -1,35 +1,110 @@
-<!-- TODO 1: Create the HTML Boilerplate -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My 1st Website</title>
-</head>
-<body>
-    <h1>Hi there, I'm Nathan.</h1>
-    <a href="../4.3 HTML Porfolio Project/public/about.html"><img src="../4.3 HTML Porfolio Project/assets/images/IMG_1777.jpeg" height="250"></a>
-    <a href="../4.3 HTML Porfolio Project/public/construction.html"><h2>Construction Projects Agoura Hills, CA</h2></a>
-    
-    
-    <h2>Welcome to my  first webiste! Check out the projects I am working on.</h2>
-    <hr>
-    
-    <h2>Movie Ranking Project:</h2>
-    <a href="../4.3 HTML Porfolio Project/public/movie-ranking.html"><img src="../4.3 HTML Porfolio Project/assets/images/moveilistboi.webp" height ="150" alt=""></a>
-    <hr>
-    <h2>27th Birthday Party Invitation:</h2>
-    <a href="../4.3 HTML Porfolio Project/public/birthday-invite.html"><img src="../4.3 HTML Porfolio Project/assets/images/hbd.jpeg" height ="250" alt=""></a> 
-    <hr>
-    
-    
-</body>
-</html>
+---
+layout: default
+title: Welcome to the House
+description: "Nathan's personal site, built like a house. Walk through rooms for affordable housing, home building, web development, Riley, bamboo, the gym, music, movies, and The Porch Gazette."
+---
+{%- assign rooms = site.data.rooms | sort: "n" -%}
+{%- assign stories = site.categories.gazette -%}
+{%- assign latest_build = site.categories.build.first -%}
 
-<br>
-<a href="../4.3 HTML Porfolio Project/public/about.html">About Me</a>
+<!-- ================= HERO ================= -->
+<section class="home-hero">
+  <div>
+    <div class="kicker">Phoenix native · Agoura Hills, CA</div>
+    <h1>Hello, I’m Nathan.<br>Welcome to the house <span>I’m building.</span></h1>
+    <p>I spent five years in affordable housing helping people find homes. Now I'm learning to build one of my own, and teaching myself to build websites along the way.</p>
+    <p>This site is laid out like that house. Every room is a part of my life: <strong>work</strong>, <strong>my dog Riley</strong>, <strong>the gym</strong>, <strong>music</strong>, <strong>movies</strong>, the bamboo that took over the garden, and a satirical newspaper on the porch.</p>
+    <div class="actions">
+      <a class="btn solid" href="{{ '/housing/' | relative_url }}">Start the tour →</a>
+      <a class="btn" href="#tour">See the floor plan</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <div class="frame"><img src="{{ '/assets/photos/nathan.jpg' | relative_url }}" alt="Nathan smiling in aviator sunglasses" width="900" height="1200" style="object-position: center 30%"></div>
+    <figcaption>Owner, builder, tour guide.</figcaption>
+  </figure>
+</section>
 
-<a href="../4.3 HTML Porfolio Project/public/contact.html">Contact Me</a>
+<!-- ================= NOW ================= -->
+<!-- Edit _data/now.yml to update this note. -->
+<section class="now reveal" aria-labelledby="now-title">
+  <div class="now-head">
+    <h2 id="now-title">Now</h2>
+    <span class="now-date">Note on the fridge · updated {{ site.data.now.updated | date: "%B %-d, %Y" }}</span>
+  </div>
+  <dl class="now-list">
+    {%- for item in site.data.now.items %}
+    <div><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
+    {%- endfor %}
+  </dl>
+</section>
 
+<hr class="rule">
 
+<!-- ================= FLOOR PLAN ================= -->
+<section class="tour" id="tour">
+  <div class="tour-head">
+    <div>
+      <div class="kicker">The floor plan</div>
+      <h2>Pick a room, any room.</h2>
+    </div>
+    <p>Hover to peek inside, click to walk in. Rooms you've visited get a dot, so you'll always know what's left to explore.</p>
+  </div>
+  <div class="tour-grid">
+    <div class="plan-frame" data-plan-info="#plan-info">{% include plan.html current="home" %}</div>
+    <aside class="plan-info" id="plan-info" aria-live="polite">
+      {%- assign first = rooms.first %}
+      <div class="kicker">Suggested first room</div>
+      <div class="info-num">01</div>
+      <h3>{{ first.room }}</h3>
+      <p class="info-title">{{ first.title }}</p>
+      <p>{{ first.blurb }}</p>
+      <a class="btn solid" href="{{ '/housing/' | relative_url }}">Enter {{ first.room }} →</a>
+    </aside>
+  </div>
+</section>
 
+<!-- ================= FRESH OFF THE PORCH ================= -->
+<section class="fresh">
+  <div class="tour-head">
+    <div>
+      <div class="kicker">Fresh off the porch</div>
+      <h2>Latest from the Gazette</h2>
+    </div>
+    <a class="btn" href="{{ '/gazette/' | relative_url }}">Read the paper →</a>
+  </div>
+  <div class="fresh-grid">
+    {%- for s in stories limit: 3 %}
+    <a class="fresh-card reveal" href="{{ s.url | relative_url }}">
+      <span class="kicker">{{ s.tags | join: " · " }}</span>
+      <span class="fresh-title">{{ s.title }}</span>
+      <span class="fresh-meta">{{ s.date | date: "%b %-d" }} · Satire</span>
+    </a>
+    {%- endfor %}
+    {%- if latest_build %}
+    <a class="fresh-card build reveal" href="{{ '/build/' | relative_url }}#log">
+      <span class="kicker">Real news · Build log</span>
+      <span class="fresh-title">{{ latest_build.title }}</span>
+      <span class="fresh-meta">{{ latest_build.date | date: "%B %Y" }} · The Workshop</span>
+    </a>
+    {%- endif %}
+  </div>
+</section>
+
+<!-- ================= DIRECTORY ================= -->
+<section class="rooms-list">
+  <div class="kicker">Every room</div>
+  <h2>The directory</h2>
+  <ol class="room-index">
+    {%- for r in rooms %}
+    <li class="reveal" data-slug="{{ r.slug }}"><a href="{{ r.slug | append: '/' | prepend: '/' | relative_url }}">
+      <span class="ri-num">{{ r.n | prepend: "0" | slice: -2, 2 }}</span>
+      <span class="ri-title">{{ r.title }}</span>
+      <span class="ri-room">{{ r.room }}<i class="seen-dot" title="Visited"></i></span>
+      <span class="ri-arrow" aria-hidden="true">→</span>
+    </a></li>
+    {%- endfor %}
+  </ol>
+</section>
+
+{% include guestbook.html %}

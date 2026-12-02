@@ -1,2 +1,57 @@
-title: Nateshizel's homepage
-description: Bookmark this to keep an eye on my project updates!
+# ==========================================================================
+#  Nathan's House — site settings
+#  GitHub Pages builds the site from this. After editing, push and wait ~1 min.
+# ==========================================================================
+title: Nathan's House
+tagline: Housing, building, coding, and a dog named Riley.
+description: >-
+  Nathan's personal site, built like a house. Walk through rooms for affordable
+  housing, home building, web development, Riley, bamboo, the gym, music,
+  movies, and The Porch Gazette, a satirical neighborhood paper.
+author: Nathan
+email: natekane97@icloud.com
+github_username: Nateshizel
+url: "https://nateshizel.github.io"
+baseurl: ""
+lang: en_US
+timezone: America/Los_Angeles
+
+# Social preview image (shown when the link is shared)
+image: /assets/og-image.png
+logo: /assets/favicon.png
+
+# Posts: _posts/YYYY-MM-DD-title.md
+#   categories: gazette  -> The Porch Gazette (satire)
+#   categories: build    -> The Workshop build log
+permalink: /:categories/:year/:month/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+# Guestbook (giscus, powered by GitHub Discussions). Fill these in to switch it
+# on. See ASSETS.md → "Turning on the guestbook" for the 3-minute setup.
+guestbook:
+  repo: Nateshizel/Nateshizel.github.io
+  repo_id: ""
+  category: Guestbook
+  category_id: ""
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - ASSETS.md
+  - README.md
+  - vendor
+  - .bundle

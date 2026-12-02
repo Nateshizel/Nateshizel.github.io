@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{%- assign r = site.data.rooms | where: "slug", page.room | first -%}
+{%- assign num = r.n | prepend: "0" | slice: -2, 2 -%}
+<section class="room-hero">
+  <div>
+    <div class="kicker">Room {{ num }} · {{ r.room }}</div>
+    <div class="title-row"><h1 class="room-title">{{ page.hero_title | default: r.title }}</h1><div class="num">{{ num }}</div></div>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </div>
+  <div class="minimap-wrap">
+    <div class="plan-frame minimap">{% include plan.html current=page.room %}</div>
+    <div class="minimap-label">You are here · {{ r.room }}</div>
+  </div>
+</section>
+
+{{ content }}
+
+{% include pager.html current=page.room %}

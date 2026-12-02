@@ -1,0 +1,44 @@
+{%- comment -%}
+  The floor plan. Every room on it is a link to that room's page.
+  Usage: {% include plan.html id="home" current="build" %}
+{%- endcomment -%}
+{%- assign rooms = site.data.rooms | sort: "n" -%}
+<svg class="plan" viewBox="0 0 800 580" role="group" aria-label="Floor plan of the house. Each room is a page.">
+  <g class="deco" aria-hidden="true">
+    {%- assign clumps = "690,430|720,455|700,488|738,508|660,505" | split: "|" -%}
+    {%- for c in clumps -%}{%- assign xy = c | split: "," -%}
+    <circle cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="9"></circle><circle cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="3"></circle>
+    {%- endfor %}
+    <path d="M230 445 L255 425 L280 445 V480 H230 Z"></path>
+    <path class="planks" d="M316 430 H464 M316 455 H464 M316 480 H464 M316 505 H464"></path>
+  </g>
+  <g class="rooms">
+    {%- for r in rooms -%}
+    {%- assign x = r.rect[0] -%}{%- assign y = r.rect[1] -%}{%- assign w = r.rect[2] -%}{%- assign h = r.rect[3] -%}
+    {%- assign num = r.n | prepend: "0" | slice: -2, 2 -%}
+    {%- if r.slug == include.current -%}{%- assign cur = true -%}{%- else -%}{%- assign cur = false -%}{%- endif %}
+    <a href="{{ r.slug | append: '/' | prepend: '/' | relative_url }}" class="room{% if cur %} current{% endif %}" data-slug="{{ r.slug }}"
+       aria-label="Room {{ num }}: {{ r.room }}, {{ r.title }}{% if cur %} (you are here){% endif %}">
+      <rect x="{{ x | plus: 3 }}" y="{{ y | plus: 3 }}" width="{{ w | minus: 6 }}" height="{{ h | minus: 6 }}" rx="2"></rect>
+      <text class="num" x="{{ x | plus: 16 }}" y="{{ y | plus: 30 }}">{{ num }}</text>
+      <circle class="check" cx="{{ x | plus: w | minus: 20 }}" cy="{{ y | plus: 22 }}" r="5"></circle>
+      <text class="name" x="{{ x | plus: 16 }}" y="{{ y | plus: h | minus: 38 }}">{{ r.room }}</text>
+      <text class="sub" x="{{ x | plus: 16 }}" y="{{ y | plus: h | minus: 17 }}">{{ r.title }}</text>
+      {%- if cur %}
+      <text class="here" x="{{ x | plus: w | minus: 16 }}" y="{{ y | plus: 30 }}" text-anchor="end">you are here</text>
+      {%- endif %}
+    </a>
+    {%- endfor %}
+  </g>
+  <g class="walls" aria-hidden="true">
+    <path class="iwall" d="M280 40 V95 M280 135 V200 M520 40 V95 M520 135 V200 M40 200 H150 M190 200 H400 M440 200 H630 M670 200 H760 M300 200 V255 M300 295 V360 M540 200 V255 M540 295 V360"></path>
+    <path class="wall" d="M372 360 H40 V40 H760 V360 H408"></path>
+    <path class="door" d="M372 360 L372 396 A36 36 0 0 0 408 360"></path>
+    <rect class="fence" x="40" y="400" width="270" height="140"></rect>
+    <rect class="fence" x="470" y="400" width="290" height="140"></rect>
+    <rect class="deck" x="310" y="372" width="160" height="168"></rect>
+  </g>
+  <a href="{{ '/' | relative_url }}" class="front-door" aria-label="Front door (home page)">
+    <text x="390" y="566" text-anchor="middle">↑ front door</text>
+  </a>
+</svg>
