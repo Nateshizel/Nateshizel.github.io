@@ -1,234 +1,276 @@
 /* ==========================================================================
-   Nathan's House — shared site script
-   Every page loads this. It builds the shared header, room map, pager and
-   footer, and wires up the interactions that connect the pages together.
-   To rename a room or change its blurb, edit the ROOMS list below.
+   Nathan's House — interactive layer
+   The pages are complete HTML without this file. This script adds the extras:
+   tour memory, floor-plan previews, the room picker, the command bar, the
+   light switch, blueprint mode, keyboard walking, Riley, and a few secrets.
+   Room data comes from _data/rooms.yml via the #site-data JSON in the footer.
    ========================================================================== */
 (() => {
   "use strict";
 
-  // ---- The rooms of the house (one page each) ---------------------------
-  // rect = [x, y, width, height] on the floor plan (viewBox 800 x 580)
-  const ROOMS = [
-    { n: 1, slug: "housing",  room: "The Office",         title: "Affordable Housing", kicker: "Professional",
-      blurb: "Five years in real estate, helping locate homes for people experiencing homelessness.", rect: [40, 40, 240, 160] },
-    { n: 2, slug: "build",    room: "The Workshop",       title: "Building My Home",   kicker: "Professional",
-      blurb: "Learning the trades in Agoura Hills so I can build my own house from the ground up.", rect: [40, 200, 260, 160] },
-    { n: 3, slug: "code",     room: "The Studio",         title: "Web Development",    kicker: "Professional",
-      blurb: "Bootcamp projects, the tools I'm learning, and how this site was built.", rect: [280, 40, 240, 160] },
-    { n: 4, slug: "riley",    room: "The Yard",           title: "Riley",              kicker: "Pets",
-      blurb: "My co-pilot from Arizona to California. Professional sniffer, cake destroyer.", rect: [40, 400, 340, 140], outside: true },
-    { n: 5, slug: "outdoors", room: "The Garden",         title: "Bamboo & Outdoors",  kicker: "Hobbies",
-      blurb: "A bamboo project that got out of hand, plus the trails and beaches of SoCal.", rect: [400, 400, 360, 140], outside: true },
-    { n: 6, slug: "sports",   room: "The Gym",            title: "Gym & Game Day",     kicker: "Sports",
-      blurb: "Training, personal records, and the teams I cheer for.", rect: [540, 200, 220, 160] },
-    { n: 7, slug: "music",    room: "The Listening Room", title: "On Repeat",          kicker: "Music",
-      blurb: "The record shelf: artists, albums and songs I keep coming back to.", rect: [520, 40, 240, 160] },
-    { n: 8, slug: "movies",   room: "The Theater",        title: "Movies & Games",     kicker: "Movies",
-      blurb: "My top three films (with strong opinions) and Halo 2 on system link.", rect: [300, 200, 240, 160] },
-  ];
-  const ORDER = [...ROOMS].sort((a, b) => a.n - b.n);
-  const href = r => `${r.slug}.html`;
-
+  const DATA = (() => { try { return JSON.parse(document.getElementById("site-data").textContent); } catch { return { base: "/", rooms: [], posts: [] }; } })();
+  const ROOMS = DATA.rooms.slice().sort((a, b) => a.n - b.n);
   const page = document.body.dataset.room || "home";
   const current = ROOMS.find(r => r.slug === page) || null;
+  const root = document.documentElement;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const go = url => { location.href = url; };
 
   // ---- Safe storage (works even when storage is blocked) ----------------
   const store = {
     get(k, d) { try { const v = localStorage.getItem("nh:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("nh:" + k, JSON.stringify(v)); } catch { /* ignore */ } },
   };
+  const session = {
+    get(k) { try { return sessionStorage.getItem("nh:" + k); } catch { return null; } },
+    set(k, v) { try { sessionStorage.setItem("nh:" + k, v); } catch { /* ignore */ } },
+  };
 
-  // ---- Tour progress -----------------------------------------------------
+  // ---- Toast -------------------------------------------------------------
+  function toast(msg) {
+    $$(".toast").forEach(t => t.remove());
+    const t = document.createElement("div");
+    t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    document.body.appendChild(t);
+    requestAnimationFrame(() => t.classList.add("show"));
+    setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 400); }, 3800);
+  }
+
+  // ---- Tour memory -------------------------------------------------------
   let visited = store.get("visited", []).filter(s => ROOMS.some(r => r.slug === s));
-  let tourJustFinished = false;
   if (current && !visited.includes(current.slug)) {
     visited.push(current.slug);
     store.set("visited", visited);
-    if (visited.length === ROOMS.length) tourJustFinished = true;
+    if (visited.length === ROOMS.length) setTimeout(() => toast("🏠 You've toured the whole house. Thanks for visiting!"), 600);
+  }
+  function paintVisited() {
+    $$(".tour-chip i").forEach(i => i.classList.toggle("on", visited.includes(i.dataset.slug)));
+    $$(".tour-count b").forEach(b => { b.textContent = visited.length; });
+    $$(".tour-chip").forEach(c => c.setAttribute("aria-label", `Tour progress: ${visited.length} of ${ROOMS.length} rooms visited. Open the floor plan.`));
+    $$(".plan .room").forEach(a => a.classList.toggle("seen", visited.includes(a.dataset.slug)));
+    $$(".room-index li[data-slug]").forEach(li => li.classList.toggle("seen", visited.includes(li.dataset.slug)));
   }
 
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const pad = n => String(n).padStart(2, "0");
-
-  // ---- Floor plan (SVG) --------------------------------------------------
-  function planSVG(opts = {}) {
-    const rooms = ROOMS.map(r => {
-      const [x, y, w, h] = r.rect;
-      const isCur = current && current.slug === r.slug;
-      const seen = visited.includes(r.slug);
-      return `
-      <a href="${href(r)}" class="room${isCur ? " current" : ""}${seen ? " seen" : ""}" data-slug="${r.slug}"
-         aria-label="Room ${pad(r.n)}: ${esc(r.room)}, ${esc(r.title)}${isCur ? " (you are here)" : ""}">
-        <rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="2"></rect>
-        <text class="num" x="${x + 16}" y="${y + 30}">${pad(r.n)}</text>
-        ${seen ? `<circle class="check" cx="${x + w - 20}" cy="${y + 22}" r="5"></circle>` : ""}
-        <text class="name" x="${x + 16}" y="${y + h - 38}">${esc(r.room)}</text>
-        <text class="sub" x="${x + 16}" y="${y + h - 17}">${esc(r.title)}</text>
-        ${isCur ? `<text class="here" x="${x + w - 16}" y="${y + h - 17}" text-anchor="end">you are here</text>` : ""}
-      </a>`;
-    }).join("");
-
-    // bamboo clumps in the garden, a doghouse in the yard
-    const bamboo = [[690, 430], [720, 455], [700, 485], [735, 505], [665, 505]]
-      .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="9"></circle><circle cx="${cx}" cy="${cy}" r="3"></circle>`).join("");
-
-    return `
-    <svg class="plan${opts.mini ? " mini" : ""}" viewBox="0 0 800 580" role="group" aria-label="Floor plan of the house — each room is a page">
-      <defs>
-        <pattern id="hatch-${opts.id || "p"}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="8" class="hatch-line"></line>
-        </pattern>
-      </defs>
-      <g class="deco">
-        ${bamboo}
-        <path d="M300 445 L325 425 L350 445 V480 H300 Z"></path>
-        <path d="M390 402 V545" class="walk"></path>
-      </g>
-      <g class="rooms">${rooms}</g>
-      <g class="walls" aria-hidden="true">
-        <path class="iwall" d="M280 40 V95 M280 135 V200 M520 40 V95 M520 135 V200
-                               M40 200 H150 M190 200 H400 M440 200 H630 M670 200 H760
-                               M300 200 V255 M300 295 V360 M540 200 V255 M540 295 V360"></path>
-        <path class="wall" d="M372 360 H40 V40 H760 V360 H408"></path>
-        <path class="door" d="M372 360 L372 396 A36 36 0 0 0 408 360"></path>
-        <rect class="fence" x="40" y="400" width="340" height="140"></rect>
-        <rect class="fence" x="400" y="400" width="360" height="140"></rect>
-      </g>
-      <a href="index.html" class="front-door" aria-label="Front door (home page)">
-        <text x="390" y="568" text-anchor="middle">front door ↑</text>
-      </a>
-    </svg>`;
-  }
-
-  // Make labels readable: on small renderings show only room numbers.
-  function watchPlanSize(svg) {
-    const fit = () => svg.classList.toggle("compact", svg.getBoundingClientRect().width < 520);
-    fit();
-    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(svg);
-  }
-
-  function mountPlans() {
-    document.querySelectorAll("[data-plan]").forEach((host, i) => {
-      host.innerHTML = planSVG({ mini: host.dataset.plan === "mini", id: "p" + i });
-      const svg = host.querySelector("svg");
-      watchPlanSize(svg);
-      const info = host.dataset.info && document.querySelector(host.dataset.info);
-      if (info) wirePlanInfo(svg, info);
+  // ---- Plans: compact labels on small renderings ------------------------
+  function sizePlans() {
+    $$("svg.plan").forEach(svg => {
+      const fit = () => svg.classList.toggle("compact", svg.getBoundingClientRect().width < 520);
+      fit();
+      if ("ResizeObserver" in window) new ResizeObserver(fit).observe(svg);
     });
   }
 
-  // Home page: hovering/focusing a room previews it in the side panel.
-  function wirePlanInfo(svg, panel) {
-    const nextUnseen = ORDER.find(r => !visited.includes(r.slug));
+  // ---- Home: hovering a room previews it in the side panel --------------
+  function planPreview() {
+    const host = $("[data-plan-info]");
+    if (!host) return;
+    const panel = $(host.dataset.planInfo);
+    const nextUnseen = ROOMS.find(r => !visited.includes(r.slug));
     const fill = (r, idle) => {
+      const label = idle
+        ? (visited.length === 0 ? "Suggested first room" : nextUnseen ? "Suggested next room" : "Tour complete. Revisit a favorite")
+        : "Room " + pad(r.n) + " · " + esc(r.kicker);
       panel.innerHTML = `
-        <div class="kicker">${idle ? (nextUnseen ? "Suggested next room" : "Tour complete") : "Room " + pad(r.n) + " · " + esc(r.kicker)}</div>
+        <div class="kicker">${label}</div>
         <div class="info-num">${pad(r.n)}</div>
         <h3>${esc(r.room)}</h3>
         <p class="info-title">${esc(r.title)}</p>
         <p>${esc(r.blurb)}</p>
-        <a class="btn solid" href="${href(r)}">Enter ${esc(r.room)} →</a>
+        <a class="btn solid" href="${r.url}">Enter ${esc(r.room)} →</a>
         ${visited.includes(r.slug) ? `<p class="seen-note">● You've been here</p>` : ""}`;
     };
-    const idle = () => fill(nextUnseen || ORDER[0], true);
+    const idle = () => fill(nextUnseen || ROOMS[0], true);
     idle();
-    svg.querySelectorAll(".room").forEach(a => {
+    $$(".room", host).forEach(a => {
       const r = ROOMS.find(x => x.slug === a.dataset.slug);
       a.addEventListener("mouseenter", () => fill(r));
       a.addEventListener("focus", () => fill(r));
     });
-    svg.addEventListener("mouseleave", idle);
+    $("svg", host).addEventListener("mouseleave", idle);
   }
 
-  // ---- Shared header -----------------------------------------------------
-  function header() {
-    const logo = `<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 38 L22 6 L40 38 Z"/><path d="M14 38 V24 L30 38 V24"/></svg>`;
-    document.body.insertAdjacentHTML("afterbegin", `
-      <a class="skip" href="#main">Skip to content</a>
-      <header class="site-header">
-        <a class="logo" href="index.html" aria-label="Home — the front door">${logo}</a>
-        <nav aria-label="Site">
-          <button class="tour-chip" type="button" data-open-plan aria-label="Tour progress: ${visited.length} of ${ROOMS.length} rooms visited. Open the floor plan.">
-            <span class="dots">${ORDER.map(r => `<i class="${visited.includes(r.slug) ? "on" : ""}${current && current.slug === r.slug ? " cur" : ""}"></i>`).join("")}</span>
-            <span>${visited.length}/${ROOMS.length}</span>
-          </button>
-          <button class="link-btn" type="button" data-open-plan>Rooms</button>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-      <dialog class="plan-dialog" aria-label="Floor plan">
-        <div class="dialog-head">
-          <div><div class="kicker">The house</div><h2>Pick a room</h2></div>
-          <button class="link-btn" type="button" data-close>Close ✕</button>
-        </div>
-        <div class="dialog-body">
-          <div class="plan-frame" data-plan="dialog"></div>
-          <ol class="room-index compact-index">
-            <li><a href="index.html"><span class="ri-num">00</span><span class="ri-title">Front Door</span><span class="ri-room">Home</span></a></li>
-            ${ORDER.map(r => `<li><a href="${href(r)}"${current && current.slug === r.slug ? ' aria-current="page"' : ""}>
-              <span class="ri-num">${pad(r.n)}</span><span class="ri-title">${esc(r.title)}</span><span class="ri-room">${esc(r.room)}</span></a></li>`).join("")}
-          </ol>
-        </div>
-      </dialog>`);
-
-    const dlg = document.querySelector(".plan-dialog");
-    document.querySelectorAll("[data-open-plan]").forEach(b => b.addEventListener("click", () => {
-      if (typeof dlg.showModal === "function") dlg.showModal(); else location.href = "index.html#tour";
-    }));
-    dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
-    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  // ---- Room picker dialog -------------------------------------------------
+  const planDialog = $(".plan-dialog");
+  function openPlan() {
+    if (!planDialog || !planDialog.showModal) return false;
+    closeCmd(); planDialog.showModal(); return true;
+  }
+  function wirePlanDialog() {
+    if (!planDialog) return;
+    $$("[data-open-plan]").forEach(a => a.addEventListener("click", e => { if (openPlan()) e.preventDefault(); }));
+    $("[data-close]", planDialog).addEventListener("click", () => planDialog.close());
+    planDialog.addEventListener("click", e => { if (e.target === planDialog) planDialog.close(); });
   }
 
-  // ---- Pager: previous / next room --------------------------------------
-  function pager() {
-    const host = document.querySelector("[data-pager]");
-    if (!host || !current) return;
-    const i = ORDER.indexOf(current);
-    const prev = ORDER[i - 1], next = ORDER[i + 1];
-    const cell = (r, dir) => r
-      ? `<a class="pager-${dir}" href="${href(r)}" rel="${dir}"><span class="kicker">${dir === "prev" ? "← Previous room" : "Next room →"}</span>
-           <span class="pager-title">${esc(r.room)}</span><span class="pager-sub">${pad(r.n)} · ${esc(r.title)}</span></a>`
-      : `<a class="pager-${dir}" href="index.html"><span class="kicker">${dir === "prev" ? "← Back outside" : "Tour complete →"}</span>
-           <span class="pager-title">The Front Door</span><span class="pager-sub">00 · Home</span></a>`;
-    host.innerHTML = cell(prev, "prev") + cell(next, "next");
+  // ---- Light switch & blueprint mode -----------------------------------------
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => (root.dataset.theme || (systemDark.matches ? "dark" : "light")) === "dark";
+  function paintLights() {
+    root.classList.toggle("lights-off", isDark());
+    $$("[data-light]").forEach(b => {
+      b.setAttribute("aria-pressed", String(!isDark()));
+      b.title = isDark() ? "Turn the lights on (light mode)" : "Turn the lights off (dark mode)";
+    });
+  }
+  function toggleLights() {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next; store.set("theme", next); paintLights();
+    toast(next === "dark" ? "🌙 Lights off." : "💡 Lights on.");
+  }
+  function toggleBlueprint() {
+    const on = root.classList.toggle("blueprint");
+    store.set("blueprint", on);
+    toast(on ? "📐 Blueprint mode on. Turn it off from the command bar ( / )." : "Blueprint mode off.");
   }
 
-  // ---- Shared footer -----------------------------------------------------
-  function footer() {
-    document.body.insertAdjacentHTML("beforeend", `
-      <footer class="site-footer wrap" id="contact">
-        <hr class="rule">
-        <div class="footer-cta">
-          <h2>Come say hello.</h2>
-          <p>Real estate, construction, web projects, or a good movie debate. My door's open.</p>
-          <a class="btn solid" href="mailto:natekane97@icloud.com">Email me</a>
-        </div>
-        <div class="footer-field" aria-hidden="true"><canvas></canvas></div>
-        <div class="footer-row">
-          <nav aria-label="Elsewhere">
-            <a href="mailto:natekane97@icloud.com">Email</a>
-            <a href="https://github.com/Nateshizel">GitHub</a>
-            <a href="index.html">Front door</a>
-          </nav>
-          <div class="signature">Nathan</div>
-        </div>
-        <p class="kbd-hint">Tip: press <kbd>1</kbd>–<kbd>8</kbd> to jump to a room, <kbd>←</kbd> <kbd>→</kbd> to walk through, <kbd>0</kbd> for the front door.</p>
-      </footer>`);
+  // ---- Command bar ---------------------------------------------------------
+  let cmdEl = null, cmdItems = [], cmdSel = 0;
+  function commands() {
+    const stories = DATA.posts.filter(p => p.section === "Gazette");
+    const list = [{ label: "Front door", hint: "Home", keys: "home index", run: () => go(DATA.base) }];
+    ROOMS.forEach(r => list.push({ label: `${pad(r.n)} ${r.room}: ${r.title}`, hint: "Room", keys: r.slug + " " + r.kicker, run: () => go(r.url) }));
+    DATA.posts.forEach(p => list.push({ label: p.title, hint: p.section, keys: p.date, run: () => go(p.url) }));
+    list.push(
+      { label: isDark() ? "Turn the lights on" : "Turn the lights off", hint: "Action", keys: "theme dark light mode switch", run: toggleLights },
+      { label: root.classList.contains("blueprint") ? "Exit blueprint mode" : "Blueprint mode", hint: "Action", keys: "blueprint wireframe drawing", run: toggleBlueprint },
+      { label: "Random Gazette story", hint: "Action", keys: "surprise satire news", run: () => { if (stories.length) go(stories[Math.floor(Math.random() * stories.length)].url); } },
+      { label: "Call Riley", hint: "Action", keys: "dog woof pet", run: () => rileyRun(true) },
+      { label: "Copy my email address", hint: "Action", keys: "contact mail", run: () => copy(DATA.email, "📋 Email copied.") },
+      { label: "Sign the guestbook", hint: "Page", keys: "comment note", run: () => go(DATA.base + "#guestbook") },
+      { label: "Renovations (changelog)", hint: "Page", keys: "history version updates", run: () => go(DATA.base + "renovations/") },
+      { label: "RSS feed", hint: "Page", keys: "subscribe feed", run: () => go(DATA.base + "feed.xml") },
+      { label: "View the source on GitHub", hint: "Link", keys: "code repo", run: () => go(DATA.repo) },
+      { label: "Reset my tour progress", hint: "Action", keys: "clear visited", run: () => { visited = []; store.set("visited", []); paintVisited(); toast("Tour reset. Fresh eyes!"); } },
+    );
+    return list;
+  }
+  function score(item, q) {
+    if (!q) return 1;
+    const hay = (item.label + " " + (item.keys || "") + " " + item.hint).toLowerCase();
+    const at = hay.indexOf(q);
+    const bonus = item.hint === "Room" ? 60 : 0;
+    if (at !== -1) return 200 - Math.min(at, 150) + bonus;
+    let i = 0;
+    for (const ch of hay) { if (ch === q[i]) i++; if (i === q.length) return 10; }
+    return 0;
+  }
+  function buildCmd() {
+    cmdEl = document.createElement("dialog");
+    cmdEl.className = "cmd";
+    cmdEl.setAttribute("aria-label", "Command bar");
+    cmdEl.innerHTML = `
+      <div class="cmd-input-row"><span aria-hidden="true">/</span>
+        <input type="text" placeholder="Go to a room, find a story, flip the lights…" aria-label="Command" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="true" aria-controls="cmd-list"></div>
+      <ul id="cmd-list" role="listbox"></ul>
+      <div class="cmd-foot"><span>↑↓ choose</span><span>↵ go</span><span>esc close</span></div>`;
+    document.body.appendChild(cmdEl);
+    const input = $("input", cmdEl), ul = $("ul", cmdEl);
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      cmdItems = commands().map((c, i) => ({ c, s: score(c, q), i })).filter(x => x.s > 0)
+        .sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 40).map(x => x.c);
+      cmdSel = Math.min(cmdSel, Math.max(0, cmdItems.length - 1));
+      ul.innerHTML = cmdItems.length
+        ? cmdItems.map((c, i) => `<li role="option" id="cmd-${i}" aria-selected="${i === cmdSel}" data-i="${i}"><span class="cmd-label">${esc(c.label)}</span><small>${esc(c.hint)}</small></li>`).join("")
+        : `<li class="cmd-empty">Nothing in the house matches “${esc(input.value)}”.</li>`;
+      input.setAttribute("aria-activedescendant", cmdItems.length ? "cmd-" + cmdSel : "");
+      const sel = $(`[data-i="${cmdSel}"]`, ul);
+      if (sel) sel.scrollIntoView({ block: "nearest" });
+    };
+    const run = i => { const c = cmdItems[i]; if (!c) return; closeCmd(); c.run(); };
+    input.addEventListener("input", () => { cmdSel = 0; render(); });
+    input.addEventListener("keydown", e => {
+      const n = Math.max(1, cmdItems.length);
+      if (e.key === "ArrowDown") { cmdSel = (cmdSel + 1) % n; render(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { cmdSel = (cmdSel - 1 + n) % n; render(); e.preventDefault(); }
+      else if (e.key === "Enter") { run(cmdSel); e.preventDefault(); }
+    });
+    ul.addEventListener("click", e => { const li = e.target.closest("[data-i]"); if (li) run(+li.dataset.i); });
+    ul.addEventListener("mousemove", e => { const li = e.target.closest("[data-i]"); if (li && +li.dataset.i !== cmdSel) { cmdSel = +li.dataset.i; render(); } });
+    cmdEl.addEventListener("click", e => { if (e.target === cmdEl) closeCmd(); });
+    cmdEl._render = render;
+  }
+  function openCmd() {
+    if (!cmdEl) buildCmd();
+    if (planDialog && planDialog.open) planDialog.close();
+    const input = $("input", cmdEl);
+    input.value = ""; cmdSel = 0; cmdEl._render();
+    if (cmdEl.showModal) cmdEl.showModal(); else cmdEl.setAttribute("open", "");
+    input.focus();
+  }
+  function closeCmd() { if (cmdEl && cmdEl.open) cmdEl.close(); }
+
+  // ---- Keyboard ------------------------------------------------------------
+  const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let konami = 0, typed = "";
+  function keyboard() {
+    document.addEventListener("keydown", e => {
+      const typing = !!(e.target.closest && e.target.closest("input, textarea, select, [contenteditable]"));
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) { e.preventDefault(); openCmd(); return; }
+      if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      // Secrets
+      konami = e.key === KONAMI[konami] ? konami + 1 : (e.key === KONAMI[0] ? 1 : 0);
+      if (konami === KONAMI.length) { konami = 0; haloMode(); return; }
+      if (/^[a-z]$/i.test(e.key)) { typed = (typed + e.key.toLowerCase()).slice(-5); if (typed === "riley") { rileyRun(true); return; } }
+
+      if ((cmdEl && cmdEl.open) || (e.target.closest && e.target.closest("video, .giscus-frame"))) return;
+      if (planDialog && planDialog.open && !/^[0-9]$/.test(e.key)) return;
+
+      // Walking the house
+      if (/^[1-9]$/.test(e.key) && ROOMS[+e.key - 1]) go(ROOMS[+e.key - 1].url);
+      else if (e.key === "0") go(DATA.base);
+      else if (current && konami === 0 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+        const i = ROOMS.indexOf(current) + (e.key === "ArrowRight" ? 1 : -1);
+        go(ROOMS[i] ? ROOMS[i].url : DATA.base);
+      }
+    });
+  }
+
+  // ---- Easter eggs ------------------------------------------------------
+  function haloMode() {
+    root.classList.add("halo");
+    toast("🟢 Spartan Riley reporting for duty. Finish the fight.");
+    setTimeout(() => root.classList.remove("halo"), 10000);
+  }
+  function rileyRun(force) {
+    if ((reduceMotion && !force) || $(".riley-run")) return;
+    const b = document.createElement("button");
+    b.className = "riley-run"; b.type = "button"; b.textContent = "🐕";
+    b.setAttribute("aria-label", "Riley is running by. Click to give Riley a pet.");
+    if (reduceMotion) b.style.animationDuration = "20s";
+    b.addEventListener("click", () => {
+      const n = store.get("pets", 0) + 1; store.set("pets", n);
+      toast(`🐾 Riley says hi. That's ${n} pet${n === 1 ? "" : "s"} so far.`);
+      b.remove(); updatePetCount();
+    });
+    b.addEventListener("animationend", () => b.remove());
+    document.body.appendChild(b);
+  }
+  function scheduleRiley() {
+    if (reduceMotion || session.get("riley")) return;
+    setTimeout(() => { if (document.hidden) return; session.set("riley", "1"); rileyRun(); }, 25000);
+  }
+  function consoleArt() {
+    try {
+      console.log("%c\n      /\\\n     /  \\      Nathan's House\n    /____\\     Built with Jekyll, plain CSS and vanilla JS.\n    | [] |     Looking under the hood? I like you.\n    |____|     Try the Konami code, type \"riley\", or press /\n",
+        "font-family: monospace; color: #b8532c");
+    } catch { /* ignore */ }
   }
 
   // ---- Missing-photo placeholders ---------------------------------------
-  // <img src="assets/photos/x.jpg" data-ph="What goes here"> shows a labelled
-  // blueprint-style box until that file exists. Drop the file in and it appears.
   function placeholders() {
-    document.querySelectorAll("img[data-ph]").forEach(img => {
+    $$("img[data-ph]").forEach(img => {
       const swap = () => {
         const d = document.createElement("div");
-        d.className = "ph";
-        d.setAttribute("role", "img");
-        d.setAttribute("aria-label", img.alt || img.dataset.ph);
-        d.innerHTML = `<span class="ph-plus" aria-hidden="true">+</span><span class="ph-label">${esc(img.dataset.ph)}</span><code>${esc(img.getAttribute("src"))}</code>`;
+        d.className = "ph"; d.setAttribute("role", "img"); d.setAttribute("aria-label", img.alt || img.dataset.ph);
+        const path = (img.getAttribute("src") || "").replace(/^.*?\/?(assets\/)/, "$1");
+        d.innerHTML = `<span class="ph-plus" aria-hidden="true">+</span><span class="ph-label">${esc(img.dataset.ph)}</span><code>${esc(path)}</code>`;
         img.replaceWith(d);
       };
       if (img.complete && img.naturalWidth === 0) swap();
@@ -236,17 +278,14 @@
     });
   }
 
-  // ---- Build tracker: progress bar from phase statuses -------------------
+  // ---- Build tracker -------------------------------------------------------
   function phases() {
-    document.querySelectorAll("[data-phases]").forEach(list => {
-      const items = [...list.querySelectorAll("[data-status]")];
-      const score = items.reduce((s, li) => s + ({ done: 1, active: 0.5 }[li.dataset.status] || 0), 0);
-      const pct = Math.round((score / items.length) * 100);
-      const bar = document.querySelector(list.dataset.phases);
-      if (bar) {
-        bar.querySelector(".bar-fill").style.width = pct + "%";
-        bar.querySelector(".bar-pct").textContent = pct + "%";
-      }
+    $$("[data-phases]").forEach(list => {
+      const items = $$("[data-status]", list);
+      const total = items.reduce((s, li) => s + ({ done: 1, active: 0.5 }[li.dataset.status] || 0), 0);
+      const pct = Math.round((total / items.length) * 100);
+      const bar = $(list.dataset.phases);
+      if (bar) { $(".bar-fill", bar).style.width = pct + "%"; $(".bar-pct", bar).textContent = pct + "%"; }
       items.forEach(li => {
         const label = { done: "Done", active: "In progress", planned: "Planned" }[li.dataset.status] || "Planned";
         li.insertAdjacentHTML("beforeend", `<span class="status s-${li.dataset.status}">${label}</span>`);
@@ -254,17 +293,19 @@
     });
   }
 
-  // ---- Riley: pet counter -----------------------------------------------
-  function petButton() {
-    const btn = document.querySelector("[data-pet]");
-    if (!btn) return;
-    const out = document.querySelector("[data-pet-count]");
+  // ---- Riley: pet counter ---------------------------------------------------
+  function updatePetCount() {
+    const out = $("[data-pet-count]");
     if (!out) return;
-    let count = store.get("pets", 0);
-    const show = () => { out.textContent = count === 1 ? "1 pet so far" : `${count} pets so far`; };
-    show();
+    const n = store.get("pets", 0);
+    out.textContent = n === 1 ? "1 pet so far" : `${n} pets so far`;
+  }
+  function petButton() {
+    const btn = $("[data-pet]");
+    if (!btn) return;
+    updatePetCount();
     btn.addEventListener("click", e => {
-      count += 1; store.set("pets", count); show();
+      store.set("pets", store.get("pets", 0) + 1); updatePetCount();
       const heart = document.createElement("span");
       heart.className = "heart"; heart.textContent = "♥";
       const r = btn.getBoundingClientRect();
@@ -275,40 +316,36 @@
     });
   }
 
-  // ---- Toast -------------------------------------------------------------
-  function toast(msg) {
-    const t = document.createElement("div");
-    t.className = "toast"; t.setAttribute("role", "status"); t.innerHTML = msg;
-    document.body.appendChild(t);
-    requestAnimationFrame(() => t.classList.add("show"));
-    setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 400); }, 4200);
+  // ---- Gazette: section filter -------------------------------------------
+  function gazetteFilter() {
+    const btns = $$(".section-btn");
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.toggle("active", x === b));
+      const f = b.dataset.filter;
+      $$(".paper .story").forEach(s => {
+        s.hidden = f !== "all" && !s.dataset.tags.split(" ").includes(f);
+        s.classList.add("in");
+      });
+    }));
   }
 
-  // ---- Keyboard: walk the house -----------------------------------------
-  function keyboard() {
-    document.addEventListener("keydown", e => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target;
-      if (t.closest && t.closest("input, textarea, select, [contenteditable], video")) return;
-      if (document.querySelector(".plan-dialog[open]") && e.key !== "Escape") {
-        if (!/^[0-8]$/.test(e.key)) return;
-      }
-      if (/^[1-8]$/.test(e.key)) location.href = href(ORDER[+e.key - 1]);
-      else if (e.key === "0") location.href = "index.html";
-      else if (current && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-        const i = ORDER.indexOf(current) + (e.key === "ArrowRight" ? 1 : -1);
-        location.href = ORDER[i] ? href(ORDER[i]) : "index.html";
-      }
+  // ---- Copying -------------------------------------------------------------
+  function copy(text, msg) {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(msg), () => prompt("Copy this:", text));
+    else prompt("Copy this:", text);
+  }
+  function copyLink() {
+    $$("[data-copy-link]").forEach(b => {
+      b.hidden = false;
+      b.addEventListener("click", () => copy(location.href.split("#")[0], "🔗 Link copied."));
     });
   }
 
-  // ---- Line field (footer art): marks turn toward the pointer -----------
+  // ---- Line field (footer art) ----------------------------------------------
   function lineField(canvas, spacing) {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, pts = [], mouse = null, visible = true;
-
     function resize() {
       const dpr = window.devicePixelRatio || 1;
       w = canvas.clientWidth; h = canvas.clientHeight;
@@ -316,77 +353,68 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       pts = [];
       const cols = Math.max(2, Math.floor(w / spacing)), rows = Math.max(2, Math.floor(h / spacing));
-      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++)
-        pts.push({ x: (w / cols) * (i + .5), y: (h / rows) * (j + .5), a: 0 });
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) pts.push({ x: (w / cols) * (i + .5), y: (h / rows) * (j + .5), a: 0 });
     }
     function draw(t) {
-      if (visible || reduce) {
+      if (visible || reduceMotion) {
         const color = getComputedStyle(document.body).color;
-        const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent");
+        const accent = getComputedStyle(root).getPropertyValue("--accent");
         ctx.clearRect(0, 0, w, h);
         ctx.lineWidth = 1.2; ctx.lineCap = "round";
         const len = spacing * 0.32;
         for (const p of pts) {
           const target = mouse ? Math.atan2(mouse.y - p.y, mouse.x - p.x)
             : Math.sin(p.x * 0.012 + t * 0.0004) * 1.6 + Math.cos(p.y * 0.015 - t * 0.0003) * 1.2;
-          let d = Math.atan2(Math.sin(target - p.a), Math.cos(target - p.a));
-          p.a += reduce ? d : d * 0.08;
+          const d = Math.atan2(Math.sin(target - p.a), Math.cos(target - p.a));
+          p.a += reduceMotion ? d : d * 0.08;
           ctx.strokeStyle = mouse && Math.hypot(mouse.x - p.x, mouse.y - p.y) < spacing * 2.2 ? accent : color;
           const dx = Math.cos(p.a) * len, dy = Math.sin(p.a) * len;
           ctx.beginPath(); ctx.moveTo(p.x - dx, p.y - dy); ctx.lineTo(p.x + dx, p.y + dy); ctx.stroke();
         }
       }
-      if (!reduce) requestAnimationFrame(draw);
+      if (!reduceMotion) requestAnimationFrame(draw);
     }
     window.addEventListener("pointermove", e => {
       const r = canvas.getBoundingClientRect();
       const inside = e.clientX > r.left - 150 && e.clientX < r.right + 150 && e.clientY > r.top - 150 && e.clientY < r.bottom + 150;
       mouse = inside ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
-      if (reduce) draw(0);
+      if (reduceMotion) draw(0);
     });
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(canvas);
-    window.addEventListener("resize", () => { resize(); if (reduce) draw(0); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(canvas);
+    window.addEventListener("resize", () => { resize(); if (reduceMotion) draw(0); });
     resize();
     requestAnimationFrame(draw);
   }
 
-  // ---- Reveal on scroll --------------------------------------------------
+  // ---- Reveal on scroll -------------------------------------------------------
   function reveal() {
-    const els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      els.forEach(el => el.classList.add("in")); return;
-    }
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach(el => el.classList.add("in")); return; }
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-    }), { rootMargin: "0px 0px -10% 0px" });
+    }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => io.observe(el));
   }
 
-  // ---- Home: room index list built from ROOMS ---------------------------
-  function homeIndex() {
-    const host = document.querySelector("[data-room-index]");
-    if (!host) return;
-    host.innerHTML = ORDER.map(r => `
-      <li class="reveal"><a href="${href(r)}">
-        <span class="ri-num">${pad(r.n)}</span>
-        <span class="ri-title">${esc(r.title)}</span>
-        <span class="ri-room">${esc(r.room)}${visited.includes(r.slug) ? ' <i class="seen-dot" title="Visited"></i>' : ""}</span>
-        <span class="ri-arrow" aria-hidden="true">→</span>
-      </a></li>`).join("");
-  }
-
-  // ---- Boot --------------------------------------------------------------
-  header();
-  homeIndex();
-  pager();
-  footer();
-  mountPlans();
+  // ---- Boot ---------------------------------------------------------------------
+  root.classList.add("js");
+  $$("[data-cmd-open], [data-light]").forEach(b => { b.hidden = false; });
+  $$("[data-cmd-open]").forEach(b => b.addEventListener("click", openCmd));
+  $$("[data-light]").forEach(b => b.addEventListener("click", toggleLights));
+  if (systemDark.addEventListener) systemDark.addEventListener("change", paintLights);
+  paintLights();
+  paintVisited();
+  sizePlans();
+  planPreview();
+  wirePlanDialog();
   placeholders();
   phases();
   petButton();
+  gazetteFilter();
+  copyLink();
   keyboard();
   reveal();
-  lineField(document.querySelector(".footer-field canvas"), 40);
-  if (tourJustFinished) toast("🏠 You've toured the whole house. Thanks for visiting!");
+  lineField($(".footer-field canvas"), 40);
+  scheduleRiley();
+  consoleArt();
 })();

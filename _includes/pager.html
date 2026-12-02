@@ -1,0 +1,24 @@
+{%- comment -%} Previous / next room doors at the bottom of a room page. {%- endcomment -%}
+{%- assign rooms = site.data.rooms | sort: "n" -%}
+{%- assign last = rooms.size | minus: 1 -%}
+{%- for r in rooms -%}{%- if r.slug == include.current -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+<nav class="pager" aria-label="Rooms">
+  {%- if i > 0 -%}
+    {%- assign pi = i | minus: 1 -%}{%- assign p = rooms[pi] -%}
+    <a class="pager-prev" href="{{ p.slug | append: '/' | prepend: '/' | relative_url }}" rel="prev">
+      <span class="kicker">← Previous room</span><span class="pager-title">{{ p.room }}</span>
+      <span class="pager-sub">{{ p.n | prepend: "0" | slice: -2, 2 }} · {{ p.title }}</span></a>
+  {%- else -%}
+    <a class="pager-prev" href="{{ '/' | relative_url }}">
+      <span class="kicker">← Back outside</span><span class="pager-title">The Front Door</span><span class="pager-sub">00 · Home</span></a>
+  {%- endif -%}
+  {%- if i < last -%}
+    {%- assign ni = i | plus: 1 -%}{%- assign nx = rooms[ni] -%}
+    <a class="pager-next" href="{{ nx.slug | append: '/' | prepend: '/' | relative_url }}" rel="next">
+      <span class="kicker">Next room →</span><span class="pager-title">{{ nx.room }}</span>
+      <span class="pager-sub">{{ nx.n | prepend: "0" | slice: -2, 2 }} · {{ nx.title }}</span></a>
+  {%- else -%}
+    <a class="pager-next" href="{{ '/' | relative_url }}">
+      <span class="kicker">Tour complete →</span><span class="pager-title">The Front Door</span><span class="pager-sub">00 · Home</span></a>
+  {%- endif -%}
+</nav>

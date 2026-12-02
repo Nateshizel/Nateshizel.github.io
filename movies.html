@@ -1,29 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Theater · Movies &amp; Games — Nathan</title>
-  <meta name="description" content="Nathan's top three movies and favorite games.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
-</head>
-<body data-room="movies">
-  <main id="main" class="wrap">
-
-    <section class="room-hero">
-      <div>
-        <div class="kicker">Room 08 · The Theater</div>
-        <div class="title-row"><h1 class="room-title">Movies &amp;<br>Games</h1><div class="num">08</div></div>
-        <p class="lede">Lights down, phones away. These are my top three films (strong opinions, held firmly) and the games that still get the system-link cables out.</p>
-      </div>
-      <div class="minimap-wrap"><div class="plan-frame minimap" data-plan="mini"></div><div class="minimap-label">You are here · The Theater</div></div>
-    </section>
-
-    <section class="block">
+---
+layout: room
+room: movies
+permalink: /movies/
+title: "The Theater · Movies & Games"
+description: "Nathan's top three movies and favorite games."
+hero_title: "Movies &amp;<br>Games"
+lede: >-
+  Lights down, phones away. These are my top three films (strong opinions, held firmly) and the games that still get the system-link cables out.
+---
+<section class="block">
       <div class="block-head"><h2>The top three</h2><span class="count">Not up for debate</span></div>
       <div class="ranked">
         <article class="reveal">
@@ -32,7 +17,7 @@
             <h3>The Lord of the Rings: The Fellowship of the Ring</h3>
             <p>The best start to a hero's journey I have ever seen.</p>
           </div>
-          <div class="frame wide"><img src="assets/images/lotrmemegif copy.jpeg" alt="Aragorn meme from The Lord of the Rings"></div>
+          <div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/images/lotrmemegif copy.jpeg' | relative_url }}" alt="Aragorn meme from The Lord of the Rings"></div>
         </article>
         <article class="reveal">
           <div class="rank">2</div>
@@ -40,7 +25,7 @@
             <h3>Star Wars: The Empire Strikes Back</h3>
             <p>My favorite villain gets to win at the end of this one.</p>
           </div>
-          <div class="frame wide"><img src="assets/images/yoda gif copy.webp" alt="Yoda: Do or do not, there is no try"></div>
+          <div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/images/yoda gif copy.webp' | relative_url }}" alt="Yoda: Do or do not, there is no try"></div>
         </article>
         <article class="reveal">
           <div class="rank">3</div>
@@ -48,7 +33,7 @@
             <h3>The Dark Knight</h3>
             <p>Heath Ledger. An all-time great performance.</p>
           </div>
-          <div class="frame wide"><img src="assets/images/jokergif copy.webp" alt="The Joker in front of burning money"></div>
+          <div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/images/jokergif copy.webp' | relative_url }}" alt="The Joker in front of burning money"></div>
         </article>
       </div>
     </section>
@@ -66,7 +51,7 @@
           </ul>
         </div>
         <figure>
-          <div class="frame"><img src="assets/photos/game-night.jpg" data-ph="Game night setup" alt="Game night setup"></div>
+          <div class="frame"><img loading="lazy" decoding="async" src="{{ '/assets/photos/game-night.jpg' | relative_url }}" data-ph="Game night setup" alt="Game night setup"></div>
         </figure>
       </div>
     </section>
@@ -80,8 +65,3 @@
         <li><span class="todo">Movie</span><span class="todo">one-line take</span></li>
       </ul>
     </section>
-
-    <nav class="pager" data-pager aria-label="Rooms"></nav>
-  </main>
-</body>
-</html>

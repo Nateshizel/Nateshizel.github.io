@@ -1,0 +1,28 @@
+---
+layout: default
+title: Renovations
+permalink: /renovations/
+description: "The changelog for Nathan's house: every remodel of this website, from the first bootcamp page onward."
+---
+<!-- Entries come from _data/renovations.yml -->
+<section class="room-hero single">
+  <div>
+    <div class="kicker">Permits on file</div>
+    <div class="title-row"><h1 class="room-title">Renovations</h1><div class="num">v{{ site.data.renovations.size }}</div></div>
+    <p class="lede">Every house gets remodeled. This is the changelog for this one: what changed, and when. The code is all <a href="https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io">on GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="block">
+  <ol class="log">
+    {%- for r in site.data.renovations %}
+    <li class="reveal">
+      <div class="when">{{ r.version }} · {{ r.date | date: "%B %-d, %Y" }}</div>
+      <h3>{{ r.title }}</h3>
+      <ul class="bullets">
+        {%- for n in r.notes %}<li>{{ n }}</li>{%- endfor %}
+      </ul>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>

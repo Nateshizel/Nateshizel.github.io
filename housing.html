@@ -1,29 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Office · Affordable Housing — Nathan</title>
-  <meta name="description" content="Nathan's five years in real estate and affordable housing, including a $5M State of Arizona initiative with HOM Inc.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
-</head>
-<body data-room="housing">
-  <main id="main" class="wrap">
-
-    <section class="room-hero">
-      <div>
-        <div class="kicker">Room 01 · The Office</div>
-        <div class="title-row"><h1 class="room-title">Affordable<br>Housing</h1><div class="num">01</div></div>
-        <p class="lede">Before I picked up a hammer, I spent five years as a real estate professional in Phoenix working in the affordable housing sector, finding homes for people who needed them most.</p>
-      </div>
-      <div class="minimap-wrap"><div class="plan-frame minimap" data-plan="mini"></div><div class="minimap-label">You are here · The Office</div></div>
-    </section>
-
-    <section class="facts reveal" aria-label="Quick facts">
+---
+layout: room
+room: housing
+permalink: /housing/
+title: "The Office · Affordable Housing"
+description: "Nathan's five years in real estate and affordable housing, including a $5M State of Arizona initiative with HOM Inc."
+hero_title: "Affordable<br>Housing"
+lede: >-
+  Before I picked up a hammer, I spent five years as a real estate professional in Phoenix working in the affordable housing sector, finding homes for people who needed them most.
+---
+<section class="facts reveal" aria-label="Quick facts">
       <div class="fact"><b>5 yrs</b><span>in real estate</span></div>
       <div class="fact"><b>$5M</b><span>State of Arizona initiative</span></div>
       <div class="fact"><b>HOM Inc.</b><span>where I worked</span></div>
@@ -46,7 +31,7 @@
           </ul>
         </div>
         <figure>
-          <div class="frame"><img src="assets/photos/work-portrait.jpg" data-ph="A professional photo of you" alt="Nathan at work"></div>
+          <div class="frame"><img loading="lazy" decoding="async" src="{{ '/assets/photos/work-portrait.jpg' | relative_url }}" data-ph="A professional photo of you" alt="Nathan at work"></div>
         </figure>
       </div>
     </section>
@@ -54,19 +39,14 @@
     <section class="block">
       <div class="split flip reveal">
         <figure>
-          <div class="frame"><img src="assets/photos/work-property.jpg" data-ph="A property or neighborhood you worked in" alt="A property from Nathan's housing work"></div>
+          <div class="frame"><img loading="lazy" decoding="async" src="{{ '/assets/photos/work-property.jpg' | relative_url }}" data-ph="A property or neighborhood you worked in" alt="A property from Nathan's housing work"></div>
         </figure>
         <div>
           <div class="block-head"><h2>From housing people<br>to building houses</h2></div>
           <p>Housing is the foundation everything else gets built on. That idea followed me to California, where I'm now learning to build a home from the ground up.</p>
-          <p>Next door in <a href="build.html"><strong>The Workshop</strong></a> you can follow the build.</p>
+          <p>Next door in <a href="{{ '/build/' | relative_url }}"><strong>The Workshop</strong></a> you can follow the build.</p>
           <!-- Optional: add your LinkedIn URL and uncomment
           <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn →</a> -->
         </div>
       </div>
     </section>
-
-    <nav class="pager" data-pager aria-label="Rooms"></nav>
-  </main>
-</body>
-</html>

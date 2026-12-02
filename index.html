@@ -1,62 +1,110 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nathan — Welcome to the House</title>
-  <meta name="description" content="Nathan's personal site, built like a house: walk through rooms for his work in affordable housing, home building, web development, his dog Riley, hobbies, sports, music and movies.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
-</head>
-<body data-room="home">
+---
+layout: default
+title: Welcome to the House
+description: "Nathan's personal site, built like a house. Walk through rooms for affordable housing, home building, web development, Riley, bamboo, the gym, music, movies, and The Porch Gazette."
+---
+{%- assign rooms = site.data.rooms | sort: "n" -%}
+{%- assign stories = site.categories.gazette -%}
+{%- assign latest_build = site.categories.build.first -%}
 
-  <main id="main" class="wrap">
+<!-- ================= HERO ================= -->
+<section class="home-hero">
+  <div>
+    <div class="kicker">Phoenix native · Agoura Hills, CA</div>
+    <h1>Hello, I’m Nathan.<br>Welcome to the house <span>I’m building.</span></h1>
+    <p>I spent five years in affordable housing helping people find homes. Now I'm learning to build one of my own, and teaching myself to build websites along the way.</p>
+    <p>This site is laid out like that house. Every room is a part of my life: <strong>work</strong>, <strong>my dog Riley</strong>, <strong>the gym</strong>, <strong>music</strong>, <strong>movies</strong>, the bamboo that took over the garden, and a satirical newspaper on the porch.</p>
+    <div class="actions">
+      <a class="btn solid" href="{{ '/housing/' | relative_url }}">Start the tour →</a>
+      <a class="btn" href="#tour">See the floor plan</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <div class="frame"><img src="{{ '/assets/photos/nathan.jpg' | relative_url }}" alt="Nathan smiling in aviator sunglasses" width="900" height="1200" style="object-position: center 30%"></div>
+    <figcaption>Owner, builder, tour guide.</figcaption>
+  </figure>
+</section>
 
-    <!-- ================= HERO ================= -->
-    <section class="home-hero">
-      <div>
-        <div class="kicker">Phoenix native · Agoura Hills, CA</div>
-        <h1>Hello, I’m Nathan.<br>Welcome to the house <span>I’m building.</span></h1>
-        <p>I spent five years in affordable housing helping people find homes. Now I'm learning to build one of my own, and teaching myself to build websites along the way.</p>
-        <p>This site is laid out like that house. Every room is a part of my life: <strong>work</strong>, <strong>my dog Riley</strong>, <strong>the gym</strong>, <strong>music</strong>, <strong>movies</strong>, and the bamboo that took over the garden.</p>
-        <div class="actions">
-          <a class="btn solid" href="housing.html">Start the tour →</a>
-          <a class="btn" href="#tour">See the floor plan</a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <div class="frame"><img src="assets/images/IMG_1777.jpeg" alt="Nathan smiling in aviator sunglasses" style="object-position: center 30%"></div>
-        <figcaption>Owner, builder, tour guide.</figcaption>
-      </figure>
-    </section>
+<!-- ================= NOW ================= -->
+<!-- Edit _data/now.yml to update this note. -->
+<section class="now reveal" aria-labelledby="now-title">
+  <div class="now-head">
+    <h2 id="now-title">Now</h2>
+    <span class="now-date">Note on the fridge · updated {{ site.data.now.updated | date: "%B %-d, %Y" }}</span>
+  </div>
+  <dl class="now-list">
+    {%- for item in site.data.now.items %}
+    <div><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
+    {%- endfor %}
+  </dl>
+</section>
 
-    <hr class="rule">
+<hr class="rule">
 
-    <!-- ================= FLOOR PLAN ================= -->
-    <section class="tour" id="tour">
-      <div class="tour-head">
-        <div>
-          <div class="kicker">The floor plan</div>
-          <h2>Pick a room, any room.</h2>
-        </div>
-        <p>Hover to peek inside, click to walk in. Rooms you've visited get a dot, so you'll always know what's left to explore.</p>
-      </div>
-      <div class="tour-grid">
-        <div class="plan-frame" data-plan="home" data-info="#plan-info"></div>
-        <aside class="plan-info" id="plan-info" aria-live="polite"></aside>
-      </div>
-    </section>
+<!-- ================= FLOOR PLAN ================= -->
+<section class="tour" id="tour">
+  <div class="tour-head">
+    <div>
+      <div class="kicker">The floor plan</div>
+      <h2>Pick a room, any room.</h2>
+    </div>
+    <p>Hover to peek inside, click to walk in. Rooms you've visited get a dot, so you'll always know what's left to explore.</p>
+  </div>
+  <div class="tour-grid">
+    <div class="plan-frame" data-plan-info="#plan-info">{% include plan.html current="home" %}</div>
+    <aside class="plan-info" id="plan-info" aria-live="polite">
+      {%- assign first = rooms.first %}
+      <div class="kicker">Suggested first room</div>
+      <div class="info-num">01</div>
+      <h3>{{ first.room }}</h3>
+      <p class="info-title">{{ first.title }}</p>
+      <p>{{ first.blurb }}</p>
+      <a class="btn solid" href="{{ '/housing/' | relative_url }}">Enter {{ first.room }} →</a>
+    </aside>
+  </div>
+</section>
 
-    <!-- ================= ROOM LIST ================= -->
-    <section class="rooms-list">
-      <div class="kicker">Every room</div>
-      <h2>The directory</h2>
-      <ol class="room-index" data-room-index></ol>
-    </section>
+<!-- ================= FRESH OFF THE PORCH ================= -->
+<section class="fresh">
+  <div class="tour-head">
+    <div>
+      <div class="kicker">Fresh off the porch</div>
+      <h2>Latest from the Gazette</h2>
+    </div>
+    <a class="btn" href="{{ '/gazette/' | relative_url }}">Read the paper →</a>
+  </div>
+  <div class="fresh-grid">
+    {%- for s in stories limit: 3 %}
+    <a class="fresh-card reveal" href="{{ s.url | relative_url }}">
+      <span class="kicker">{{ s.tags | join: " · " }}</span>
+      <span class="fresh-title">{{ s.title }}</span>
+      <span class="fresh-meta">{{ s.date | date: "%b %-d" }} · Satire</span>
+    </a>
+    {%- endfor %}
+    {%- if latest_build %}
+    <a class="fresh-card build reveal" href="{{ '/build/' | relative_url }}#log">
+      <span class="kicker">Real news · Build log</span>
+      <span class="fresh-title">{{ latest_build.title }}</span>
+      <span class="fresh-meta">{{ latest_build.date | date: "%B %Y" }} · The Workshop</span>
+    </a>
+    {%- endif %}
+  </div>
+</section>
 
-  </main>
-</body>
-</html>
+<!-- ================= DIRECTORY ================= -->
+<section class="rooms-list">
+  <div class="kicker">Every room</div>
+  <h2>The directory</h2>
+  <ol class="room-index">
+    {%- for r in rooms %}
+    <li class="reveal" data-slug="{{ r.slug }}"><a href="{{ r.slug | append: '/' | prepend: '/' | relative_url }}">
+      <span class="ri-num">{{ r.n | prepend: "0" | slice: -2, 2 }}</span>
+      <span class="ri-title">{{ r.title }}</span>
+      <span class="ri-room">{{ r.room }}<i class="seen-dot" title="Visited"></i></span>
+      <span class="ri-arrow" aria-hidden="true">→</span>
+    </a></li>
+    {%- endfor %}
+  </ol>
+</section>
+
+{% include guestbook.html %}

@@ -1,32 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Yard · Riley — Nathan</title>
-  <meta name="description" content="Meet Riley, Nathan's dog and co-pilot from Arizona to California.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
-</head>
-<body data-room="riley">
-  <main id="main" class="wrap">
-
-    <section class="room-hero">
-      <div>
-        <div class="kicker">Room 04 · The Yard</div>
-        <div class="title-row"><h1 class="room-title">Riley,<br>Co-Pilot</h1><div class="num">04</div></div>
-        <p class="lede">Riley made the move from Arizona to California with me, and we've been exploring and getting used to our new home together ever since. Every house needs a yard, and this one is Riley's.</p>
-      </div>
-      <div class="minimap-wrap"><div class="plan-frame minimap" data-plan="mini"></div><div class="minimap-label">You are here · The Yard</div></div>
-    </section>
-
-    <section class="block">
+---
+layout: room
+room: riley
+permalink: /riley/
+title: "The Yard · Riley"
+description: "Meet Riley, Nathan's dog and co-pilot from Arizona to California."
+hero_title: "Riley,<br>Co-Pilot"
+lede: >-
+  Riley made the move from Arizona to California with me, and we've been exploring and getting used to our new home together ever since. Every house needs a yard, and this one is Riley's.
+---
+<section class="block">
       <div class="split flip reveal">
         <figure>
-          <div class="frame"><img src="assets/photos/riley-hero.jpg" data-ph="Riley's best portrait" alt="Riley the dog"></div>
+          <div class="frame"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-hero.jpg' | relative_url }}" data-ph="Riley's best portrait" alt="Riley the dog"></div>
         </figure>
         <div>
           <div class="block-head"><h2>The file on Riley</h2></div>
@@ -49,20 +34,15 @@
     <section class="block">
       <div class="block-head"><h2>Riley's photo album</h2><span class="count">Many more where these came from</span></div>
       <div class="gallery">
-        <figure class="reveal"><div class="frame square"><img src="assets/photos/riley-1.jpg" data-ph="Riley on an adventure" alt="Riley on an adventure"></div></figure>
-        <figure class="reveal"><div class="frame square"><img src="assets/photos/riley-2.jpg" data-ph="Riley being goofy" alt="Riley being goofy"></div></figure>
-        <figure class="reveal"><div class="frame square"><img src="assets/photos/riley-3.jpg" data-ph="Riley asleep" alt="Riley asleep"></div></figure>
-        <figure class="reveal"><div class="frame square"><img src="assets/photos/riley-4.jpg" data-ph="Riley + you" alt="Riley and Nathan"></div></figure>
+        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-1.jpg' | relative_url }}" data-ph="Riley on an adventure" alt="Riley on an adventure"></div></figure>
+        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-2.jpg' | relative_url }}" data-ph="Riley being goofy" alt="Riley being goofy"></div></figure>
+        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-3.jpg' | relative_url }}" data-ph="Riley asleep" alt="Riley asleep"></div></figure>
+        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-4.jpg' | relative_url }}" data-ph="Riley + you" alt="Riley and Nathan"></div></figure>
       </div>
     </section>
 
     <section class="block">
       <div class="callout reveal">
-        <b>Where to find Riley:</b> usually on the trails, or supervising the bamboo out in <a href="outdoors.html">The Garden</a> next door.
+        <b>Where to find Riley:</b> usually on the trails, or supervising the bamboo out in <a href="{{ '/outdoors/' | relative_url }}">The Garden</a> next door.
       </div>
     </section>
-
-    <nav class="pager" data-pager aria-label="Rooms"></nav>
-  </main>
-</body>
-</html>

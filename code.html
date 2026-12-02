@@ -1,52 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Studio · Web Development — Nathan</title>
-  <meta name="description" content="Nathan's web development projects, the tools he's learning, and how this site was built.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
-</head>
-<body data-room="code">
-  <main id="main" class="wrap">
-
-    <section class="room-hero">
-      <div>
-        <div class="kicker">Room 03 · The Studio</div>
-        <div class="title-row"><h1 class="room-title">Web<br>Development</h1><div class="num">03</div></div>
-        <p class="lede">I'm learning full-stack web development through <strong>The Complete Web Development Bootcamp</strong> on Udemy, building real projects as I go. This house is the biggest one yet.</p>
-      </div>
-      <div class="minimap-wrap"><div class="plan-frame minimap" data-plan="mini"></div><div class="minimap-label">You are here · The Studio</div></div>
-    </section>
-
-    <!-- ================= PROJECTS ================= -->
+---
+layout: room
+room: code
+permalink: /code/
+title: "The Studio · Web Development"
+description: "Nathan's web development projects, the tools he's learning, and how this site was built."
+hero_title: "Web<br>Development"
+lede: >-
+  I'm learning full-stack web development through <strong>The Complete Web Development Bootcamp</strong> on Udemy, building real projects as I go. This house is the biggest one yet.
+---
+<!-- ================= PROJECTS ================= -->
     <section class="block">
       <div class="block-head"><h2>Projects</h2><span class="count">4 so far</span></div>
       <div class="cards">
-        <a class="card reveal" href="index.html">
-          <div class="frame wide"><img src="assets/photos/project-house.png" data-ph="Screenshot of this site's home page" alt="Screenshot of this website"></div>
+        <a class="card reveal" href="{{ '/' | relative_url }}">
+          <div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/project-house.png' | relative_url }}" data-ph="Screenshot of this site's home page" alt="Screenshot of this website"></div>
           <div class="tag">Current · HTML, CSS, JS</div>
           <h3>This house</h3>
           <p>A personal site laid out as a floor plan, with rooms, a tour tracker and keyboard shortcuts.</p>
         </a>
-        <a class="card reveal" href="public/movie-ranking.html">
-          <div class="frame wide"><img src="assets/images/moveilistboi.webp" alt="Movie ranking project preview"></div>
+        <a class="card reveal" href="{{ '/public/movie-ranking.html' | relative_url }}">
+          <div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/images/moveilistboi.webp' | relative_url }}" alt="Movie ranking project preview"></div>
           <div class="tag">First project · HTML</div>
           <h3>Movie ranking</h3>
           <p>My very first web page: my top three movies, with GIFs.</p>
         </a>
-        <a class="card reveal" href="public/birthday-invite.html">
-          <div class="frame wide"><img src="assets/images/hbd.jpeg" alt="Birthday invite project preview"></div>
+        <a class="card reveal" href="{{ '/public/birthday-invite.html' | relative_url }}">
+          <div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/images/hbd.jpeg' | relative_url }}" alt="Birthday invite project preview"></div>
           <div class="tag">HTML</div>
           <h3>Birthday invite</h3>
           <p>A party page for my 27th. Bring good energy and Halo 2.</p>
         </a>
-        <a class="card reveal" href="public/construction.html">
-          <div class="frame wide"><img src="assets/photos/project-construction.png" data-ph="Screenshot of the first construction page" alt="First construction journal page"></div>
+        <a class="card reveal" href="{{ '/public/construction.html' | relative_url }}">
+          <div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/project-construction.png' | relative_url }}" data-ph="Screenshot of the first construction page" alt="First construction journal page"></div>
           <div class="tag">HTML · video</div>
           <h3>Construction journal v1</h3>
           <p>The first version of the build log, before it moved into The Workshop.</p>
@@ -69,7 +54,7 @@
           </ul>
         </div>
         <figure>
-          <div class="frame"><img src="assets/photos/workspace.jpg" data-ph="Your desk / coding setup" alt="Nathan's coding setup"></div>
+          <div class="frame"><img loading="lazy" decoding="async" src="{{ '/assets/photos/workspace.jpg' | relative_url }}" data-ph="Your desk / coding setup" alt="Nathan's coding setup"></div>
         </figure>
       </div>
     </section>
@@ -78,15 +63,12 @@
     <section class="block">
       <div class="block-head"><h2>How this house is built</h2></div>
       <div class="cards">
-        <div class="card reveal"><h3>One blueprint</h3><p>Every room is defined once in <code>js/site.js</code>. The floor plan, the menus, the next/previous doors and the tour tracker all come from that list.</p></div>
-        <div class="card reveal"><h3>Tour memory</h3><p>Your browser remembers which rooms you've visited. Look for the dots in the header and on the plan.</p></div>
-        <div class="card reveal"><h3>Keyboard walking</h3><p>Press <kbd>1</kbd>–<kbd>8</kbd> to jump rooms and <kbd>←</kbd> <kbd>→</kbd> to walk through in order.</p></div>
-        <div class="card reveal"><h3>Smooth doors</h3><p>Pages fade between each other with the View Transitions API, so it feels like walking through one house.</p></div>
+        <div class="card reveal"><h3>Jekyll foundation</h3><p>GitHub Pages builds the site with Jekyll. Gazette stories and build-log entries are plain Markdown files in <code>_posts/</code>, so writing a post never means touching HTML.</p></div>
+        <div class="card reveal"><h3>One blueprint</h3><p>Every room is defined once in <code>_data/rooms.yml</code>. The floor plan, menus, doors between rooms and the command bar all read from it.</p></div>
+        <div class="card reveal"><h3>Command bar</h3><p>Press <kbd>/</kbd> anywhere to jump to a room, find a story, flip the lights, or switch on blueprint mode.</p></div>
+        <div class="card reveal"><h3>Tour memory</h3><p>Your browser remembers which rooms you've visited (look for the dots), and pages fade into each other with the View Transitions API.</p></div>
+        <div class="card reveal"><h3>Works without JavaScript</h3><p>Every page, menu and link is real HTML. The interactive extras are layered on top.</p></div>
+        <div class="card reveal"><h3>Easter eggs</h3><p>There are a few. I'm not saying where. Developers might want to open the browser console.</p></div>
       </div>
       <p style="margin-top:28px"><a class="btn" href="https://github.com/Nateshizel/Nateshizel.github.io">View the code on GitHub →</a></p>
     </section>
-
-    <nav class="pager" data-pager aria-label="Rooms"></nav>
-  </main>
-</body>
-</html>

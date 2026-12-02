@@ -1,29 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Workshop · Building My Home — Nathan</title>
-  <meta name="description" content="Nathan's build log: learning construction in Agoura Hills, CA, on the way to building his own home.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
-</head>
-<body data-room="build">
-  <main id="main" class="wrap">
-
-    <section class="room-hero">
-      <div>
-        <div class="kicker">Room 02 · The Workshop</div>
-        <div class="title-row"><h1 class="room-title">Building<br>My Home</h1><div class="num">02</div></div>
-        <p class="lede">In September 2023 I moved to Agoura Hills, about an hour north of downtown LA, to learn how to build my own home in the next couple of years. This room is the build log.</p>
-      </div>
-      <div class="minimap-wrap"><div class="plan-frame minimap" data-plan="mini"></div><div class="minimap-label">You are here · The Workshop</div></div>
-    </section>
-
-    <!-- ================= TRACKER ================= -->
+---
+layout: room
+room: build
+permalink: /build/
+title: "The Workshop · Building My Home"
+description: "Nathan's build log: learning construction in Agoura Hills, CA, on the way to building his own home."
+hero_title: "Building<br>My Home"
+lede: >-
+  In September 2023 I moved to Agoura Hills, about an hour north of downtown LA, to learn how to build my own home in the next couple of years. This room is the build log.
+---
+<!-- ================= TRACKER ================= -->
     <section class="block">
       <div class="block-head"><h2>Build tracker</h2><span class="count">Updated as I go</span></div>
       <div class="progress reveal" id="build-progress">
@@ -44,24 +29,17 @@
     </section>
 
     <!-- ================= LOG ================= -->
-    <section class="block">
-      <div class="block-head"><h2>Build log</h2><span class="count">Newest first</span></div>
-      <!-- EDIT: add a new <li> at the top for each new entry -->
+    <!-- Entries come from _posts/ files with "categories: build". Newest first. -->
+    <section class="block" id="log">
+      <div class="block-head"><h2>Build log</h2><span class="count">{{ site.categories.build.size }} entries · newest first</span></div>
       <ol class="log">
+        {%- for post in site.categories.build %}
         <li class="reveal">
-          <div class="when todo">Date</div>
-          <h3>Water systems</h3>
-          <p>Connections and the different kinds of pipe and connectors: how water gets into a house, and how all the pieces join up.</p>
-          <div class="frame video">
-            <video src="constructionVideosDriver/watersystem1.TS.mp4#t=1" controls preload="metadata" playsinline></video>
-          </div>
-          <figcaption>Water system connections, filmed on the job.</figcaption>
+          <div class="when">{{ post.date | date: "%B %Y" }}</div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <div class="prose">{{ post.content }}</div>
         </li>
-        <li class="reveal">
-          <div class="when">September 2023</div>
-          <h3>Moved to Agoura Hills</h3>
-          <p>Riley and I packed up Phoenix and headed for California to learn how a house actually comes together, one pipe at a time.</p>
-        </li>
+        {%- endfor %}
       </ol>
     </section>
 
@@ -69,13 +47,8 @@
     <section class="block">
       <div class="block-head"><h2>From the job site</h2></div>
       <div class="gallery">
-        <figure class="reveal"><div class="frame wide"><img src="assets/photos/build-1.jpg" data-ph="Job site photo #1" alt="Job site photo"></div></figure>
-        <figure class="reveal"><div class="frame wide"><img src="assets/photos/build-2.jpg" data-ph="Job site photo #2" alt="Job site photo"></div></figure>
-        <figure class="reveal"><div class="frame wide"><img src="assets/photos/build-3.jpg" data-ph="Tools / your workbench" alt="Tools and workbench"></div></figure>
+        <figure class="reveal"><div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/build-1.jpg' | relative_url }}" data-ph="Job site photo #1" alt="Job site photo"></div></figure>
+        <figure class="reveal"><div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/build-2.jpg' | relative_url }}" data-ph="Job site photo #2" alt="Job site photo"></div></figure>
+        <figure class="reveal"><div class="frame wide"><img loading="lazy" decoding="async" src="{{ '/assets/photos/build-3.jpg' | relative_url }}" data-ph="Tools / your workbench" alt="Tools and workbench"></div></figure>
       </div>
     </section>
-
-    <nav class="pager" data-pager aria-label="Rooms"></nav>
-  </main>
-</body>
-</html>
