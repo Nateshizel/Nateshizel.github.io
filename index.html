@@ -3,366 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nathan — Personal Site</title>
-  <meta name="description" content="Nathan — real estate pro, builder-in-training, web developer, dog dad, and Phoenix native living in Agoura Hills, CA.">
+  <title>Nathan — Welcome to the House</title>
+  <meta name="description" content="Nathan's personal site, built like a house: walk through rooms for his work in affordable housing, home building, web development, his dog Riley, hobbies, sports, music and movies.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f4f1ec;
-      --surface: #fbfaf7;
-      --text: #201e1b;
-      --muted: #5f5a52;
-      --line: #201e1b;
-      --accent: #b8532c;
-      --tile: #e9e4db;
-      --shadow: 0 24px 50px -18px rgba(32, 30, 27, .28);
-      --serif: "Fraunces", "Times New Roman", serif;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #161513;
-        --surface: #201f1c;
-        --text: #eeeae3;
-        --muted: #a39d93;
-        --line: #eeeae3;
-        --accent: #e07a4f;
-        --tile: #2a2825;
-        --shadow: 0 24px 50px -18px rgba(0, 0, 0, .7);
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 15px/1.75 var(--mono);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; }
-    h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
-    p { margin: 0 0 1.2em; }
-    strong { font-weight: 600; }
-
-    .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
-
-    /* ---------- Header ---------- */
-    .site-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 28px clamp(20px, 3vw, 40px);
-    }
-    .logo { display: inline-flex; width: 44px; height: 44px; color: var(--text); }
-    .logo svg { width: 100%; height: 100%; }
-    .site-header nav { display: flex; gap: clamp(16px, 3vw, 34px); }
-    .site-header nav a { text-decoration: none; font-weight: 600; font-size: 15px; }
-    .site-header nav a:hover { color: var(--accent); }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center;
-      padding: clamp(30px, 6vw, 70px) 0 clamp(50px, 8vw, 90px);
-    }
-    .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.3rem); line-height: 1.04; margin-bottom: 36px; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { max-width: 46ch; font-size: 15.5px; }
-    .field { width: 100%; aspect-ratio: 1; max-width: 340px; justify-self: end; }
-    .field canvas { width: 100%; height: 100%; display: block; }
-    .rule { border: 0; border-top: 1px solid var(--line); margin: 0; opacity: .85; }
-
-    /* ---------- Chapters ---------- */
-    .chapter {
-      display: grid; grid-template-columns: 1fr 300px; gap: clamp(40px, 8vw, 110px);
-      align-items: center; padding: clamp(60px, 9vw, 120px) 0;
-    }
-    .chapter:nth-of-type(even) { grid-template-columns: 300px 1fr; }
-    .chapter:nth-of-type(even) .media { order: -1; }
-
-    .title-row {
-      display: grid; grid-template-columns: 1fr 110px;
-      border-bottom: 1px solid var(--line); margin-bottom: 26px;
-    }
-    .title-row h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.08; padding: 0 20px 22px 0; }
-    .title-row .num {
-      border-left: 1px solid var(--line); display: grid; place-items: center;
-      font-size: 14px; letter-spacing: .05em;
-    }
-    .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin-bottom: 14px; }
-    .chapter p { color: var(--muted); max-width: 52ch; }
-    .details { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-    .details li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px dashed color-mix(in srgb, var(--line) 25%, transparent); }
-    .details li:last-child { border-bottom: 0; }
-    .details span:last-child { color: var(--muted); text-align: right; }
-    .todo { color: var(--muted); font-style: italic; }
-    .links a { display: inline-block; margin: 6px 18px 0 0; font-weight: 600; text-underline-offset: 4px; }
-    .links a:hover { color: var(--accent); }
-
-    /* Media "frames" — tall rounded cards like a device screen */
-    .media {
-      position: relative; aspect-ratio: 9 / 16; width: 100%;
-      background: var(--surface); border-radius: 34px; overflow: hidden;
-      box-shadow: var(--shadow); border: 6px solid var(--surface);
-    }
-    .media img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
-    .media .tile {
-      height: 100%; border-radius: 28px; background: var(--tile);
-      display: grid; place-items: center; align-content: center; gap: 14px; text-align: center; padding: 24px;
-    }
-    .media .tile .big { font-size: 5.5rem; line-height: 1; }
-    .media .tile small { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
-    .media.stack { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface); }
-    .media.stack img { border-radius: 22px; height: 100%; min-height: 0; }
-    .media .pet-fallback { position: absolute; inset: 0; z-index: -1; }
-
-    /* ---------- Footer ---------- */
-    footer { padding: clamp(60px, 10vw, 120px) 0 50px; }
-    .footer-field { height: clamp(220px, 34vw, 420px); margin-bottom: 50px; }
-    .footer-field canvas { width: 100%; height: 100%; display: block; }
-    .footer-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-    .footer-row nav { display: flex; gap: 26px; font-size: 14px; }
-    .footer-row nav a { text-decoration: none; }
-    .footer-row nav a:hover { color: var(--accent); }
-    .signature { font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; }
-
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; }
-      .field { max-width: 240px; justify-self: start; order: -1; }
-      .chapter, .chapter:nth-of-type(even) { grid-template-columns: 1fr; gap: 40px; }
-      .chapter .media, .chapter:nth-of-type(even) .media { order: 0; max-width: 280px; }
-      .title-row { grid-template-columns: 1fr 70px; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
-<body>
+<body data-room="home">
 
-  <header class="site-header">
-    <a class="logo" href="#top" aria-label="Home">
-      <!-- Monogram: an "N" drawn as a house roof line -->
-      <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M4 38 L22 6 L40 38 Z"/>
-        <path d="M14 38 V24 L30 38 V24"/>
-      </svg>
-    </a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#life">Life</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main class="wrap" id="top">
+  <main id="main" class="wrap">
 
     <!-- ================= HERO ================= -->
-    <section class="hero">
+    <section class="home-hero">
       <div>
-        <h1>Hello, I’m Nathan.<br>I house, build &amp; <span>code.</span></h1>
-        <p>A 4th-generation Phoenix native now in Agoura Hills, CA, with five years in affordable housing, a home build in progress, and a growing love for web development.</p>
-        <p>I care about <strong>hard work</strong>, <strong>community</strong>, and <strong>getting outside</strong>. Usually with my dog Riley in tow.</p>
-      </div>
-      <div class="field" aria-hidden="true"><canvas id="heroField"></canvas></div>
-    </section>
-
-    <hr class="rule" id="work">
-
-    <!-- ================= 01 REAL ESTATE ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Professional</div>
-        <div class="title-row"><h2>Affordable<br>Housing</h2><div class="num">01</div></div>
-        <p>Five years as a real estate professional in Phoenix. At HOM Inc. I was part of a $5 million State of Arizona initiative locating unit availability for housing participants experiencing homelessness.</p>
-        <ul class="details">
-          <li><span>Company</span><span>HOM Inc.</span></li>
-          <li><span>Initiative</span><span>$5M · State of Arizona</span></li>
-          <li><span>Where</span><span>Phoenix, AZ</span></li>
-        </ul>
-      </div>
-      <div class="media"><div class="tile"><div class="big">🏘️</div><small>Phoenix, AZ</small></div></div>
-    </article>
-
-    <!-- ================= 02 CONSTRUCTION ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Professional</div>
-        <div class="title-row"><h2>Building<br>My Home</h2><div class="num">02</div></div>
-        <p>In September 2023 I moved to Agoura Hills, about an hour north of downtown LA, to learn how to build my own home from the ground up. I'm documenting the process as I go, starting with water systems, pipe types and connections.</p>
-        <div class="links"><a href="public/construction.html">Construction journal →</a></div>
-      </div>
-      <div class="media"><div class="tile"><div class="big">🏗️</div><small>Agoura Hills, CA</small></div></div>
-    </article>
-
-    <!-- ================= 03 WEB DEV ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Professional</div>
-        <div class="title-row"><h2>Web<br>Development</h2><div class="num">03</div></div>
-        <p>Working through a full-stack web development bootcamp and building as I learn. This site is one of the projects. Here are a few earlier ones:</p>
-        <div class="links">
-          <a href="public/movie-ranking.html">Movie ranking →</a>
-          <a href="public/birthday-invite.html">Birthday invite →</a>
+        <div class="kicker">Phoenix native · Agoura Hills, CA</div>
+        <h1>Hello, I’m Nathan.<br>Welcome to the house <span>I’m building.</span></h1>
+        <p>I spent five years in affordable housing helping people find homes. Now I'm learning to build one of my own, and teaching myself to build websites along the way.</p>
+        <p>This site is laid out like that house. Every room is a part of my life: <strong>work</strong>, <strong>my dog Riley</strong>, <strong>the gym</strong>, <strong>music</strong>, <strong>movies</strong>, and the bamboo that took over the garden.</p>
+        <div class="actions">
+          <a class="btn solid" href="housing.html">Start the tour →</a>
+          <a class="btn" href="#tour">See the floor plan</a>
         </div>
       </div>
-      <div class="media stack">
-        <img src="assets/images/moveilistboi.webp" alt="Movie ranking project preview">
-        <img src="assets/images/hbd.jpeg" alt="Birthday invite project preview">
-        <img src="assets/images/movie-ranking.png" alt="Movie ranking page screenshot">
-      </div>
-    </article>
+      <figure class="portrait">
+        <div class="frame"><img src="assets/images/IMG_1777.jpeg" alt="Nathan smiling in aviator sunglasses" style="object-position: center 30%"></div>
+        <figcaption>Owner, builder, tour guide.</figcaption>
+      </figure>
+    </section>
 
-    <hr class="rule" id="life">
+    <hr class="rule">
 
-    <!-- ================= 04 RILEY ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Pets</div>
-        <div class="title-row"><h2>Riley,<br>Co-Pilot</h2><div class="num">04</div></div>
-        <p>Riley made the move from Arizona to California with me, and we've been exploring our new home together ever since. Specialties: trail walks, sniffing absolutely everything, and making sure no birthday cake survives.</p>
+    <!-- ================= FLOOR PLAN ================= -->
+    <section class="tour" id="tour">
+      <div class="tour-head">
+        <div>
+          <div class="kicker">The floor plan</div>
+          <h2>Pick a room, any room.</h2>
+        </div>
+        <p>Hover to peek inside, click to walk in. Rooms you've visited get a dot, so you'll always know what's left to explore.</p>
       </div>
-      <!-- To add Riley's photo, save it as assets/images/riley.jpg -->
-      <div class="media">
-        <img src="assets/images/riley.jpg" alt="Riley the dog" onerror="this.replaceWith(document.getElementById('rileyTile').content.cloneNode(true))">
-        <template id="rileyTile"><div class="tile"><div class="big">🐶</div><small>Photo coming soon</small></div></template>
+      <div class="tour-grid">
+        <div class="plan-frame" data-plan="home" data-info="#plan-info"></div>
+        <aside class="plan-info" id="plan-info" aria-live="polite"></aside>
       </div>
-    </article>
+    </section>
 
-    <!-- ================= 05 OUTDOORS ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Hobbies</div>
-        <div class="title-row"><h2>Bamboo &amp;<br>The Outdoors</h2><div class="num">05</div></div>
-        <p>In California it's a crime not to be outside. I've started growing bamboo, which has turned into a full-on project. I spend my free time on trails, at beaches and in canyons. When I'm inside, it's probably 4-Xbox system-link Halo 2.</p>
-        <ul class="details">
-          <li><span>🎋 Bamboo</span><span>growing fast</span></li>
-          <li><span>🥾 Hiking</span><span>weekends</span></li>
-          <li><span>🎮 Halo 2</span><span>system link only</span></li>
-        </ul>
-      </div>
-      <div class="media"><img src="assets/images/IMG_1777.jpeg" alt="Nathan smiling in aviator sunglasses" style="object-position: center 30%"></div>
-    </article>
-
-    <!-- ================= 06 SPORTS ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Sports</div>
-        <div class="title-row"><h2>Gym &amp;<br>Game Day</h2><div class="num">06</div></div>
-        <p>Staying active keeps me sharp. Lifting is part of most days, and I'm always up for cheering on my teams.</p>
-        <!-- Edit these with your teams -->
-        <ul class="details">
-          <li><span>🏋️ Lifting</span><span>most days</span></li>
-          <li><span class="todo">Favorite team #1</span><span>league</span></li>
-          <li><span class="todo">Favorite team #2</span><span>league</span></li>
-        </ul>
-      </div>
-      <div class="media"><div class="tile"><div class="big">🏋️</div><small>Stay active</small></div></div>
-    </article>
-
-    <!-- ================= 07 MUSIC ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Music</div>
-        <div class="title-row"><h2>On<br>Repeat</h2><div class="num">07</div></div>
-        <p>The soundtrack to workouts, drives and job sites.</p>
-        <!-- Edit these with your favorite artists / songs -->
-        <ul class="details">
-          <li><span class="todo">Favorite artist #1</span><span>genre</span></li>
-          <li><span class="todo">Favorite artist #2</span><span>genre</span></li>
-          <li><span class="todo">Song on repeat</span><span>artist</span></li>
-        </ul>
-      </div>
-      <div class="media"><div class="tile"><div class="big">🎧</div><small>Now playing</small></div></div>
-    </article>
-
-    <!-- ================= 08 MOVIES ================= -->
-    <article class="chapter">
-      <div>
-        <div class="kicker">Movies</div>
-        <div class="title-row"><h2>Top Three<br>Films</h2><div class="num">08</div></div>
-        <p>Strong opinions, held firmly.</p>
-        <ul class="details">
-          <li><span>1. Fellowship of the Ring</span><span>the best hero's journey start</span></li>
-          <li><span>2. The Empire Strikes Back</span><span>the villain wins</span></li>
-          <li><span>3. The Dark Knight</span><span>Heath Ledger</span></li>
-        </ul>
-      </div>
-      <div class="media stack">
-        <img src="assets/images/lotrmemegif copy.jpeg" alt="Lord of the Rings scene">
-        <img src="assets/images/yoda gif copy.webp" alt="Yoda from The Empire Strikes Back">
-        <img src="assets/images/jokergif copy.webp" alt="The Joker in The Dark Knight">
-      </div>
-    </article>
+    <!-- ================= ROOM LIST ================= -->
+    <section class="rooms-list">
+      <div class="kicker">Every room</div>
+      <h2>The directory</h2>
+      <ol class="room-index" data-room-index></ol>
+    </section>
 
   </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="wrap" id="contact">
-    <hr class="rule" style="margin-bottom: clamp(50px, 8vw, 90px)">
-    <div class="footer-field" aria-hidden="true"><canvas id="footField"></canvas></div>
-    <div class="footer-row">
-      <nav>
-        <a href="mailto:natekane97@icloud.com">Email</a>
-        <a href="https://github.com/Nateshizel">GitHub</a>
-        <a href="public/about.html">About</a>
-      </nav>
-      <div class="signature">Nathan</div>
-    </div>
-  </footer>
-
-  <script>
-    // Grid of short line marks that turn toward the pointer and drift gently otherwise.
-    function lineField(canvas, spacing) {
-      const ctx = canvas.getContext("2d");
-      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let w, h, dpr, pts = [], mouse = null;
-
-      function resize() {
-        dpr = window.devicePixelRatio || 1;
-        w = canvas.clientWidth; h = canvas.clientHeight;
-        canvas.width = w * dpr; canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        pts = [];
-        const cols = Math.max(2, Math.floor(w / spacing)), rows = Math.max(2, Math.floor(h / spacing));
-        const gx = w / cols, gy = h / rows;
-        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-          pts.push({ x: gx * (i + .5), y: gy * (j + .5), a: 0 });
-        }
-      }
-
-      function draw(t) {
-        const color = getComputedStyle(document.body).color;
-        const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent");
-        ctx.clearRect(0, 0, w, h);
-        ctx.lineWidth = 1.2; ctx.lineCap = "round";
-        const len = spacing * 0.32;
-        for (const p of pts) {
-          let target;
-          if (mouse) target = Math.atan2(mouse.y - p.y, mouse.x - p.x);
-          else target = Math.sin(p.x * 0.012 + t * 0.0004) * 1.6 + Math.cos(p.y * 0.015 - t * 0.0003) * 1.2;
-          let d = target - p.a;
-          d = Math.atan2(Math.sin(d), Math.cos(d));
-          p.a += reduce ? d : d * 0.08;
-          const near = mouse && Math.hypot(mouse.x - p.x, mouse.y - p.y) < spacing * 2.2;
-          ctx.strokeStyle = near ? accent : color;
-          const dx = Math.cos(p.a) * len, dy = Math.sin(p.a) * len;
-          ctx.beginPath(); ctx.moveTo(p.x - dx, p.y - dy); ctx.lineTo(p.x + dx, p.y + dy); ctx.stroke();
-        }
-        if (!reduce) requestAnimationFrame(draw);
-      }
-
-      window.addEventListener("pointermove", e => {
-        const r = canvas.getBoundingClientRect();
-        const inside = e.clientX > r.left - 150 && e.clientX < r.right + 150 && e.clientY > r.top - 150 && e.clientY < r.bottom + 150;
-        mouse = inside ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
-      });
-      window.addEventListener("resize", resize);
-      resize();
-      requestAnimationFrame(draw);
-    }
-    lineField(document.getElementById("heroField"), 34);
-    lineField(document.getElementById("footField"), 40);
-  </script>
 </body>
 </html>
