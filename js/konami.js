@@ -4,7 +4,7 @@
 const KEY='nk-blueprint',root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-let pos=0,layer=null,moveH=null;
+let layer=null,moveH=null;
 
 const css=`
 .kn-l{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:0;transition:opacity .6s ease}
@@ -87,27 +87,29 @@ function off(){
 const toggle=()=>root.classList.contains('kn-on')?off():on(true);
 window.konami=toggle;
 
-// Keyboard
+// Keyboard: compare the last 10 keys, so extra presses before the code don't matter
+let buf=[];
+const keyName=e=>{if(e.code==='KeyB')return 'b';if(e.code==='KeyA')return 'a';return e.key&&e.key.length===1?e.key.toLowerCase():e.key};
 addEventListener('keydown',e=>{
   if(e.key==='Escape'&&root.classList.contains('kn-on')&&!document.querySelector('dialog[open]')){off();return}
-  const t=document.activeElement;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
-  const k=e.key.length===1?e.key.toLowerCase():e.key;
-  pos=k===code[pos]?pos+1:(k===code[0]?1:0);
-  if(pos===code.length){pos=0;toggle()}
-});
+  const t=document.activeElement;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  buf.push(keyName(e));if(buf.length>code.length)buf.shift();
+  if(buf.join()===code.join()){buf=[];toggle()}
+},true);
 
-// Touch: swipe ↑ ↑ ↓ ↓ ← → ← →, then tap twice (B, A)
-let sx=0,sy=0,tpos=0,last=0;
-addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY},{passive:true});
-addEventListener('touchend',e=>{
+// Touch: swipe up, up, down, down, left, right, left, right, then tap twice (B, A)
+let sx=0,sy=0,tbuf=[],last=0;
+const want=[...code.slice(0,8),'tap','tap'];
+addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY},{passive:true,capture:true});
+const tend=e=>{
   const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy,now=Date.now();
-  if(now-last>2500)tpos=0;last=now;
-  let g='tap';
-  if(Math.max(Math.abs(dx),Math.abs(dy))>40)g=Math.abs(dx)>Math.abs(dy)?(dx>0?'ArrowRight':'ArrowLeft'):(dy<0?'ArrowUp':'ArrowDown');
-  const want=tpos<8?code[tpos]:'tap';
-  tpos=g===want?tpos+1:(g==='ArrowUp'?1:0);
-  if(tpos===10){tpos=0;toggle()}
-},{passive:true});
+  if(now-last>3000)tbuf=[];last=now;
+  const g=Math.max(Math.abs(dx),Math.abs(dy))<30?'tap':Math.abs(dx)>Math.abs(dy)?(dx>0?'ArrowRight':'ArrowLeft'):(dy<0?'ArrowUp':'ArrowDown');
+  tbuf.push(g);if(tbuf.length>want.length)tbuf.shift();
+  if(tbuf.join()===want.join()){tbuf=[];toggle()}
+};
+addEventListener('touchend',tend,{passive:true,capture:true});
+addEventListener('touchcancel',tend,{passive:true,capture:true});
 
 // Stay on while browsing other pages in the same visit
 try{if(sessionStorage.getItem(KEY)==='1'){document.readyState==='loading'?addEventListener('DOMContentLoaded',()=>on(false)):on(false)}}catch(e){}
