@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nk.css">
+<link rel="stylesheet" href="css/nk.css?v=202612072236">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -164,7 +164,7 @@
   <div class="bar"><button type="button" id="lbPrev">← Prev</button><span class="lbl" id="lbCap"></span><span><button type="button" id="lbNext">Next →</button> <button type="button" id="lbClose">Close</button></span></div>
 </dialog>
 
-<script src="js/nk.js"></script>
+<script src="js/nk.js?v=202612072236"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -193,6 +193,6 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
 }</script>
-<script src="js/konami.js" defer></script>
+<script src="js/konami.js?v=202612072245" defer></script>
 </body>
 </html>
