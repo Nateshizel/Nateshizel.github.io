@@ -70,5 +70,6 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
   const topic=document.querySelector('.topics [aria-pressed=true]').textContent;location.href='mailto:natekane97@icloud.com?subject='+encodeURIComponent(topic+' · from '+$('#nm').value.trim())+'&body='+encodeURIComponent($('#msg').value.trim()+'\n\n'+$('#nm').value.trim()+' · '+$('#em').value.trim())});
 }
 </script>
+<script src="js/konami.js" defer></script>
 </body>
 </html>
