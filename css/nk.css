@@ -402,3 +402,16 @@ a.way:hover{border-color:var(--line2)}
 .ri p{color:var(--muted);margin:0}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 @media (max-width:900px){.case,.cbars,.mapwrap{grid-template-columns:1fr}.mapchips{position:static;margin-top:10px}}
+
+/* HOM at a glance + map counties */
+.glance .gn{display:block;font:600 clamp(1.6rem,3vw,2.2rem)/1.1 var(--sans);letter-spacing:-.02em;margin:10px 0 8px;color:var(--ink)}
+.glance .gn small{font-size:.5em;font-weight:500;color:var(--muted);letter-spacing:0}
+.map .cty,.map .cnames{pointer-events:none}
+.map .cl{fill:none;stroke-width:.6;vector-effect:non-scaling-stroke;stroke-opacity:.45}
+.map .cl-az{stroke:var(--tq)}.map .cl-ca{stroke:var(--sky);stroke-opacity:.25}.map .cl-nc{stroke:var(--peri);stroke-opacity:.3}
+.map .cf{stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:auto;cursor:pointer}
+.map .cf[data-r=ca]{fill:rgba(79,179,255,.45);stroke:var(--sky)}
+.map .cf[data-r=nc]{fill:rgba(139,147,255,.6);stroke:var(--peri)}
+.map .cn{font:500 2.6px var(--mono);fill:rgba(255,255,255,.75);text-anchor:middle;opacity:0;transition:opacity .4s}
+.map .cn.cnf{font-size:3.2px;fill:#fff}
+#usmap[data-z=az] .cn-az,#usmap[data-z=ca] .cn-ca,#usmap[data-z=nc] .cn-nc{opacity:1}

@@ -56,6 +56,7 @@ if(openBtn){
     {t:'Sports and staying active',h:'About me',r:nav('about.html#active')},
     {t:'Building projects',h:'Cool Stuff',r:nav('cool.html#build')},{t:'Flying',h:'Cool Stuff',r:nav('cool.html#fly')},{t:'Exploring',h:'Cool Stuff',r:nav('cool.html#explore')},
     {t:'Open GitHub',h:'Link',r:nav('https://github.com/Nateshizel')},
+    {t:'Blueprint mode (↑↑↓↓←→←→BA)',h:'Secret',r:()=>{if(window.konami)window.konami()}},
     ...(window.cmdExtras||[])];
   let sel=0,shown=items;
   const render=()=>{const v=q.value.trim().toLowerCase();shown=items.filter(x=>(x.t+' '+x.h).toLowerCase().includes(v));sel=Math.min(sel,Math.max(0,shown.length-1));
