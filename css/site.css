@@ -14,9 +14,12 @@
   --grid: rgba(32, 30, 27, .06);
   --shadow: 0 24px 50px -18px rgba(32, 30, 27, .28);
   --paper: #f7f3ea;
-  --serif: "Fraunces", "Times New Roman", serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --blackletter: "UnifrakturMaguntia", "Old English Text MT", "Fraunces", serif;
+  /* Site font: Aptos (Microsoft's default font). Visitors without it get the
+     closest font their device has: Segoe UI on Windows, the system font elsewhere. */
+  --sans: "Aptos", "Aptos Body", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: var(--sans);
+  --blackletter: "UnifrakturMaguntia", "Old English Text MT", serif;
   color-scheme: light;
 }
 /* Dark theme: follows the device, unless the light switch says otherwise */
@@ -40,6 +43,7 @@
   --soft-line: rgba(234, 243, 253, .28); --accent: #ffd166; --tile: #134d88;
   --grid: rgba(234, 243, 253, .09); --shadow: none; --paper: #0e3a66;
   --serif: "IBM Plex Mono", ui-monospace, monospace;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
   color-scheme: dark;
 }
 /* Halo mode (you'll have to find it) */
