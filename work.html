@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nk.css?v=202612072236">
+<link rel="stylesheet" href="css/nk.css?v=202612072310">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -98,44 +98,39 @@
 
   <div class="tl" id="tl">
     <article class="rl rv" id="r-now" data-cat="housing" style="--c:var(--tq)">
-      <div class="when"><b>Current</b>HOM Inc.</div>
+      <div class="when"><b>HOM Inc.</b><span class="loc">Phoenix, AZ</span>Current</div>
       <div><h3>Landlord Support Specialist</h3>
-        <p class="org">HOM Inc. · Phoenix, AZ</p>
         <p class="sum">Supporting the landlords and property owners who partner with HOM's housing programs.</p>
 </div>
     </article>
 
     <article class="rl rv" id="r-hom" data-cat="housing" data-s="2022.08" data-e="2026.95" data-lane="0" data-short="HOM Inc. · 2022 – now" style="--c:var(--tq)">
-      <div class="when"><b>Housing Location Specialist</b>From Feb 2022</div>
-      <div><h3>HOM Inc.</h3>
-        <p class="org">Phoenix and Tucson, AZ</p>
+      <div class="when"><b>HOM Inc.</b><span class="loc">Phoenix and Tucson, AZ</span>From Feb 2022</div>
+      <div><h3>Housing Location Specialist</h3>
         <p class="sum">Recruited landlords into housing assistance programs and matched participants with homes. Over two years, listings that accepted program participants grew by 473%.</p>
         <ul class="wins"><li><b>473%</b> more listings</li><li><b>$5M</b> Threshold program</li><li>Weekly Padmission webinars</li></ul>
         <details><summary>More detail</summary><p>I led community outreach to raise awareness of housing programs, assessed properties for affordable housing, and managed renovations to keep them compliant. I helped direct a team putting $5 million in Maricopa County Threshold funding to work, ran weekly Padmission webinars connecting assistance recipients with listings, and built public-private partnerships along the way.</p></details></div>
     </article>
 
     <article class="rl rv" id="r-dobson" data-cat="land" data-s="2021" data-e="2022.08" data-lane="1" data-short="Compliance" style="--c:var(--sand)">
-      <div class="when"><b>Code Compliance &amp; Engineering Applications</b>Jan 2021 – Feb 2022</div>
-      <div><h3>HOM Inc.</h3>
-        <p class="org">Metro Phoenix, AZ</p>
+      <div class="when"><b>HOM Inc.</b><span class="loc">Metro Phoenix, AZ</span>Jan 2021 – Feb 2022</div>
+      <div><h3>Code Compliance &amp; Engineering Applications</h3>
         <p class="sum">Kept development projects moving between contractors, architects, engineers, owners, government officials and legal teams, and reviewed code exemption and variance requests.</p>
         <ul class="wins"><li>Variance reviews</li><li>Code enforcement policy</li><li>Engineering applications</li></ul>
         <details><summary>More detail</summary><p>I evaluated each exemption and variance request on its own merits and helped shape the code enforcement policies and procedures, so projects stayed compliant and followed best practice.</p></details></div>
     </article>
 
     <article class="rl rv" id="r-urbanity" data-cat="property" data-s="2019.25" data-e="2020.7" data-lane="1" data-short="Urbanity" style="--c:var(--sky)">
-      <div class="when"><b>Assistant Asset Manager / Leasing Coordinator</b>Apr 2019 – Sep 2020</div>
-      <div><h3>Urbanity Properties, LLC</h3>
-        <p class="org">Metro Phoenix, AZ</p>
+      <div class="when"><b>Urbanity Properties, LLC</b><span class="loc">Metro Phoenix, AZ</span>Apr 2019 – Sep 2020</div>
+      <div><h3>Assistant Asset Manager / Leasing Coordinator</h3>
         <p class="sum">Ran day-to-day operations for a 250-unit multifamily portfolio with a large share of HUD and Section 8 housing, focused on occupancy, tenant relations and returns.</p>
         <ul class="wins"><li><b>250</b> units</li><li>HUD &amp; Section 8</li><li>Acquisitions outreach</li></ul>
         <details><summary>More detail</summary><p>I worked with government agencies on Section 8 and housing assistance programs to cut vacancies, ran detailed inspections, and cold-called owners of value-add boutique properties to grow the portfolio.</p></details></div>
     </article>
 
     <article class="rl rv" id="r-realty" data-cat="sales" data-s="2017.37" data-e="2019.25" data-lane="0" data-short="Realty One" style="--c:var(--peri)">
-      <div class="when"><b>Real Estate Agent</b>May 2017 – Apr 2019</div>
-      <div><h3>Realty One Group</h3>
-        <p class="org">Glendale, AZ</p>
+      <div class="when"><b>Realty One Group</b><span class="loc">Glendale, AZ</span>May 2017 – Apr 2019</div>
+      <div><h3>Real Estate Agent</h3>
         <p class="sum">Worked the West Phoenix, Glendale and Surprise markets, from open houses to closing day, and handled the full escrow process.</p>
         <ul class="wins"><li>Full-cycle escrow</li><li>Open houses across Phoenix</li><li>Contract law workshops</li></ul></div>
     </article>
@@ -165,7 +160,7 @@
 <footer><span class="lbl">Built by Nathan in Phoenix</span></footer>
 </main>
 
-<script src="js/nk.js?v=202612072236"></script>
+<script src="js/nk.js?v=202612072310"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -174,7 +169,7 @@ const Y0=2017,Y1=2027,pct=y=>(y-Y0)/(Y1-Y0)*100;
 for(let y=Y0;y<=Y1;y++){const s=document.createElement('span');s.style.left=pct(y)+'%';s.textContent=window.innerWidth<640&&y%2?'':"'"+String(y).slice(2);years.append(s)}
 roles.forEach(r=>{if(!r.dataset.s)return;const b=document.createElement('button');b.type='button';b.className='seg';
   const s=+r.dataset.s,e=+r.dataset.e;b.style.left=pct(s)+'%';b.style.width=(pct(e)-pct(s))+'%';b.style.top=(18+ +r.dataset.lane*54)+'px';
-  b.style.setProperty('--c',getComputedStyle(r).getPropertyValue('--c'));b.setAttribute('aria-label',r.dataset.short+': '+r.querySelector('.when').textContent);
+  b.style.setProperty('--c',getComputedStyle(r).getPropertyValue('--c'));b.setAttribute('aria-label',r.dataset.short+': '+r.querySelector('h3').textContent);
   const l=document.createElement('span');l.textContent=r.dataset.short;b.append(l);
   b.addEventListener('mouseenter',()=>r.classList.add('hi'));b.addEventListener('mouseleave',()=>r.classList.remove('hi'));
   b.addEventListener('click',()=>{applyF('all');r.scrollIntoView({behavior:site.reduce?'auto':'smooth',block:'center'});r.classList.add('hi');setTimeout(()=>r.classList.remove('hi'),1600)});
