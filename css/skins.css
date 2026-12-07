@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Theme previews ("skins"). Each skin restyles the same house, same content.
+   Picked by data-skin on <html>:  d = The Drafting Table
+                                   o = Open House
+                                   p = Porch Light
+   Body text stays Aptos in all three. Blueprint mode still works on top.
+   ========================================================================== */
+
+/* ==========================================================================
+   SKIN D · THE DRAFTING TABLE
+   Voice: precise, quiet, quietly funny. Idea: the site is a set of
+   construction drawings for Nathan's life. Sheet border, dimension lines,
+   title block in the footer, a yellow highlighter, and a redline pen.
+   ========================================================================== */
+:root[data-skin="d"]:not(.blueprint) {
+  --bg: #ffffff; --surface: #f5f5f2; --text: #111110; --muted: #5d5d58; --line: #111110;
+  --soft-line: rgba(17, 17, 16, .14); --accent: #d4261c; --tile: #ecece7;
+  --grid: rgba(17, 17, 16, .045); --shadow: none; --paper: #fafaf7;
+  --hi: #ffe600; --hi-ink: #111110;
+  --serif: "Hanken Grotesk", var(--sans);
+  --draft: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="d"]:not([data-theme="light"]):not(.blueprint) {
+    --bg: #121211; --surface: #1a1a18; --text: #f1f1ec; --muted: #a5a59d; --line: #f1f1ec;
+    --soft-line: rgba(241, 241, 236, .16); --accent: #ff6a55; --tile: #23231f;
+    --grid: rgba(241, 241, 236, .045); --paper: #171715; color-scheme: dark;
+  }
+}
+:root[data-skin="d"][data-theme="dark"]:not(.blueprint) {
+  --bg: #121211; --surface: #1a1a18; --text: #f1f1ec; --muted: #a5a59d; --line: #f1f1ec;
+  --soft-line: rgba(241, 241, 236, .16); --accent: #ff6a55; --tile: #23231f;
+  --grid: rgba(241, 241, 236, .045); --paper: #171715; color-scheme: dark;
+}
+[data-skin="d"] body {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px; background-attachment: fixed;
+}
+/* The sheet border */
+[data-skin="d"] body::before {
+  content: ""; position: fixed; inset: 10px; border: 1px solid var(--line); pointer-events: none; z-index: 30;
+}
+[data-skin="d"] h1, [data-skin="d"] h2, [data-skin="d"] h3 { font-weight: 500; letter-spacing: -0.04em; }
+[data-skin="d"] .kicker {
+  font: 500 11px/1.4 var(--draft); letter-spacing: .02em; text-transform: none; color: var(--muted);
+  display: flex; align-items: center; gap: 10px;
+}
+[data-skin="d"] .kicker::before { content: ""; width: 34px; height: 9px; flex: none;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat,
+              linear-gradient(var(--line), var(--line)) left / 1px 100% no-repeat,
+              linear-gradient(var(--line), var(--line)) right / 1px 100% no-repeat; }
+[data-skin="d"] .site-header { border-bottom: 1px solid var(--line); background: var(--bg); margin: 10px 10px 0; padding-top: 14px; padding-bottom: 14px; }
+[data-skin="d"] .tour-chip, [data-skin="d"] .icon-btn { border-radius: 0; }
+
+/* Hero: very large type, highlighter, figure with a dimension line */
+[data-skin="d"] .home-hero h1 { font-size: clamp(3rem, 8vw, 6.4rem); line-height: .95; letter-spacing: -0.055em; }
+[data-skin="d"] .home-hero h1 span { color: var(--hi-ink);
+  background: linear-gradient(transparent 52%, var(--hi) 52%, var(--hi) 92%, transparent 92%); padding: 0 .06em; }
+[data-skin="d"] .portrait .frame { transform: none; border-radius: 0; border: 1px solid var(--line); padding: 10px; background: var(--bg); box-shadow: none; }
+[data-skin="d"] .portrait .frame > img { border-radius: 0; filter: grayscale(1) contrast(1.05); transition: filter .5s; }
+[data-skin="d"] .portrait:hover .frame > img { filter: none; }
+[data-skin="d"] .portrait::before {
+  content: "Scale 1:1"; position: absolute; right: -34px; top: 0; height: calc(100% - 40px); writing-mode: vertical-rl;
+  display: grid; place-items: center; font: 10px var(--draft); color: var(--muted);
+  border-left: 1px solid var(--line);
+}
+[data-skin="d"] .portrait figcaption { font-family: var(--draft); text-align: left; }
+[data-skin="d"] .portrait figcaption::before { content: "Fig. 1  "; color: var(--accent); }
+
+/* Buttons: square, inked */
+[data-skin="d"] .btn { border-radius: 0; border-width: 1.5px; font-family: var(--sans); }
+[data-skin="d"] .btn.solid:hover, [data-skin="d"] .btn:hover { background: var(--hi); color: #111; border-color: #111; transform: none; }
+
+/* Panels become drawing panels */
+[data-skin="d"] .now, [data-skin="d"] .plan-frame, [data-skin="d"] .plan-info, [data-skin="d"] .card,
+[data-skin="d"] .riley-take, [data-skin="d"] .callout, [data-skin="d"] .paper, [data-skin="d"] .board,
+[data-skin="d"] .fresh-card, [data-skin="d"] .plan-dialog, [data-skin="d"] .cmd, [data-skin="d"] .satire-banner,
+[data-skin="d"] .original-note { border-radius: 0; border: 1px solid var(--line); box-shadow: none; }
+[data-skin="d"] .now::before { content: "Note"; width: auto; height: auto; border-radius: 0; left: 18px; transform: none;
+  top: -10px; padding: 1px 8px; font: 10px var(--draft); color: #111; background: var(--hi); box-shadow: none; }
+[data-skin="d"] .now-list dt, [data-skin="d"] .now-date { font-family: var(--draft); text-transform: none; letter-spacing: 0; }
+[data-skin="d"] .plan-info .info-num, [data-skin="d"] .fact b, [data-skin="d"] .ranked .rank { color: var(--text); font-weight: 400; letter-spacing: -0.05em; }
+[data-skin="d"] .plan .room:hover rect, [data-skin="d"] .plan .room:focus rect { fill: color-mix(in srgb, var(--hi) 55%, transparent); }
+[data-skin="d"] .plan .room.current rect { fill: var(--hi); }
+[data-skin="d"] .plan .room.current .name, [data-skin="d"] .plan .room.current text { fill: #111; }
+[data-skin="d"] .plan .num, [data-skin="d"] .plan .sub, [data-skin="d"] .plan .here { font-family: var(--draft); }
+[data-skin="d"] .plan .room:hover .name { fill: var(--text); }
+[data-skin="d"] .fresh-card { border-top: 1px solid var(--line); background: var(--bg); }
+[data-skin="d"] .fresh-card.build { border-top: 4px solid var(--accent); }
+[data-skin="d"] .fresh-meta, [data-skin="d"] .ri-num, [data-skin="d"] .ri-room, [data-skin="d"] .byline,
+[data-skin="d"] .story-meta, [data-skin="d"] .minimap-label, [data-skin="d"] figcaption, [data-skin="d"] .status,
+[data-skin="d"] .log .when { font-family: var(--draft); text-transform: none; letter-spacing: 0; }
+[data-skin="d"] .room-index a:hover { background: var(--hi); color: #111; padding-left: 16px; }
+[data-skin="d"] .room-index a:hover * { color: #111; }
+[data-skin="d"] .ri-title { font-weight: 500; letter-spacing: -0.035em; }
+[data-skin="d"] .frame { border-radius: 0; border: 1px solid var(--line); padding: 8px; box-shadow: none; background: var(--bg); }
+[data-skin="d"] .frame > img, [data-skin="d"] .frame > video, [data-skin="d"] .frame > .ph { border-radius: 0 !important; }
+[data-skin="d"] .title-row .num { font-family: var(--draft); }
+[data-skin="d"] .title-row h1 { letter-spacing: -0.055em; }
+[data-skin="d"] .record .sleeve { border-radius: 0; }
+[data-skin="d"] .section-btn { border-radius: 0; }
+/* Footer title block */
+[data-skin="d"] .footer-cta h2 { font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: -0.05em; }
+[data-skin="d"] .site-footer::after {
+  content: "Sheet A-101 \2003 Project: Nathan \2003 Drawn by: Nathan \2003 Checked by: Riley (sniffed, approved) \2003 Rev. 6 \2003 Not for construction";
+  display: block; margin-top: 26px; padding: 12px 14px; border: 1px solid var(--line); font: 11px/1.6 var(--draft); color: var(--muted);
+}
+[data-skin="d"] .signature { font-weight: 500; letter-spacing: -0.05em; }
+/* Cursor coordinates readout (added by skins.js) */
+.coords { display: none; }
+[data-skin="d"] .coords {
+  display: block; position: fixed; right: 22px; bottom: 20px; z-index: 31; pointer-events: none;
+  font: 10px var(--draft); color: var(--muted); background: var(--bg); padding: 3px 7px; border: 1px solid var(--soft-line);
+}
+@media (hover: none) { [data-skin="d"] .coords { display: none; } }
+@media (max-width: 760px) {
+  [data-skin="d"] body::before { inset: 6px; }
+  [data-skin="d"] .site-header { margin: 6px 6px 0; }
+  [data-skin="d"] .portrait::before { display: none; }
+}
+
+/* ==========================================================================
+   SKIN O · OPEN HOUSE
+   Voice: loud, friendly, a little ridiculous. Idea: the yard sign and the
+   open-house flyer. Sign red, cobalt and sunflower in flat fields, thick
+   black outlines, hard shadows, stickers, a scrolling news ticker.
+   ========================================================================== */
+:root[data-skin="o"]:not(.blueprint) {
+  --bg: #fffdf7; --surface: #ffffff; --text: #121212; --muted: #3d3d3d; --line: #121212;
+  --soft-line: #121212; --accent: #f0361d; --tile: #ffe9a8;
+  --grid: rgba(18, 18, 18, .06); --shadow: 6px 6px 0 #121212; --paper: #ffffff;
+  --red: #f0361d; --blue: #2140ff; --sun: #ffcf24; --mint: #19c58a; --ink: #121212;
+  --serif: "Archivo", var(--sans);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="o"]:not([data-theme="light"]):not(.blueprint) {
+    --bg: #151515; --surface: #1f1f1f; --text: #fbfaf5; --muted: #c9c9c4; --line: #fbfaf5; --soft-line: #fbfaf5;
+    --tile: #2a2a2a; --shadow: 6px 6px 0 var(--red); --paper: #1f1f1f; color-scheme: dark;
+  }
+}
+:root[data-skin="o"][data-theme="dark"]:not(.blueprint) {
+  --bg: #151515; --surface: #1f1f1f; --text: #fbfaf5; --muted: #c9c9c4; --line: #fbfaf5; --soft-line: #fbfaf5;
+  --tile: #2a2a2a; --shadow: 6px 6px 0 var(--red); --paper: #1f1f1f; color-scheme: dark;
+}
+[data-skin="o"] h1, [data-skin="o"] h2, [data-skin="o"] h3, [data-skin="o"] .ri-title, [data-skin="o"] .pager-title,
+[data-skin="o"] .signature, [data-skin="o"] .fresh-title {
+  font-family: "Archivo", var(--sans); font-weight: 900; font-stretch: 115%; letter-spacing: -0.02em; text-transform: uppercase;
+}
+[data-skin="o"] .site-header { background: var(--bg); border-bottom: 3px solid var(--line); }
+[data-skin="o"] .kicker {
+  display: inline-block; font: 700 13px/1.3 var(--sans); text-transform: none; letter-spacing: 0;
+  color: #121212; background: var(--sun); border: 2px solid #121212; border-radius: 999px; padding: 3px 12px; transform: rotate(-1.5deg);
+}
+[data-skin="o"] .home-hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: .9; }
+[data-skin="o"] .home-hero h1 span {
+  display: inline-block; color: #fff; background: var(--blue); padding: .02em .16em .06em; margin-top: .08em;
+  border: 3px solid #121212; box-shadow: 6px 6px 0 #121212; transform: rotate(-2deg);
+}
+[data-skin="o"] .portrait .frame { transform: rotate(-3deg); border: 3px solid #121212; border-radius: 18px; box-shadow: 12px 12px 0 var(--red); }
+[data-skin="o"] .portrait figcaption {
+  position: absolute; left: -26px; bottom: 34px; transform: rotate(-8deg); margin: 0; z-index: 3;
+  background: var(--sun); color: #121212; font: 800 14px var(--sans); padding: 8px 14px; border: 2.5px solid #121212; border-radius: 10px;
+}
+[data-skin="o"] .portrait::after {
+  content: "Open\A house"; white-space: pre; position: absolute; top: -18px; right: -22px; z-index: 3;
+  width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  font: 900 15px/1 "Archivo", sans-serif; font-stretch: 115%; text-transform: uppercase; color: #fff;
+  background: var(--red); border: 3px solid #121212; transform: rotate(12deg); animation: o-wobble 3.5s ease-in-out infinite;
+}
+@keyframes o-wobble { 50% { transform: rotate(-6deg) scale(1.05); } }
+
+[data-skin="o"] .btn { border: 2.5px solid #121212; border-radius: 12px; font-weight: 800; box-shadow: 4px 4px 0 #121212; background: var(--surface); color: var(--text); }
+[data-skin="o"] .btn.solid { background: var(--red); color: #fff; }
+[data-skin="o"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #121212; color: var(--text); }
+[data-skin="o"] .btn.solid:hover { background: var(--blue); border-color: #121212; color: #fff; }
+[data-skin="o"] .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #121212; }
+
+[data-skin="o"] .now, [data-skin="o"] .plan-frame, [data-skin="o"] .plan-info, [data-skin="o"] .card, [data-skin="o"] .riley-take,
+[data-skin="o"] .callout, [data-skin="o"] .paper, [data-skin="o"] .board, [data-skin="o"] .fresh-card,
+[data-skin="o"] .plan-dialog, [data-skin="o"] .cmd, [data-skin="o"] .original-note, [data-skin="o"] .satire-banner {
+  border: 3px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+}
+[data-skin="o"] .now { background: var(--sun); color: #121212; }
+[data-skin="o"] .now * { color: #121212 !important; }
+[data-skin="o"] .now::before { width: 26px; height: 26px; top: -14px; background: var(--red); border: 3px solid #121212; box-shadow: none; }
+[data-skin="o"] .plan-info { background: var(--blue); color: #fff; }
+[data-skin="o"] .plan-info * { color: #fff; }
+[data-skin="o"] .plan-info .kicker { color: #121212; }
+[data-skin="o"] .plan-info .btn { color: #121212; background: #fff; }
+[data-skin="o"] .plan-info .info-num { font: 900 6rem/1 "Archivo", sans-serif; font-stretch: 125%; }
+[data-skin="o"] .plan .wall { stroke-width: 9; }
+[data-skin="o"] .plan .room:hover rect, [data-skin="o"] .plan .room:focus rect { fill: var(--sun); }
+[data-skin="o"] .plan .room.current rect { fill: var(--red); }
+[data-skin="o"] .plan .room:hover text, [data-skin="o"] .plan .room.current text { fill: #121212; }
+[data-skin="o"] .plan .name { font: 900 17px "Archivo", sans-serif; text-transform: uppercase; }
+[data-skin="o"] .fresh-card .kicker, [data-skin="o"] .plan-info .kicker { align-self: flex-start; }
+[data-skin="o"] .fresh-card { border-top-width: 3px; transition: transform .2s; }
+[data-skin="o"] .fresh-card:nth-child(1) { background: var(--red); color: #fff; transform: rotate(-1.2deg); }
+[data-skin="o"] .fresh-card:nth-child(2) { background: var(--sun); color: #121212; transform: rotate(.8deg); }
+[data-skin="o"] .fresh-card:nth-child(3) { background: var(--mint); color: #121212; transform: rotate(-.6deg); }
+[data-skin="o"] .fresh-card:nth-child(4) { background: var(--blue); color: #fff; transform: rotate(1.2deg); }
+[data-skin="o"] .fresh-card:hover { transform: rotate(0) translateY(-6px); }
+[data-skin="o"] .fresh-card .fresh-meta, [data-skin="o"] .fresh-card .kicker { color: #121212; }
+[data-skin="o"] .fresh-card .fresh-title { font-size: 1.15rem; line-height: 1.05; }
+[data-skin="o"] .room-index { border-top: 3px solid var(--line); }
+[data-skin="o"] .room-index li { border-bottom: 3px solid var(--line); }
+[data-skin="o"] .room-index a { transition: background .15s, padding .2s, color .15s; }
+[data-skin="o"] .room-index li:nth-child(4n+1) a:hover { background: var(--red); color: #fff; }
+[data-skin="o"] .room-index li:nth-child(4n+2) a:hover { background: var(--sun); color: #121212; }
+[data-skin="o"] .room-index li:nth-child(4n+3) a:hover { background: var(--mint); color: #121212; }
+[data-skin="o"] .room-index li:nth-child(4n+4) a:hover { background: var(--blue); color: #fff; }
+[data-skin="o"] .room-index a:hover .ri-num, [data-skin="o"] .room-index a:hover .ri-room { color: inherit; }
+[data-skin="o"] .ri-num { font: 900 1.1rem "Archivo", sans-serif; color: var(--text); }
+[data-skin="o"] .frame { border: 3px solid #121212; border-radius: 18px; box-shadow: var(--shadow); }
+[data-skin="o"] .fact b, [data-skin="o"] .ranked .rank, [data-skin="o"] .board b { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; }
+[data-skin="o"] .facts { border-width: 3px 0 0 3px; }
+[data-skin="o"] .fact { border-width: 0 3px 3px 0; }
+[data-skin="o"] .fact:nth-child(4n+1) { background: var(--sun); } [data-skin="o"] .fact:nth-child(4n+1) * { color: #121212; }
+[data-skin="o"] .title-row { border-bottom: 3px solid var(--line); }
+[data-skin="o"] .title-row .num { border-left: 3px solid var(--line); font: 900 2.2rem "Archivo", sans-serif; color: var(--red); }
+[data-skin="o"] .title-row h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: .92; }
+[data-skin="o"] .section-btn { border: 2px solid var(--line); font-weight: 800; }
+[data-skin="o"] .footer-cta h2 { font-size: clamp(2.6rem, 8vw, 6rem); line-height: .9; }
+[data-skin="o"] .signature { font-size: clamp(3rem, 10vw, 7rem); color: var(--red); -webkit-text-stroke: 2px var(--line); }
+[data-skin="o"] .rule { border-top-width: 3px; }
+[data-skin="o"] .block { border-top: 3px solid var(--line); }
+/* News ticker (added by skins.js) */
+.ticker { display: none; }
+[data-skin="o"] .ticker {
+  display: block; overflow: hidden; background: #121212; color: #fff; border-bottom: 3px solid var(--line);
+  font: 800 14px/1 var(--sans); white-space: nowrap; padding: 10px 0;
+}
+[data-skin="o"] .ticker-track { display: inline-flex; gap: 40px; padding-left: 40px; animation: o-tick 48s linear infinite; }
+[data-skin="o"] .ticker-track a { text-decoration: none; }
+[data-skin="o"] .ticker-track a::before { content: "\25CF  "; color: var(--sun); }
+[data-skin="o"] .ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes o-tick { to { transform: translateX(-50%); } }
+@media (max-width: 760px) {
+  [data-skin="o"] .portrait::after { width: 74px; height: 74px; font-size: 12px; right: -8px; }
+  [data-skin="o"] .portrait figcaption { left: -8px; }
+}
+
+/* ==========================================================================
+   SKIN P · PORCH LIGHT
+   Voice: warm, cinematic, a little wry. Idea: the house at night, seen
+   from the street, with one light on. Deep night green, warm porch glow
+   that follows your cursor, film grain, an elegant serif for titles.
+   Always night: it ignores the light switch on purpose.
+   ========================================================================== */
+:root[data-skin="p"]:not(.blueprint) {
+  --bg: #0d1311; --surface: #141c19; --text: #f4ecdf; --muted: #aaa99c; --line: rgba(244, 236, 223, .82);
+  --soft-line: rgba(244, 236, 223, .13); --accent: #ffa274; --tile: #1a2420;
+  --grid: rgba(244, 236, 223, .035); --shadow: 0 40px 90px -30px rgba(255, 150, 90, .28); --paper: #121a17;
+  --glow: rgba(255, 186, 118, .16);
+  --serif: "Instrument Serif", Georgia, serif;
+  color-scheme: dark;
+}
+[data-skin="p"] body {
+  background:
+    radial-gradient(900px 600px at 12% -8%, rgba(255, 184, 110, .20), transparent 62%),
+    radial-gradient(700px 500px at 100% 30%, rgba(80, 140, 120, .10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+/* The porch light follows you */
+[data-skin="p"] body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(420px circle at var(--mx, 20%) var(--my, 10%), var(--glow), transparent 70%);
+  transition: background .1s;
+}
+/* Film grain */
+[data-skin="p"] body::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 40; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: p-grain 1s steps(4) infinite;
+}
+@keyframes p-grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+[data-skin="p"] main, [data-skin="p"] .site-footer { position: relative; z-index: 1; }
+[data-skin="p"] h1, [data-skin="p"] h2, [data-skin="p"] h3, [data-skin="p"] .ri-title, [data-skin="p"] .pager-title,
+[data-skin="p"] .signature, [data-skin="p"] .fresh-title, [data-skin="p"] .fact b, [data-skin="p"] .info-num,
+[data-skin="p"] .ranked .rank, [data-skin="p"] .board b, [data-skin="p"] .ph-label {
+  font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em;
+}
+[data-skin="p"] .prose, [data-skin="p"] .lead-dek, [data-skin="p"] .story-dek, [data-skin="p"] .article-dek { font-family: var(--sans); }
+[data-skin="p"] .kicker { font: italic 400 1.05rem/1.2 "Instrument Serif", Georgia, serif; text-transform: none; letter-spacing: 0; color: var(--accent); }
+[data-skin="p"] .site-header { background: color-mix(in srgb, var(--bg) 70%, transparent); border-bottom: 1px solid var(--soft-line); }
+[data-skin="p"] .home-hero h1 { font-size: clamp(3.2rem, 8.4vw, 6.8rem); line-height: .92; }
+[data-skin="p"] .home-hero h1 span { font-style: italic; color: var(--accent); text-shadow: 0 0 40px rgba(255, 162, 116, .45); }
+[data-skin="p"] .portrait .frame { transform: none; border: 0; border-radius: 999px 999px 14px 14px; box-shadow: var(--shadow), 0 0 0 1px var(--soft-line); background: var(--surface); }
+[data-skin="p"] .portrait .frame > img { border-radius: 999px 999px 10px 10px; filter: sepia(.25) saturate(.9) brightness(.92); }
+[data-skin="p"] .portrait figcaption { font: italic 1.05rem "Instrument Serif", serif; text-align: center; }
+[data-skin="p"] .btn { border-color: var(--soft-line); border-width: 1px; }
+[data-skin="p"] .btn:hover { border-color: var(--accent); color: var(--accent); }
+[data-skin="p"] .btn.solid { background: var(--accent); border-color: var(--accent); color: #1a0f08; box-shadow: 0 10px 40px -8px rgba(255, 162, 116, .6); }
+[data-skin="p"] .btn.solid:hover { background: #ffc09c; border-color: #ffc09c; color: #1a0f08; }
+[data-skin="p"] .now, [data-skin="p"] .plan-frame, [data-skin="p"] .plan-info, [data-skin="p"] .card, [data-skin="p"] .fresh-card,
+[data-skin="p"] .riley-take, [data-skin="p"] .paper, [data-skin="p"] .plan-dialog, [data-skin="p"] .cmd {
+  background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--soft-line);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+[data-skin="p"] .now::before { background: var(--accent); box-shadow: 0 0 24px 6px rgba(255, 162, 116, .55); }
+[data-skin="p"] .now-head h2 { font-size: 3.2rem; font-style: italic; }
+[data-skin="p"] .plan-frame { background-image: none; }
+[data-skin="p"] .plan .wall, [data-skin="p"] .plan .iwall, [data-skin="p"] .plan .deck { stroke: var(--text); }
+[data-skin="p"] .plan .room rect { transition: fill .4s; }
+[data-skin="p"] .plan .room:hover rect, [data-skin="p"] .plan .room:focus rect { fill: rgba(255, 196, 120, .22); }
+[data-skin="p"] .plan .room.current rect { fill: rgba(255, 196, 120, .32); }
+[data-skin="p"] .plan .name { font: 400 26px "Instrument Serif", serif; }
+[data-skin="p"] .plan .room:hover .name { fill: #ffd2b4; }
+[data-skin="p"] .plan-info .info-num { font-size: 6rem; color: var(--accent); font-style: italic; }
+[data-skin="p"] .plan-info h3, [data-skin="p"] .tour-head h2, [data-skin="p"] .rooms-list h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+[data-skin="p"] .fresh-card { border-top: 1px solid var(--soft-line); border-radius: 14px; }
+[data-skin="p"] .fresh-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+[data-skin="p"] .fresh-title { font-size: 1.6rem; line-height: 1.05; }
+[data-skin="p"] .room-index, [data-skin="p"] .room-index li { border-color: var(--soft-line); }
+[data-skin="p"] .ri-title { font-size: clamp(1.9rem, 4.4vw, 3rem); transition: color .25s; }
+[data-skin="p"] .room-index a:hover .ri-title { font-style: italic; color: var(--accent); }
+[data-skin="p"] .frame { border-color: var(--surface); }
+[data-skin="p"] .frame > img { filter: sepia(.12) saturate(.95); }
+[data-skin="p"] .title-row { border-color: var(--soft-line); }
+[data-skin="p"] .title-row .num { border-color: var(--soft-line); font: italic 2.4rem "Instrument Serif", serif; color: var(--accent); }
+[data-skin="p"] .title-row h1 { font-size: clamp(3rem, 8vw, 5.6rem); line-height: .95; }
+[data-skin="p"] .fact b { font-size: 3rem; color: var(--text); }
+[data-skin="p"] .facts, [data-skin="p"] .fact, [data-skin="p"] .rule, [data-skin="p"] .pager, [data-skin="p"] .pager a + a { border-color: var(--soft-line); }
+[data-skin="p"] .footer-cta h2 { font-size: clamp(3rem, 8vw, 6rem); }
+[data-skin="p"] .footer-cta h2::after { content: " The light's on."; font-style: italic; color: var(--accent); }
+[data-skin="p"] .signature { font-style: italic; font-size: clamp(3rem, 8vw, 5rem); }
+[data-skin="p"] .paper { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="p"] body::after, [data-skin="o"] .ticker-track, [data-skin="o"] .portrait::after { animation: none; }
+}
+
+/* ==========================================================================
+   Preview switcher (only in the preview build, not part of a final theme)
+   ========================================================================== */
+.skin-switch {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 90;
+  display: flex; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100% - 20px); overflow-x: auto;
+  background: #111; color: #fff; box-shadow: 0 14px 40px -10px rgba(0,0,0,.55); font: 600 13px/1 "Aptos", "Segoe UI", system-ui, sans-serif;
+}
+.skin-switch span { padding: 10px 8px 10px 12px; opacity: .6; white-space: nowrap; }
+.skin-switch button {
+  font: inherit; color: inherit; background: none; border: 0; border-radius: 999px; padding: 10px 14px; cursor: pointer; white-space: nowrap; min-height: 38px;
+}
+.skin-switch button:hover { background: rgba(255,255,255,.14); }
+.skin-switch button[aria-pressed="true"] { background: #fff; color: #111; }
+@media (max-width: 600px) { .skin-switch span { display: none; } .skin-switch button { padding: 10px 10px; } }
+@media (max-width: 760px) {
+  [data-skin="o"] .title-row h1 { font-size: clamp(1.7rem, 7.6vw, 3rem); }
+  [data-skin="o"] .title-row .num { font-size: 1.4rem; }
+  [data-skin="o"] .home-hero h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+}
+[data-skin="o"] .masthead-title { font-family: var(--blackletter); font-weight: 400; font-stretch: normal; text-transform: none; letter-spacing: 0; }
