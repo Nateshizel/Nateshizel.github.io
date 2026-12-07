@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me · Nathan</title>
+<meta name="claude:search" content="The about page of a personal website for a Phoenix real estate and housing professional: a portrait and short bio, a now strip with current role and location, a photo grid about sports and staying active with a short hockey clip, and links to hobbies like flying and building. Dark tech-product style. Also called a bio or profile page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nk.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Site"><div class="pill">
+  <span class="ind" aria-hidden="true"></span>
+  <a class="me" href="index.html"><i aria-hidden="true"></i><span>Nathan</span></a>
+  <a href="work.html">Work</a><a href="about.html" aria-current="page">About me</a><a href="cool.html">Cool Stuff</a><a href="contact.html">Contact</a>
+  <button type="button" id="openK" aria-label="Open search">Search <span class="kbd">⌘K</span></button>
+</div></nav>
+
+<main class="wrap">
+<header style="padding:clamp(48px,8vw,104px) 0 clamp(28px,4vw,48px)">
+  <a class="crumb" href="index.html">← Home</a>
+  <div class="bio">
+    <div class="portrait rv"><div><img src="photos/me-riley.jpg" alt="Nathan and Riley smiling in the car" style="object-position:center"></div></div>
+    <div>
+      <div class="eyebrow rv" style="--c:var(--sky)">About me</div>
+      <h1 class="rv" style="font-size:clamp(44px,7vw,84px);letter-spacing:-.045em;margin-bottom:22px">Phoenix born. Built for the outdoors.</h1>
+      <p class="big rv">I'm Nathan, a fourth-generation Phoenix native who has spent seven years in real estate, mostly making sure people have a good place to live.</p>
+      <p class="body rv">I've leased homes, managed a 250-unit portfolio, and since 2022 I've been at HOM Inc. helping landlords join housing assistance programs. I like work where you can see the result: a family moved in, a unit back on the market, a building going up.</p>
+      <p class="body rv">Off the clock I'm into sports and staying active. You'll find me at a ballgame, at a hockey game, in the gym or out on a trail. I also fly, build things, and taught myself enough code to make this site.</p>
+      <div class="btns rv"><a class="btn pri" href="contact.html">Get in touch <span>→</span></a><a class="btn" href="work.html">See my work</a></div>
+    </div>
+  </div>
+</header>
+
+<section aria-label="Right now">
+  <dl class="now">
+    <div class="rv"><dt>Based in</dt><dd>Phoenix, AZ · <span data-clock>MST</span></dd></div>
+    <div class="rv"><dt>Right now</dt><dd>Landlord Support Specialist, HOM Inc.</dd></div>
+    <div class="rv"><dt>Licensed</dt><dd>Arizona real estate</dd></div>
+    <div class="rv"><dt>Learning</dt><dd>JavaScript</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="active">
+  <div class="eyebrow rv" style="--c:var(--mint)">Sports &amp; staying active</div>
+  <h2 class="rv">Game days and long walks.</h2>
+  <p class="sub rv">Live sports, a home gym and anywhere with a trail or a coastline.</p>
+  <div class="tiles">
+    <button class="tile w rv" type="button" data-lb="active" data-cap="Dodger Stadium with friends"><img src="photos/sports/1104.jpg" alt="Nathan and two friends in Dodgers jerseys at Dodger Stadium" loading="lazy" style="object-position:50% 30%"><span class="cap"><span>Ballpark</span></span></button>
+    <div class="tile rv" style="cursor:default"><video src="photos/sports/hockey.mp4" poster="photos/sports/hockey.jpg" autoplay muted loop playsinline aria-label="Short clip of a hockey game from the glass"></video><span class="cap"><span>On the glass</span></span></div>
+    <button class="tile rv" type="button" data-lb="active" data-cap="Hockey night"><img src="photos/sports/5414.jpg" alt="Hockey players on the ice under the arena scoreboard" loading="lazy"><span class="cap"><span>Hockey night</span></span></button>
+    <button class="tile rv" type="button" data-lb="active" data-cap="The home gym"><img src="photos/build/4457.jpg" alt="A backyard home gym with a power rack under a shade sail" loading="lazy"><span class="cap"><span>Home gym</span></span></button>
+    <button class="tile rv" type="button" data-lb="active" data-cap="Coastal hike"><img src="photos/explore/5625.jpg" alt="Sun over the ocean from a coastal trail with rocks below" loading="lazy"><span class="cap"><span>Coastal hike</span></span></button>
+    <button class="tile w s rv" type="button" data-lb="active" data-cap="Arena night"><img src="photos/sports/5427.jpg" alt="Outside an arena with high-rise towers behind" loading="lazy"><span class="cap"><span>Arena night</span></span></button>
+    <div class="tile txt s rv" style="--c:var(--mint)"><h3>Gym PRs</h3><p>The numbers live on the <a href="cool.html#gym">Cool Stuff page →</a></p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="eyebrow rv" style="--c:var(--peri)">Also me</div>
+  <h2 class="rv">A few more things I'm into.</h2>
+  <div class="tiles" style="margin-top:22px">
+    <a class="tile rv" href="cool.html#fly" style="cursor:pointer"><img src="photos/cockpit.jpg" alt="A glass cockpit instrument panel" loading="lazy"><span class="cap"><span>Flying →</span></span></a>
+    <a class="tile rv" href="cool.html#build" style="cursor:pointer"><img src="photos/build/cam3.jpg" alt="A backyard mid-remodel seen from a camera" loading="lazy"><span class="cap"><span>Building →</span></span></a>
+    <a class="tile rv" href="riley.html" style="cursor:pointer"><img src="photos/riley/2729.jpg" alt="Riley with his paws on a windowsill" loading="lazy" style="object-position:50% 30%"><span class="cap"><span>Riley →</span></span></a>
+  </div>
+  <dl class="facts rv" style="margin-top:28px">
+    <div><dt>Top movie</dt><dd>The Fellowship of the Ring</dd></div>
+    <div><dt>Top game</dt><dd>Halo 2</dd></div>
+    <div><dt>Hometown</dt><dd>Phoenix, AZ</dd></div>
+    <div><dt>Forever co-pilot</dt><dd><a href="riley.html">Riley</a></dd></div>
+  </dl>
+</section>
+
+<nav class="next" aria-label="Keep exploring">
+  <a href="work.html" class="rv" style="--c:var(--tq)"><i>Career</i><b>Work →</b><span>Timeline, results and licenses.</span></a>
+  <a href="cool.html" class="rv" style="--c:var(--peri)"><i>Next</i><b>Cool Stuff →</b><span>Building, flying, exploring and more.</span></a>
+  <a href="contact.html" class="rv" style="--c:var(--sky)"><i>Say hi</i><b>Contact →</b><span>Let's build something.</span></a>
+</nav>
+
+<footer><span class="lbl">Built by Nathan in Phoenix</span></footer>
+</main>
+<script src="js/nk.js"></script>
+</body>
+</html>

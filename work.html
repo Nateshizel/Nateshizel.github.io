@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Nathan</title>
+<meta name="claude:search" content="The work page of a personal website for a Phoenix real estate and housing professional: headline figures, an interactive career span bar, a filterable timeline of roles with results and expandable details, skills, and licenses. Dark tech-product style with turquoise and sky-blue accents. Also called a resume, CV or career history page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nk.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Site"><div class="pill">
+  <span class="ind" aria-hidden="true"></span>
+  <a class="me" href="index.html"><i aria-hidden="true"></i><span>Nathan</span></a>
+  <a href="work.html" aria-current="page">Work</a><a href="about.html">About me</a><a href="cool.html">Cool Stuff</a><a href="contact.html">Contact</a>
+  <button type="button" id="openK" aria-label="Open search">Search <span class="kbd">⌘K</span></button>
+</div></nav>
+
+<main class="wrap">
+<header class="phero">
+  <div>
+    <a class="crumb" href="index.html">← Home</a>
+    <div class="eyebrow rv">Work</div>
+    <h1 class="rv">Housing is the foundation.</h1>
+    <p class="lede rv">Seven years across leasing, property and asset management and housing programs in Phoenix, and at HOM Inc. since 2022. All of it is about getting people into homes that work.</p>
+  </div>
+  <div class="side rv">
+    <span class="status"><span class="dot"></span><span>Now: Landlord Support Specialist at HOM Inc.</span></span>
+    <p style="margin-top:14px">Licensed in Arizona real estate since 2017.</p>
+  </div>
+</header>
+
+<section class="figs" aria-label="At a glance">
+  <div class="fig rv"><b data-count="473" data-suf="%">473%</b><span>more listings accepting housing program participants in two years</span></div>
+  <div class="fig rv"><b data-count="5" data-pre="$" data-suf="M">$5M</b><span>in state funding allocated with my team at HOM</span></div>
+  <div class="fig rv"><b data-count="250">250</b><span>multifamily units managed at Urbanity</span></div>
+</section>
+
+<section class="sec" id="timeline">
+  <h2 class="rv">Career at a glance</h2>
+  <p class="sub rv">Hover or tap a bar to jump to that role. The colours group the work by type.</p>
+  <div class="span rv" id="span"><div class="track" id="track"></div><div class="years" id="years"></div>
+    <div class="legend"><span style="--c:var(--tq)"><i></i>Housing programs</span><span style="--c:var(--sky)"><i></i>Leasing &amp; property</span><span style="--c:var(--sand)"><i></i>Development &amp; compliance</span><span style="--c:var(--peri)"><i></i>Sales</span></div>
+  </div>
+
+  <div class="filters rv" role="group" aria-label="Filter roles" style="margin-top:22px">
+    <button class="f" type="button" data-f="all" aria-pressed="true" style="--c:var(--ink)"><i></i>All <sup></sup></button>
+    <button class="f" type="button" data-f="housing" aria-pressed="false" style="--c:var(--tq)"><i></i>Housing programs <sup></sup></button>
+    <button class="f" type="button" data-f="property" aria-pressed="false" style="--c:var(--sky)"><i></i>Leasing &amp; property <sup></sup></button>
+    <button class="f" type="button" data-f="land" aria-pressed="false" style="--c:var(--sand)"><i></i>Development &amp; compliance <sup></sup></button>
+    <button class="f" type="button" data-f="sales" aria-pressed="false" style="--c:var(--peri)"><i></i>Sales <sup></sup></button>
+  </div>
+
+  <div class="tl" id="tl">
+    <article class="rl rv" id="r-now" data-cat="housing" style="--c:var(--tq)">
+      <div class="when"><b>Current</b>HOM Inc.</div>
+      <div><h3>Landlord Support Specialist</h3>
+        <p class="org">HOM Inc. · Phoenix, AZ</p>
+        <p class="sum">Supporting the landlords and property owners who partner with HOM's housing programs.</p>
+</div>
+    </article>
+
+    <article class="rl rv" id="r-hom" data-cat="housing" data-s="2022.08" data-e="2026.95" data-lane="0" data-short="HOM Inc. · 2022 – now" style="--c:var(--tq)">
+      <div class="when"><b>Housing Location Specialist</b>From Feb 2022</div>
+      <div><h3>HOM Inc.</h3>
+        <p class="org">Phoenix and Tucson, AZ</p>
+        <p class="sum">Recruited landlords into housing assistance programs and matched participants with homes. Over two years, listings that accepted program participants grew by 473%.</p>
+        <ul class="wins"><li><b>473%</b> more listings</li><li><b>$5M</b> state funding allocated</li><li>Weekly Padmission webinars</li></ul>
+        <details><summary>More detail</summary><p>I led community outreach to raise awareness of housing programs, assessed properties for affordable housing, and managed renovations to keep them compliant. I helped direct a team allocating $5 million in state funding, ran weekly Padmission webinars connecting assistance recipients with listings, and built public-private partnerships along the way.</p></details></div>
+    </article>
+
+    <article class="rl rv" id="r-dobson" data-cat="land" data-s="2021" data-e="2022.08" data-lane="1" data-short="Compliance" style="--c:var(--sand)">
+      <div class="when"><b>Code Compliance &amp; Engineering Applications</b>Jan 2021 – Feb 2022</div>
+      <div><h3>HOM Inc.</h3>
+        <p class="org">Metro Phoenix, AZ</p>
+        <p class="sum">Kept development projects moving between contractors, architects, engineers, owners, government officials and legal teams, and reviewed code exemption and variance requests.</p>
+        <ul class="wins"><li>Variance reviews</li><li>Code enforcement policy</li><li>Engineering applications</li></ul>
+        <details><summary>More detail</summary><p>I evaluated each exemption and variance request on its own merits and helped shape the code enforcement policies and procedures, so projects stayed compliant and followed best practice.</p></details></div>
+    </article>
+
+    <article class="rl rv" id="r-urbanity" data-cat="property" data-s="2019.25" data-e="2020.7" data-lane="1" data-short="Urbanity" style="--c:var(--sky)">
+      <div class="when"><b>Assistant Asset Manager / Leasing Coordinator</b>Apr 2019 – Sep 2020</div>
+      <div><h3>Urbanity Properties, LLC</h3>
+        <p class="org">Metro Phoenix, AZ</p>
+        <p class="sum">Ran day-to-day operations for a 250-unit multifamily portfolio with a large share of HUD and Section 8 housing, focused on occupancy, tenant relations and returns.</p>
+        <ul class="wins"><li><b>250</b> units</li><li>HUD &amp; Section 8</li><li>Acquisitions outreach</li></ul>
+        <details><summary>More detail</summary><p>I worked with government agencies on Section 8 and housing assistance programs to cut vacancies, ran detailed inspections, and cold-called owners of value-add boutique properties to grow the portfolio.</p></details></div>
+    </article>
+
+    <article class="rl rv" id="r-realty" data-cat="sales" data-s="2017.37" data-e="2019.25" data-lane="0" data-short="Realty One" style="--c:var(--peri)">
+      <div class="when"><b>Real Estate Agent</b>May 2017 – Apr 2019</div>
+      <div><h3>Realty One Group</h3>
+        <p class="org">Glendale, AZ</p>
+        <p class="sum">Worked the West Phoenix, Glendale and Surprise markets, from open houses to closing day, and handled the full escrow process.</p>
+        <ul class="wins"><li>Full-cycle escrow</li><li>Open houses across Phoenix</li><li>Contract law workshops</li></ul></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <h2 class="rv">Skills and licenses</h2>
+  <p class="sub rv">What I bring to a team, and the paperwork that says I'm allowed to.</p>
+  <div class="skills">
+    <div class="sk rv" style="--c:var(--tq)"><h3>Housing &amp; compliance</h3><div class="chips2"><span>HUD housing guidelines</span><span>Section 8</span><span>Code compliance</span><span>Housing program outreach</span><span>Property inspections</span></div></div>
+    <div class="sk rv" style="--c:var(--sky)"><h3>Tools</h3><div class="chips2"><span>GIS mapping</span><span>CAD</span><span>CRM management</span><span>Microsoft 365</span><span>Google Suite</span></div></div>
+    <div class="sk rv" style="--c:var(--peri)"><h3>Marketing &amp; people</h3><div class="chips2"><span>Marketing management</span><span>SEO</span><span>Social media analysis</span><span>Planning &amp; organizing</span><span>Communication</span><span>Problem solving</span></div></div>
+  </div>
+  <div class="creds" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="cred rv"><span class="lbl">License</span><b>Arizona real estate</b><span>2017 – current</span></div>
+    <div class="cred rv"><span class="lbl">School</span><b>Independence High School</b><span>2012 – 2016</span></div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Keep exploring">
+  <a href="about.html" class="rv" style="--c:var(--sky)"><i>Next</i><b>About me →</b><span>Phoenix native, sports, staying active.</span></a>
+  <a href="cool.html" class="rv" style="--c:var(--peri)"><i>Also</i><b>Cool Stuff →</b><span>Building, flying, exploring and more.</span></a>
+  <a href="contact.html" class="rv" style="--c:var(--tq)"><i>Hiring?</i><b>Contact →</b><span>Let's build something.</span></a>
+</nav>
+
+<footer><span class="lbl">Built by Nathan in Phoenix</span></footer>
+</main>
+
+<script src="js/nk.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const roles=$$('.rl'),track=$('#track'),years=$('#years');
+const Y0=2017,Y1=2027,pct=y=>(y-Y0)/(Y1-Y0)*100;
+for(let y=Y0;y<=Y1;y++){const s=document.createElement('span');s.style.left=pct(y)+'%';s.textContent=window.innerWidth<640&&y%2?'':"'"+String(y).slice(2);years.append(s)}
+roles.forEach(r=>{if(!r.dataset.s)return;const b=document.createElement('button');b.type='button';b.className='seg';
+  const s=+r.dataset.s,e=+r.dataset.e;b.style.left=pct(s)+'%';b.style.width=(pct(e)-pct(s))+'%';b.style.top=(18+ +r.dataset.lane*54)+'px';
+  b.style.setProperty('--c',getComputedStyle(r).getPropertyValue('--c'));b.setAttribute('aria-label',r.dataset.short+': '+r.querySelector('.when').textContent);
+  const l=document.createElement('span');l.textContent=r.dataset.short;b.append(l);
+  b.addEventListener('mouseenter',()=>r.classList.add('hi'));b.addEventListener('mouseleave',()=>r.classList.remove('hi'));
+  b.addEventListener('click',()=>{applyF('all');r.scrollIntoView({behavior:site.reduce?'auto':'smooth',block:'center'});r.classList.add('hi');setTimeout(()=>r.classList.remove('hi'),1600)});
+  track.append(b)});
+const fb=$$('.f');
+fb.forEach(b=>{b.querySelector('sup').textContent=b.dataset.f==='all'?roles.length:roles.filter(r=>r.dataset.cat===b.dataset.f).length});
+function applyF(f){fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));roles.forEach(r=>r.hidden=!(f==='all'||r.dataset.cat===f))}
+fb.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;if(document.startViewTransition&&!site.reduce){roles.forEach((r,i)=>r.style.viewTransitionName='r'+i);document.startViewTransition(()=>applyF(f))}else applyF(f)}));
+}
+</script>
+</body>
+</html>

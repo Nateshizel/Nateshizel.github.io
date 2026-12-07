@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Nathan</title>
+<meta name="claude:search" content="The contact page of a personal website for a Phoenix real estate and housing professional: a neon sign photo reading This must be the place, a short message form with topic buttons, and ways to reach out such as email, LinkedIn and GitHub. Dark tech-product style with a sunset gradient button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nk.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Site"><div class="pill">
+  <span class="ind" aria-hidden="true"></span>
+  <a class="me" href="index.html"><i aria-hidden="true"></i><span>Nathan</span></a>
+  <a href="work.html">Work</a><a href="about.html">About me</a><a href="cool.html">Cool Stuff</a><a href="contact.html" aria-current="page">Contact</a>
+  <button type="button" id="openK" aria-label="Open search">Search <span class="kbd">⌘K</span></button>
+</div></nav>
+
+<main class="wrap">
+<header class="phero">
+  <div>
+    <a class="crumb" href="index.html">← Home</a>
+    <div class="eyebrow rv">Contact</div>
+    <h1 class="rv">Let's build something.</h1>
+    <p class="lede rv">Housing, leasing, real estate, a site plan, or a good movie debate. I'm happy to talk.</p>
+  </div>
+  <div class="side rv"><span class="status"><span class="dot"></span><span>Phoenix, AZ · <span data-clock>MST</span></span></span></div>
+</header>
+
+<section class="contact">
+  <div class="neon rv"><img src="photos/neon.jpg" alt="Blue neon sign reading This must be the place"></div>
+  <form class="form rv" id="form" novalidate>
+    <div><span class="lbl">What's it about?</span>
+      <div class="topics" role="group" aria-label="Topic" style="margin-top:8px">
+        <button type="button" aria-pressed="true">A job or role</button><button type="button" aria-pressed="false">Leasing or property</button><button type="button" aria-pressed="false">Housing programs</button><button type="button" aria-pressed="false">Just saying hi</button>
+      </div></div>
+    <label>Your name<input id="nm" name="name" autocomplete="name" required></label>
+    <label>Your email<input id="em" name="email" type="email" autocomplete="email" required></label>
+    <label>Message<textarea id="msg" name="message" required placeholder="What are you working on?"></textarea></label>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn pri" type="submit">Send message <span>→</span></button><span class="lbl" id="note">Opens your email app with the message filled in.</span></div>
+  </form>
+</section>
+
+<section class="ways" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <a class="way rv" href="mailto:natekane97@icloud.com"><span class="lbl">Email</span><b>Email me</b><span>natekane97@icloud.com</span></a>
+  
+  <a class="way rv" href="https://github.com/Nateshizel"><span class="lbl">GitHub</span><b>Nateshizel</b><span>Where this site lives</span></a>
+</section>
+
+<nav class="next" aria-label="Keep exploring">
+  <a href="work.html" class="rv" style="--c:var(--tq)"><i>Career</i><b>Work →</b><span>Timeline, results and licenses.</span></a>
+  <a href="about.html" class="rv" style="--c:var(--sky)"><i>Bio</i><b>About me →</b><span>Phoenix native, sports, staying active.</span></a>
+  <a href="cool.html" class="rv" style="--c:var(--peri)"><i>Fun</i><b>Cool Stuff →</b><span>Building, flying, exploring and more.</span></a>
+</nav>
+
+<footer><span class="lbl">Built by Nathan in Phoenix</span></footer>
+</main>
+<script src="js/nk.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.topics button').forEach(b=>b.addEventListener('click',()=>$$('.topics button').forEach(x=>x.setAttribute('aria-pressed',x===b))));
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  if(!$('#nm').value.trim()||!/^\S+@\S+\.\S+$/.test($('#em').value)||!$('#msg').value.trim()){site.toast('Add your name, email and a message first.');return}
+  const topic=document.querySelector('.topics [aria-pressed=true]').textContent;location.href='mailto:natekane97@icloud.com?subject='+encodeURIComponent(topic+' · from '+$('#nm').value.trim())+'&body='+encodeURIComponent($('#msg').value.trim()+'\n\n'+$('#nm').value.trim()+' · '+$('#em').value.trim())});
+}
+</script>
+</body>
+</html>

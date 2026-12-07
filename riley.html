@@ -1,48 +1,230 @@
----
-layout: room
-room: riley
-permalink: /riley/
-title: "The Yard · Riley"
-description: "Meet Riley, Nathan's dog and co-pilot from Arizona to California."
-hero_title: "Riley,<br>Co-Pilot"
-lede: >-
-  Riley made the move from Arizona to California with me, and we've been exploring and getting used to our new home together ever since. Every house needs a yard, and this one is Riley's.
----
-<section class="block">
-      <div class="split flip reveal">
-        <figure>
-          <div class="frame"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-hero.jpg' | relative_url }}" data-ph="Riley's best portrait" alt="Riley the dog"></div>
-        </figure>
-        <div>
-          <div class="block-head"><h2>The file on Riley</h2></div>
-          <!-- EDIT: fill in Riley's details -->
-          <ul class="details">
-            <li><span>Breed</span><span class="todo">Breed</span></li>
-            <li><span>Age</span><span class="todo">Age</span></li>
-            <li><span>Hometown</span><span>Phoenix, AZ</span></li>
-            <li><span>Now living</span><span>Agoura Hills, CA</span></li>
-            <li><span>Job title</span><span>Co-pilot &amp; head of security</span></li>
-            <li><span>Known for</span><span>Sniffing absolutely everything</span></li>
-            <li><span>Nemesis</span><span>Birthday cakes (they never survive)</span></li>
-          </ul>
-          <button class="btn solid pet-btn" type="button" data-pet>Give Riley a pet ♥</button>
-          <div class="pet-count" data-pet-count aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riley · Nathan</title>
+<meta name="claude:search" content="A warm remembrance page for a dog named Riley inside a personal website: a large portrait, a short note, his file of jobs and habits, photo chapters from naps to beach days and trails, a short video, and a button that pulls up a random memory. Dark, glowing, photo-album feel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, light, a smile more than a tear. Past tense, no gloom.
+   IDEA: a photo album for a good dog, kept in the same well-made site.
+   PICTURE: Riley at the window, big, then chapters of photos and one short video.
+   COLOUR and TYPE: same dark ground and fonts as the site; warm sand and soft rose instead of the cool accents.
+   LAYOUT: portrait + note, his file, photo chapters, video, a quiet sunset close. */
+:root{color-scheme:dark;
+  --bg:#08090b;--bg2:#0e1013;--ink:#f2f3f1;--muted:#a0a3a9;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--glass:rgba(18,20,24,.62);
+  --tq:#2dd4bf;--sky:#4fb3ff;--peri:#8b93ff;--sand:#e9c46a;--rose:#ff9db8;--acc:var(--sand);
+  --sunset:linear-gradient(100deg,#ffb547,#ff6a4d 35%,#ff5fa2 65%,#5aa9ff);
+  --sans:"Aptos","Aptos Body","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.lbl{font:500 12px/1.45 var(--mono);color:var(--muted)}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.22}
+.g1{width:620px;height:620px;background:var(--sand);top:-260px;left:-180px}
+.g2{width:520px;height:520px;background:var(--rose);top:-200px;right:-160px;opacity:.16}
 
-    <section class="block">
-      <div class="block-head"><h2>Riley's photo album</h2><span class="count">Many more where these came from</span></div>
-      <div class="gallery">
-        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-1.jpg' | relative_url }}" data-ph="Riley on an adventure" alt="Riley on an adventure"></div></figure>
-        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-2.jpg' | relative_url }}" data-ph="Riley being goofy" alt="Riley being goofy"></div></figure>
-        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-3.jpg' | relative_url }}" data-ph="Riley asleep" alt="Riley asleep"></div></figure>
-        <figure class="reveal"><div class="frame square"><img loading="lazy" decoding="async" src="{{ '/assets/photos/riley-4.jpg' | relative_url }}" data-ph="Riley + you" alt="Riley and Nathan"></div></figure>
-      </div>
-    </section>
+.nav{position:sticky;top:14px;z-index:40;display:flex;justify-content:center;margin-top:14px;padding:0 10px}
+.pill{display:flex;align-items:center;gap:2px;padding:6px;border:1px solid var(--line2);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);overflow-x:auto;max-width:100%}
+.pill a{font:500 14px var(--sans);color:var(--muted);text-decoration:none;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+.pill a:hover{color:var(--ink)}
+.pill .me{color:var(--ink);font-weight:600;padding-left:8px}
+.pill .me i{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 200deg,var(--tq),var(--sky),var(--peri),var(--tq))}
 
-    <section class="block">
-      <div class="callout reveal">
-        <b>Where to find Riley:</b> usually on the trails, or supervising the bamboo out in <a href="{{ '/outdoors/' | relative_url }}">The Garden</a> next door.
-      </div>
-    </section>
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn.pri{border:0;color:#160a06;background:var(--sunset);background-size:180% 100%;transition:background-position .5s;box-shadow:0 10px 34px -10px rgba(255,106,77,.7)}
+.btn.pri:hover{background-position:100% 0}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(36px,6vw,80px) 0 clamp(28px,4vw,56px)}
+.frame{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 90px -40px rgba(233,196,106,.45)}
+.frame img{transition:opacity 1.2s ease}
+.frame img+img{position:absolute;inset:0;opacity:0}
+.frame img.show{opacity:1}
+.frame .tag{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(8,9,11,.66);backdrop-filter:blur(8px);font:500 12px var(--mono)}
+.eyebrow{font:500 13px var(--mono);color:var(--sand);margin-bottom:14px}
+.hero h1{font-size:clamp(64px,11vw,132px);letter-spacing:-.05em;line-height:.9;margin-bottom:18px}
+.hero .sub{font-size:clamp(19px,2vw,23px);color:var(--ink);margin-bottom:18px}
+.hero .note{color:var(--muted);max-width:52ch}
+.paw{display:inline-block;width:14px;height:14px;vertical-align:-1px;color:var(--sand)}
+
+/* File */
+.file{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:clamp(48px,7vw,96px)}
+.fact{border:1px solid var(--line);border-radius:20px;background:var(--bg2);padding:18px 20px}
+.fact dt{font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.fact dd{margin:0;font-size:18px;line-height:1.3}
+
+/* Chapters */
+.ch{margin-bottom:clamp(48px,7vw,96px)}
+.ch-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.ch h2{font-size:clamp(32px,4vw,46px)}
+.ch-head p{color:var(--muted);margin:0;max-width:46ch}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,18vw,240px)}
+.pic{position:relative;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg2);cursor:zoom-in}
+.pic img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{transform:scale(1.04)}
+.pic span{position:absolute;left:10px;right:10px;bottom:10px;text-align:left;padding:8px 12px;border-radius:14px;background:rgba(8,9,11,.66);backdrop-filter:blur(8px);font-size:14px;line-height:1.35}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+
+/* Video */
+.film{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:clamp(48px,7vw,96px)}
+.film video{aspect-ratio:9/16;max-height:620px;border-radius:24px;border:1px solid var(--line2);background:#000}
+.film h2{font-size:clamp(32px,4vw,46px);margin-bottom:14px}
+.film p{color:var(--muted)}
+.score{display:flex;gap:10px;margin-top:18px}
+.score div{flex:1;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--bg2)}
+.score b{display:block;font-size:30px;letter-spacing:-.03em}
+
+/* Close */
+.close{position:relative;border-radius:30px;overflow:hidden;min-height:clamp(360px,46vw,520px);display:grid;place-items:end start;margin-bottom:40px;border:1px solid var(--line2)}
+.close img{position:absolute;inset:0}
+.close::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,9,11,.85))}
+.close .in{position:relative;z-index:1;padding:clamp(24px,4vw,48px)}
+.close h2{font-size:clamp(38px,5.4vw,64px);margin-bottom:16px}
+.close .row{display:flex;gap:10px;flex-wrap:wrap}
+
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:24px 0 40px;border-top:1px solid var(--line)}
+footer a{text-decoration:none}
+
+.lb{width:min(1100px,100% - 24px);max-height:calc(100% - 24px);padding:0;border:0;border-radius:18px;background:#000;color:#fff;overflow:hidden}
+.lb::backdrop{background:rgba(5,5,8,.86);backdrop-filter:blur(6px)}
+.lb img{max-height:76vh;object-fit:contain}
+.lb .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#0b0d10;flex-wrap:wrap}
+.lb button{font:500 13px var(--sans);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.lb .cap{font-size:15px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.frame img,.pic img{transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.file{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.hero,.film{grid-template-columns:1fr}.film video{max-height:520px;margin-inline:auto;width:auto;max-width:100%}.pill a{padding:9px 10px}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+<nav class="nav" aria-label="Site"><div class="pill">
+  <a class="me" href="index.html"><i aria-hidden="true"></i>Nathan</a>
+  <a href="work.html">Work</a><a href="about.html">About me</a><a href="cool.html">Cool Stuff</a><a href="contact.html">Contact</a>
+</div></nav>
+
+<main class="wrap">
+<section class="hero">
+  <div class="frame rv" id="frame">
+    <img class="show" src="photos/riley/2729.jpg" alt="Riley with his paws up on a windowsill, looking in">
+    <img src="photos/riley/7212.jpg" alt="Riley lying on the patio in his harness" loading="lazy">
+    <img src="photos/riley/0962.jpg" alt="Riley in the front seat of the car, chin up" loading="lazy">
+    <img src="photos/riley/6142.jpg" alt="Riley on a cliff above the ocean" loading="lazy">
+    <span class="tag" id="frameTag">On duty</span>
+  </div>
+  <div class="rv">
+    <div class="eyebrow">In memory of a very good boy</div>
+    <h1>Riley</h1>
+    <p class="sub">Co-pilot. Head of security. Professional napper.</p>
+    <p class="note">Riley rode shotgun for a lot of my life: beach days, trail walks, long drives, and more naps on the rug than anyone could count. He sniffed absolutely everything and had opinions about the lawnmower. This page is here so he's still around.</p>
+    <a class="btn pri" href="#memory" id="shuffle">Show me a Riley memory</a>
+  </div>
+</section>
+
+<dl class="file rv" aria-label="The Riley file">
+  <div class="fact"><dt>Job title</dt><dd>Co-pilot &amp; head of security</dd></div>
+  <div class="fact"><dt>Known for</dt><dd>Sniffing absolutely everything</dd></div>
+  <div class="fact"><dt>Sworn enemies</dt><dd>Birthday cakes. The lawnmower.</dd></div>
+  <div class="fact"><dt>Favourite seat</dt><dd>Shotgun, window down</dd></div>
+</dl>
+
+<section class="ch rv">
+  <div class="ch-head"><h2>On duty</h2><p>Security was a full-time job, and he took it seriously.</p></div>
+  <div class="grid">
+    <button class="pic w2 h2" type="button" data-cap="Checking who's at the door. Every single time."><img src="photos/riley/2729.jpg" alt="Riley with his paws on a windowsill, looking in" loading="lazy" style="object-position:50% 30%"><span>Checking who's at the door</span></button>
+    <button class="pic h2" type="button" data-cap="Supervising the patio"><img src="photos/riley/7212.jpg" alt="Riley lying on the patio in his harness" loading="lazy"><span>Supervising the patio</span></button>
+    <button class="pic h2" type="button" data-cap="Perimeter check, all clear"><img src="photos/riley/3461.jpg" alt="Riley standing on wet concrete in his harness" loading="lazy"><span>Perimeter check, all clear</span></button>
+  </div>
+</section>
+
+<section class="ch rv">
+  <div class="ch-head"><h2>Off duty</h2><p>When the shift ended, he really committed to it.</p></div>
+  <div class="grid">
+    <button class="pic w2 h2" type="button" data-cap="Skipped leg day. Every day."><img src="photos/riley/5129.jpg" alt="Riley lying belly up on a red rug next to dumbbells" loading="lazy"><span>Skipped leg day. Every day.</span></button>
+    <button class="pic w2 h2" type="button" data-cap="Upside down is the correct way to nap"><img src="photos/riley/6077.jpg" alt="Riley lying upside down on the carpet, looking at the camera" loading="lazy" style="object-position:50% 70%"><span>Upside down is the correct way to nap</span></button>
+  </div>
+</section>
+
+<section class="ch rv">
+  <div class="ch-head"><h2>Out there</h2><p>Beaches, cliffs, trails and grass. He was always a few steps ahead.</p></div>
+  <div class="grid">
+    <button class="pic w2 h2" type="button" data-cap="Cliffside, checking the surf"><img src="photos/riley/6142.jpg" alt="Riley on a sandstone cliff above the ocean" loading="lazy"><span>Cliffside, checking the surf</span></button>
+    <button class="pic h2" type="button" data-cap="Leading the trail, as usual"><img src="photos/riley/7656.jpg" alt="Riley trotting toward the camera on a dirt trail" loading="lazy"><span>Leading the trail</span></button>
+    <button class="pic h2" type="button" data-cap="Top of the hill, tongue out"><img src="photos/riley/7862.jpg" alt="Riley on a hilltop with mountains behind him" loading="lazy"><span>Top of the hill</span></button>
+    <button class="pic h2" type="button" data-cap="Beach patrol"><img src="photos/riley/4368.jpg" alt="Riley walking on wet sand at the beach" loading="lazy"><span>Beach patrol</span></button>
+    <button class="pic" type="button" data-cap="Sunset sit"><img src="photos/riley/0863.jpg" alt="Riley lying on the grass at sunset with palm trees behind" loading="lazy"><span>Sunset sit</span></button>
+    <button class="pic w2" type="button" data-cap="Evening walk"><img src="photos/riley/9415.jpg" alt="Riley on a walk across a grassy yard" loading="lazy" style="object-position:50% 70%"><span>Evening walk</span></button>
+    <button class="pic" type="button" data-cap="Riding shotgun, chin up"><img src="photos/riley/0962.jpg" alt="Riley in the front seat of the car, chin up" loading="lazy" style="object-position:50% 30%"><span>Riding shotgun</span></button>
+    <button class="pic w2" type="button" data-cap="Best seat in the house"><img src="photos/riley/2808.jpg" alt="Riley close up in the sun with Nathan behind him" loading="lazy"><span>Best seat in the house</span></button>
+  </div>
+</section>
+
+<section class="film rv">
+  <video src="photos/riley/mower.mp4" poster="photos/riley/mower.jpg" controls muted loop playsinline preload="metadata" aria-label="Video of Riley facing off with a lawnmower"></video>
+  <div>
+    <div class="eyebrow">Footage from the archive</div>
+    <h2>Riley vs. the lawnmower</h2>
+    <p>A long-running rivalry. Every time the mower came out, Riley took up position and let it know exactly how he felt.</p>
+    <div class="score"><div><span class="lbl">Riley</span><b>Undefeated</b></div><div><span class="lbl">Lawnmower</span><b>Shaken</b></div></div>
+  </div>
+</section>
+
+<section class="close rv" id="memory">
+  <img src="photos/riley/6142.jpg" alt="" loading="lazy" style="object-position:50% 70%">
+  <div class="in">
+    <h2>Thanks for everything, bud.</h2>
+    <div class="row"><button class="btn pri" type="button" id="shuffle2">Another memory</button><a class="btn" href="cool.html">Back to Cool Stuff</a></div>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer><span class="lbl">Riley · forever head of security</span><a class="lbl" href="index.html">← Back to the main page</a></footer></div>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" alt=""><div class="bar2"><button type="button" id="lbPrev">← Prev</button><span class="cap" id="lbCap"></span><span><button type="button" id="lbNext">Next →</button> <button type="button" id="lbClose">Close</button></span></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+// Hero cross-fade
+const fr=$$('#frame img'),tags=['On duty','Supervising','Riding shotgun','Out there'];let fi=0;
+if(!reduce)setInterval(()=>{fr[fi].classList.remove('show');fi=(fi+1)%fr.length;fr[fi].classList.add('show');$('#frameTag').textContent=tags[fi]},4200);
+
+// Lightbox
+const pics=$$('.pic'),lb=$('#lb');let li=0;
+const show=i=>{li=(i+pics.length)%pics.length;const p=pics[li],im=p.querySelector('img');$('#lbImg').src=im.src;$('#lbImg').alt=im.alt;$('#lbCap').textContent=p.dataset.cap||''};
+pics.forEach((p,i)=>p.addEventListener('click',()=>{show(i);lb.showModal()}));
+$('#lbPrev').onclick=()=>show(li-1);$('#lbNext').onclick=()=>show(li+1);$('#lbClose').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+// Random memory
+const rnd=e=>{e.preventDefault();let n;do{n=Math.floor(Math.random()*pics.length)}while(n===li&&pics.length>1);show(n);lb.showModal()};
+$('#shuffle').addEventListener('click',rnd);$('#shuffle2').addEventListener('click',rnd);
+}
+</script>
+</body>
+</html>
