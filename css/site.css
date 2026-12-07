@@ -16,6 +16,8 @@
   --paper: #f7f3ea;
   --serif: "Fraunces", "Times New Roman", serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Aptos ships with Microsoft 365 and Windows 11; others get the closest system sans. */
+  --body: "Aptos", "Aptos Body", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --blackletter: "UnifrakturMaguntia", "Old English Text MT", "Fraunces", serif;
   color-scheme: light;
 }
@@ -58,7 +60,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.75 var(--mono);
+  font: 16px/1.7 var(--body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
