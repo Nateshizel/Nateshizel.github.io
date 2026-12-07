@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<section class="original-wrap">
+  <div class="kicker">From the archive · {{ page.year | default: "2024" }}</div>
+  <div class="original-note">
+    <p><b>You've found an original.</b> This is one of my very first pages from the web development bootcamp, kept as it was. Every house needs a time capsule.</p>
+    <a class="btn" href="{{ '/code/' | relative_url }}">← Back to The Studio</a>
+  </div>
+  <div class="original">
+    {{ content }}
+  </div>
+</section>

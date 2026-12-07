@@ -1,0 +1,20 @@
+---
+layout: default
+title: Room not found
+permalink: /404.html
+sitemap: false
+---
+<section class="room-hero not-found">
+  <div>
+    <div class="kicker">Error 404 · Unfinished room</div>
+    <div class="title-row"><h1 class="room-title">This room<br>isn't built yet.</h1><div class="num">404</div></div>
+    <p class="lede">You've found a part of the house that only exists on the blueprints. Maybe it's coming in the next renovation. Maybe Riley ate it. Either way, here's the floor plan.</p>
+    <div class="actions">
+      <a class="btn solid" href="{{ '/' | relative_url }}">Back to the front door</a>
+      <a class="btn" href="{{ '/gazette/' | relative_url }}">Read the Gazette</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="plan-frame">{% include plan.html current="none" %}</div>
+</section>

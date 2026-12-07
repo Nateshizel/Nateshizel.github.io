@@ -1,0 +1,35 @@
+{%- comment -%}
+  Guestbook powered by giscus (GitHub Discussions). It switches on automatically
+  once repo_id and category_id are filled in under `guestbook:` in _config.yml.
+{%- endcomment -%}
+<section class="guestbook" id="guestbook">
+  <div class="kicker">Sign in at the front door</div>
+  <h2>The guestbook</h2>
+  {%- if site.guestbook.repo_id != "" and site.guestbook.category_id != "" %}
+  <p class="muted">Leave a note, a recommendation, or a complaint about my movie rankings. Sign in with GitHub to post.</p>
+  <div class="giscus-frame">
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ site.guestbook.repo }}"
+      data-repo-id="{{ site.guestbook.repo_id }}"
+      data-category="{{ site.guestbook.category }}"
+      data-category-id="{{ site.guestbook.category_id }}"
+      data-mapping="specific"
+      data-term="Guestbook"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async></script>
+  </div>
+  {%- else %}
+  <div class="callout">
+    <b>The guestbook is being installed.</b> The pen's here, the book's on order.
+    Until then, sign it the old-fashioned way:
+    <a href="mailto:{{ site.email }}?subject=Signing%20your%20guestbook">send a note</a>.
+  </div>
+  {%- endif %}
+</section>

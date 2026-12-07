@@ -1,0 +1,75 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+
+{%- if page.categories contains "gazette" -%}
+{%- comment -%} ================= THE PORCH GAZETTE ARTICLE ================= {%- endcomment -%}
+{%- assign stories = site.categories.gazette -%}
+<div class="satire-banner" role="note"><b>Satire.</b> The Porch Gazette is a humor section. These stories are made up.</div>
+
+<article class="article">
+  <a class="article-back" href="{{ '/gazette/' | relative_url }}">← The Porch Gazette</a>
+  <div class="kicker">{{ page.tags | join: " · " | default: "Local" }}</div>
+  <h1 class="article-title">{{ page.title }}</h1>
+  {% if page.dek %}<p class="article-dek">{{ page.dek }}</p>{% endif %}
+  <div class="byline">
+    <span>By Nathan, Staff Writer, Editor &amp; Paperboy</span>
+    <span>{{ page.date | date: "%B %-d, %Y" }} · {{ minutes }} min read</span>
+  </div>
+  {% if page.image %}
+  <figure class="article-figure">
+    <div class="frame wide"><img src="{{ page.image | relative_url }}" data-ph="{{ page.image_ph | default: 'Story photo' }}" alt="{{ page.image_alt | default: page.title }}"></div>
+    {% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="article-body prose">
+    {{ content }}
+  </div>
+
+  {% if page.riley %}
+  <aside class="riley-take">
+    <div class="riley-avatar" aria-hidden="true">🐕</div>
+    <div><b>Riley's take</b><p>{{ page.riley }}</p></div>
+  </aside>
+  {% endif %}
+
+  {% if page.correction %}
+  <aside class="correction"><b>Correction:</b> {{ page.correction }}</aside>
+  {% endif %}
+
+  <div class="article-tools">
+    <button class="btn" type="button" data-copy-link hidden>Copy link</button>
+    <a class="btn" href="mailto:?subject={{ page.title | url_encode }}&amp;body={{ page.url | absolute_url | url_encode }}">Email to a friend</a>
+  </div>
+
+  {%- for s in stories -%}{%- if s.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+  {%- assign newer_i = idx | minus: 1 -%}{%- assign older_i = idx | plus: 1 -%}
+  <nav class="pager" aria-label="More stories">
+    {%- if older_i < stories.size -%}{%- assign o = stories[older_i] -%}
+      <a class="pager-prev" href="{{ o.url | relative_url }}"><span class="kicker">← Older story</span><span class="pager-title small">{{ o.title }}</span></a>
+    {%- else -%}<span></span>{%- endif -%}
+    {%- if idx > 0 -%}{%- assign nw = stories[newer_i] -%}
+      <a class="pager-next" href="{{ nw.url | relative_url }}"><span class="kicker">Newer story →</span><span class="pager-title small">{{ nw.title }}</span></a>
+    {%- else -%}
+      <a class="pager-next" href="{{ '/gazette/' | relative_url }}"><span class="kicker">Latest edition →</span><span class="pager-title small">Back to the front page</span></a>
+    {%- endif -%}
+  </nav>
+</article>
+
+{%- else -%}
+{%- comment -%} ================= WORKSHOP BUILD LOG ENTRY ================= {%- endcomment -%}
+<article class="article build-entry">
+  <a class="article-back" href="{{ '/build/' | relative_url }}">← The Workshop</a>
+  <div class="kicker">Build log · {{ page.date | date: "%B %Y" }}</div>
+  <h1 class="article-title">{{ page.title }}</h1>
+  {% if page.dek %}<p class="article-dek">{{ page.dek }}</p>{% endif %}
+  <div class="article-body prose">
+    {{ content }}
+  </div>
+  <div class="article-tools">
+    <a class="btn solid" href="{{ '/build/' | relative_url }}">See the whole build log →</a>
+  </div>
+</article>
+{%- endif -%}
