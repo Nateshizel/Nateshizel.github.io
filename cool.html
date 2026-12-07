@@ -79,6 +79,7 @@ button{font:inherit;color:inherit}
 .player .top{display:flex;gap:14px;align-items:center}
 .art{width:64px;height:64px;border-radius:12px;flex:none;background:conic-gradient(from 90deg,var(--acc),var(--peri),var(--sky),var(--acc));display:grid;place-items:center}
 .art i{width:18px;height:18px;border-radius:50%;background:#0b0d10}
+.art.img{background-size:cover;background-position:center}.art.img i{display:none}
 .player.playing .art{animation:spin 4s linear infinite;border-radius:50%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .player .t{font-weight:600;line-height:1.2}
@@ -269,7 +270,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     </div>
   </div>
   <div class="player" id="player">
-    <div class="top"><div class="art" aria-hidden="true"><i></i></div><div><div class="lbl">Profile song</div><div class="t">On repeat</div><div class="a">Nathan's playlist</div></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    <div class="top"><div class="art" id="psArt" aria-hidden="true"><i></i></div><div><div class="lbl" id="psLbl">Profile song</div><div class="t" id="psT">On repeat</div><div class="a" id="psA">Nathan's playlist</div></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
     <div class="bar"><i id="prog"></i></div>
     <div class="ctrl"><span class="lbl" id="time">0:00 / 3:30</span><button class="play" type="button" id="play" aria-label="Play"><svg viewBox="0 0 16 16" id="pIcon"><path d="M4 2l10 6-10 6z"/></svg></button><span class="lbl">Spotify</span></div>
   </div>
@@ -492,12 +493,26 @@ setAcc(store.get('acc','#2dd4bf'));
 (()=>{const el=document.getElementById('spEmbed');if(!el)return;
  if(/github\.io$|nateshizel/i.test(location.hostname)){el.classList.add('live');
   el.innerHTML='<iframe title="Nathan\'s Spotify playlist" src="https://open.spotify.com/embed/playlist/'+el.dataset.pl+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'}})();
-// Profile song (visual only until Spotify is connected)
-const pl=$('#player'),pb=$('#play'),prog=$('#prog'),time=$('#time');let t=0,timer=null;
-const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-pb.addEventListener('click',()=>{const on=!pl.classList.contains('playing');pl.classList.toggle('playing',on);pb.setAttribute('aria-label',on?'Pause':'Play');
-  $('#pIcon').innerHTML=on?'<path d="M3 2h4v12H3zM9 2h4v12H9z"/>':'<path d="M4 2l10 6-10 6z"/>';
-  if(on){toast('The full playlist is in the Music tab.');openTab('music',true);timer=setInterval(()=>{t=(t+1)%210;prog.style.setProperty('--w',t/210*100+'%');time.textContent=fmt(t)+' / 3:30'},1000)}else clearInterval(timer)});
+// Profile song: live from Last.fm (Nathan's Spotify plays). Now playing if live, else most played this week.
+{const LF='https://ws.audioscrobbler.com/2.0/?format=json&api_key=1312fdb82003af160a4366c4aca7ed94&user=Nateshizel&method=';
+ const pl=$('#player'),pb=$('#play'),prog=$('#prog'),time=$('#time'),art=$('#psArt');let cur=null;
+ const img=list=>{const u=(list||[]).map(i=>i['#text']).filter(Boolean).pop()||'';return /2a96cbd8b46e442fc41c2b86b821562f/.test(u)?'':u};
+ const show=(label,title,artist,cover,sub,w,live)=>{$('#psLbl').textContent=label;$('#psT').textContent=title;$('#psA').textContent=artist;time.textContent=sub;
+   prog.style.setProperty('--w',w+'%');pl.classList.toggle('playing',live);
+   if(cover){art.style.backgroundImage='url("'+cover.replace(/"/g,'')+'")';art.classList.add('img')}else{art.style.backgroundImage='';art.classList.remove('img')}
+   pb.setAttribute('aria-label','Play '+title+' on Spotify');cur={title,artist}};
+ const get=async m=>{const r=await fetch(LF+m);if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.error)throw new Error(j.message);return j};
+ const load=async()=>{try{
+     const rec=await get('user.getrecenttracks&limit=1');const last=[].concat(rec.recenttracks.track||[])[0];
+     if(last&&last['@attr']&&last['@attr'].nowplaying==='true'){show('Now playing',last.name,last.artist['#text'],img(last.image),'Live right now',100,true);return}
+     const top=await get('user.gettoptracks&period=7day&limit=1');const t=[].concat(top.toptracks.track||[])[0];
+     if(t){let cover='';try{const info=await get('track.getInfo&artist='+encodeURIComponent(t.artist.name)+'&track='+encodeURIComponent(t.name));cover=img(info.track&&info.track.album&&info.track.album.image)}catch(e){}
+       const n=+t.playcount||0;show('Most played this week',t.name,t.artist.name,cover,n+(n===1?' play':' plays')+' this week',Math.min(100,n*5),false);return}
+     if(last)show('Last played',last.name,last.artist['#text'],img(last.image),'Recently',40,false);
+   }catch(e){/* keep the playlist card if Last.fm is unreachable */}};
+ load();setInterval(load,60000);
+ pb.addEventListener('click',()=>{if(cur){window.open('https://open.spotify.com/search/'+encodeURIComponent(cur.title+' '+cur.artist),'_blank','noopener')}else{toast('The full playlist is in the Music tab.');openTab('music',true)}});
+}
 
 // Tabs
 const tabs=$$('.tab');
