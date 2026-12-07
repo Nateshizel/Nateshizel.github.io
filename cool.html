@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan · Cool Stuff</title>
+<meta name="claude:search" content="A playful, MySpace-style profile page that sits inside a polished personal website: profile header with mood and a profile song, a Top 8 of favourite things, a colour picker that re-themes the page, and category tabs for flying, field work, exploring, a dog, movies and games, the gym and music, each with something interactive like a tilting airplane attitude indicator, CAD layer toggles, flip cards and a pet button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the fun side of the same person: warm, jokey, still well made.
+   IDEA: a MySpace profile rebuilt as a modern product page: Top 8, profile song, mood, pick-your-colour.
+   PICTURE: the profile card and Top 8 grid up top, then one interactive object per category.
+   COLOUR and TYPE: same dark glass and fonts as the main site; each category has its own accent; the visitor can re-colour the page.
+   LAYOUT: profile header, Top 8 + interests side by side, sticky category tabs, one panel per category. */
+:root{color-scheme:dark;
+  --bg:#08090b;--bg2:#0e1013;--ink:#f2f3f1;--muted:#979ba3;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--glass:rgba(18,20,24,.62);
+  --tq:#2dd4bf;--sky:#4fb3ff;--peri:#8b93ff;--mint:#7ee8a8;--sand:#e9c46a;--rose:#ff7aa8;
+  --acc:var(--tq);
+  --sunset:linear-gradient(100deg,#ffb547,#ff6a4d 35%,#ff5fa2 65%,#5aa9ff);
+  --sans:"Aptos","Aptos Body","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.lbl{font:500 12px/1.45 var(--mono);color:var(--muted)}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.5}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);opacity:.28;transition:background .6s}
+.g1{width:560px;height:560px;background:var(--acc);top:-240px;left:-140px}
+.g2{width:480px;height:480px;background:var(--sky);top:-160px;right:-120px}
+
+/* Nav (same as the main page) */
+.nav{position:sticky;top:14px;z-index:40;display:flex;justify-content:center;margin-top:14px;padding:0 10px}
+.pill{display:flex;align-items:center;gap:2px;padding:6px;border:1px solid var(--line2);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 40px -12px rgba(0,0,0,.7);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.pill a{font:500 14px var(--sans);color:var(--muted);text-decoration:none;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+.pill a:hover{color:var(--ink)}
+.pill a.on{color:var(--ink);background:rgba(255,255,255,.08)}
+.pill .me{color:var(--ink);font-weight:600;padding-left:8px}
+.pill .me i{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 200deg,var(--tq),var(--sky),var(--peri),var(--tq))}
+
+.card{position:relative;border-radius:22px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:3;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),var(--acc),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.spot:hover::after{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn.pri{border:0;color:#160a06;background:var(--sunset);background-size:180% 100%;transition:background-position .5s;box-shadow:0 10px 34px -10px rgba(255,106,77,.7)}
+.btn.pri:hover{background-position:100% 0}
+.ask{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--sand)}
+.ask::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sand)}
+
+/* Profile header */
+.profile{margin-top:clamp(36px,6vw,70px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,380px);gap:clamp(20px,3vw,36px);align-items:center;padding:clamp(20px,3vw,30px)}
+.avatar{width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:28px;padding:2px;background:conic-gradient(from 180deg,var(--acc),var(--sky),var(--peri),var(--acc));position:relative}
+.avatar img{border-radius:26px;object-position:center 30%}
+.avatar .on{position:absolute;right:-4px;bottom:-4px;font:600 11px var(--mono);background:#0c2a20;color:var(--mint);border:1px solid rgba(126,232,168,.5);border-radius:999px;padding:3px 9px}
+.profile h1{font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.05em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px;color:var(--muted);font-size:15px}
+.meta b{color:var(--ink);font-weight:600}
+.mood{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line2);font-size:15px}
+.mood span{color:var(--acc);font:500 12px var(--mono)}
+.swatches{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;padding:0;outline-offset:2px}
+.sw[aria-pressed=true]{border-color:#fff}
+
+/* Profile song player */
+.player{border-radius:18px;border:1px solid var(--line2);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 16%,transparent),rgba(255,255,255,.02));padding:16px}
+.player .top{display:flex;gap:14px;align-items:center}
+.art{width:64px;height:64px;border-radius:12px;flex:none;background:conic-gradient(from 90deg,var(--acc),var(--peri),var(--sky),var(--acc));display:grid;place-items:center}
+.art i{width:18px;height:18px;border-radius:50%;background:#0b0d10}
+.player.playing .art{animation:spin 4s linear infinite;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player .t{font-weight:600;line-height:1.2}
+.player .a{color:var(--muted);font-size:14px}
+.eq{display:flex;gap:3px;align-items:end;height:18px;margin-left:auto}
+.eq i{width:3px;height:4px;border-radius:2px;background:var(--acc)}
+.player.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{from{height:3px}to{height:18px}}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin:14px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w,0%);background:var(--acc);border-radius:4px}
+.ctrl{display:flex;justify-content:space-between;align-items:center}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#0b0d10;cursor:pointer;display:grid;place-items:center}
+.play svg{width:16px;height:16px;fill:currentColor}
+
+/* Top 8 + interests */
+.row2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;margin-top:14px}
+.box{padding:clamp(18px,2.6vw,26px)}
+.box h2{font-size:1.5rem;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.top8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.t8{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;border:1px solid var(--line2);background:#121419;cursor:pointer;padding:0;text-align:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.t8:hover{transform:translateY(-3px) rotate(-1deg)}
+.t8 img{transition:transform .6s}.t8:hover img{transform:scale(1.06)}
+.t8 .n{position:absolute;top:8px;left:8px;font:600 11px var(--mono);background:rgba(8,9,11,.7);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 8px;z-index:2}
+.t8 .c{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;font-size:13px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.78));z-index:2;color:#fff}
+.t8 .art2{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(1.4rem,3vw,2rem)/1 var(--sans);letter-spacing:-.04em;text-align:center;padding:10px}
+.interests{margin:0;display:grid;gap:0}
+.interests div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.interests dt{font:500 12px var(--mono);color:var(--acc);padding-top:3px}
+.interests dd{margin:0;color:var(--muted)}
+.interests dd b{color:var(--ink);font-weight:600}
+
+/* Category tabs */
+.tabs{position:sticky;top:76px;z-index:30;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin-top:clamp(40px,6vw,70px);background:linear-gradient(var(--bg) 70%,transparent)}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--muted);font-weight:500;font-size:15px;cursor:pointer}
+.tab i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tab[aria-selected=true]{background:var(--c);color:#071512;border-color:transparent}
+.tab[aria-selected=true] i{background:#071512}
+.panel{display:none;padding-top:20px}
+.panel.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.phead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.phead h2{font-size:clamp(2rem,4vw,2.8rem)}
+.phead p{color:var(--muted);max-width:52ch;margin:0}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:14px;align-items:start}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:minmax(150px,1fr)}
+.pic{border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;padding:0;background:#000;position:relative}
+.pic img{transition:transform .7s}.pic:hover img{transform:scale(1.05)}
+.pic span{position:absolute;left:10px;bottom:10px;font:500 12px var(--mono);color:#fff;background:rgba(8,9,11,.6);border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:999px;backdrop-filter:blur(8px)}
+.pic.big{grid-column:span 2}
+.slot{border:1px dashed var(--line2);border-radius:18px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:14px;min-height:150px}
+
+/* Flying: attitude indicator */
+.ai-wrap{padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ai{width:min(320px,100%);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;border:10px solid #1b1d22;box-shadow:inset 0 0 0 2px #000,0 0 0 1px var(--line2),0 30px 60px -20px rgba(0,0,0,.8);cursor:grab;touch-action:none}
+.ai .horizon{position:absolute;inset:-50%;transform:rotate(var(--roll,0deg)) translateY(var(--pitch,0px));transition:transform .15s ease-out;background:linear-gradient(#3a8eea 0 50%,#8a5a2b 50% 100%)}
+.ai .horizon::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#fff}
+.ai .ladder{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
+.ai .ladder i{display:block;height:2px;background:rgba(255,255,255,.85);margin:13px auto}
+.ai .plane{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;height:12px}
+.ai .plane::before,.ai .plane::after{content:"";position:absolute;top:0;width:36%;height:5px;background:var(--sand);border-radius:2px}
+.ai .plane::before{left:0}.ai .plane::after{right:0}
+.ai .dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--sand)}
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.readouts div{border:1px solid var(--line2);border-radius:12px;padding:8px 10px;text-align:center}
+.readouts b{display:block;font:600 1.2rem var(--mono);color:var(--c)}
+
+/* Field: mini CAD */
+.cad{padding:0}
+.cad-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cad svg{display:block;width:100%;height:auto;font:10px var(--mono);background-image:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:18px 18px}
+.cad .chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line)}
+.chip{font:500 12px var(--mono);background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:999px;padding:6px 11px 6px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:34px}
+.chip i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.chip[aria-pressed=false]{color:var(--muted);opacity:.6}.chip[aria-pressed=false] i{background:transparent;outline:1px solid var(--c)}
+.layer{transition:opacity .3s}.layer.off{opacity:0}
+
+/* Riley */
+.riley{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
+.file{padding:24px}
+.file dl{margin:0 0 20px}
+.file div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.file dt{color:var(--muted)}.file dd{margin:0;text-align:right}
+.petrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.heart{position:fixed;z-index:80;pointer-events:none;font-size:24px;color:var(--rose);animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-90px) scale(1.5);opacity:0}}
+
+/* Movies: flip cards */
+.flips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flip{display:block;width:100%;perspective:900px;aspect-ratio:3/4;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.flip .in{display:block;position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:18px;display:flex;flex-direction:column;border:1px solid var(--line2);overflow:hidden}
+.front{background:radial-gradient(400px 260px at 20% 0%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%),#111318}
+.front .rk{font:700 4.6rem/1 var(--sans);letter-spacing:-.06em;color:var(--c)}
+.front h3{margin-top:auto;font-size:1.25rem}
+.front .lbl{margin-top:6px}
+.back{transform:rotateY(180deg);background:#111318;justify-content:center}
+.back p{font-size:1.15rem;line-height:1.4;margin:0}
+.back .lbl{margin-top:14px}
+
+/* Gym: PR board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pr{padding:20px;border-radius:18px;border:1px solid var(--line2);background:#111318}
+.pr span{font:500 12px var(--mono);color:var(--muted)}
+.pr b{display:block;font:600 2.2rem/1.1 var(--sans);letter-spacing:-.04em;color:var(--c);margin-top:6px}
+.meter{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--c);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.panel.on .meter i{width:var(--w)}
+
+/* Music */
+.embeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.embed{min-height:220px;border-radius:18px;border:1px dashed var(--line2);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px;background:linear-gradient(160deg,rgba(30,215,96,.08),transparent)}
+.embed.sp.live{padding:0;border:0;background:none;overflow:hidden}
+.embed.sp.live iframe{width:100%;height:352px;border:0;border-radius:18px;display:block}
+.embed.yt{background:linear-gradient(160deg,rgba(255,0,51,.08),transparent)}
+.embed h3{font-size:1.2rem}
+.embed p{color:var(--muted);font-size:15px;margin:0}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.rec{position:relative;aspect-ratio:1;cursor:pointer;background:none;border:0;padding:0}
+.rec .sleeve{position:absolute;inset:0;border-radius:12px;z-index:2;border:1px solid var(--line2);display:flex;align-items:flex-end;padding:12px;font-weight:600;font-size:14px;background:linear-gradient(160deg,var(--c),#111318 85%)}
+.rec .vinyl{position:absolute;inset:6%;border-radius:50%;z-index:1;background:radial-gradient(circle,var(--c) 0 13%,#111 14% 16%,#1a1a1a 17% 100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rec:hover .vinyl,.rec:focus-visible .vinyl{transform:translateX(34%) rotate(180deg)}
+
+/* Lightbox + toast */
+.lb{width:min(1100px,100% - 24px);max-height:calc(100% - 24px);padding:0;border:0;border-radius:18px;background:#000;color:#fff;overflow:hidden}
+.lb::backdrop{background:rgba(5,5,8,.86);backdrop-filter:blur(6px)}
+.lb img{max-height:76vh;object-fit:contain}
+.lb .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#0b0d10}
+.lb button{font:500 13px var(--sans);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:90;background:#f2f3f1;color:#0b0b0d;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;transition:.3s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:60px 0 50px}
+
+@media (max-width:900px){
+  .profile{grid-template-columns:auto minmax(0,1fr)}
+  .player{grid-column:1/-1}
+  .row2,.split,.riley{grid-template-columns:1fr}
+  .flips,.board,.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .profile{grid-template-columns:1fr}
+  .top8{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .embeds{grid-template-columns:1fr}
+  .interests div{grid-template-columns:90px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Building time-lapse */
+.lapse{padding:0}
+.lapse-view{position:relative;aspect-ratio:16/9;background:#000}
+.lapse-view img{position:absolute;inset:0;opacity:0}
+.lapse-date{position:absolute;left:14px;top:14px;font:500 13px var(--mono);background:rgba(8,9,11,.7);border:1px solid var(--line2);padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px)}
+.lapse-ctl{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.lapse-ctl input{flex:1;accent-color:var(--sand);min-height:44px}
+.lapse-ctl .play{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--sand);display:grid;place-items:center;cursor:pointer}
+.lapse-ctl .play svg{width:16px;height:16px;fill:#1a1406}
+.pic.vid{cursor:default}.pic.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.crit{font-size:1.3rem;margin:26px 0 12px}
+.crits{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:180px}
+@media (max-width:760px){.crits{grid-template-columns:repeat(2,minmax(0,1fr))}#p-explore .pics,#p-build .pics,#p-gym .pics{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:160px!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+<nav class="nav" aria-label="Site"><div class="pill">
+  <a class="me" href="index.html"><i aria-hidden="true"></i>Nathan</a>
+  <a href="work.html">Work</a><a href="about.html">About me</a><a class="on" href="cool.html" aria-current="page">Cool Stuff</a><a href="contact.html">Contact</a>
+</div></nav>
+
+<main class="wrap">
+<!-- Profile -->
+<section class="card profile spot" aria-label="Profile">
+  <div class="avatar"><img src="photos/avatar-art.jpg" alt="Illustrated portrait of Nathan in sunglasses with Riley at sunset" style="object-position:50% 20%"><span class="on">● Online</span></div>
+  <div>
+    <div class="lbl">Nathan's space</div>
+    <h1>Nathan</h1>
+    <div class="meta"><span><b>Phoenix, AZ</b></span><span>Fourth-generation native</span><span>Forever co-pilot: <a href="riley.html"><b>Riley</b></a></span></div>
+    <div class="mood"><span>Mood</span> 72° in December and not apologizing</div>
+    <div class="swatches" role="group" aria-label="Pick this page's color">
+      <span class="lbl">Customize my profile:</span>
+      <button class="sw" type="button" style="--c:#2dd4bf" data-c="#2dd4bf" aria-label="Turquoise" aria-pressed="true"></button>
+      <button class="sw" type="button" style="--c:#4fb3ff" data-c="#4fb3ff" aria-label="Sky blue" aria-pressed="false"></button>
+      <button class="sw" type="button" style="--c:#8b93ff" data-c="#8b93ff" aria-label="Periwinkle" aria-pressed="false"></button>
+      <button class="sw" type="button" style="--c:#e9c46a" data-c="#e9c46a" aria-label="Desert gold" aria-pressed="false"></button>
+      <button class="sw" type="button" style="--c:#ff7aa8" data-c="#ff7aa8" aria-label="Pink" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="player" id="player">
+    <div class="top"><div class="art" aria-hidden="true"><i></i></div><div><div class="lbl">Profile song</div><div class="t">On repeat</div><div class="a">Nathan's playlist</div></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="ctrl"><span class="lbl" id="time">0:00 / 3:30</span><button class="play" type="button" id="play" aria-label="Play"><svg viewBox="0 0 16 16" id="pIcon"><path d="M4 2l10 6-10 6z"/></svg></button><span class="lbl">Spotify</span></div>
+  </div>
+</section>
+
+<!-- Top 8 + Interests -->
+<div class="row2">
+  <section class="card box spot" aria-labelledby="t8h">
+    <h2 id="t8h">Nathan's Top 8 <span class="lbl">Click one</span></h2>
+    <div class="top8">
+      <button class="t8" type="button" data-go="riley"><span class="n">1</span><img src="photos/riley/2729.jpg" alt="Riley with his paws on a windowsill"><span class="c">Riley</span></button>
+      <button class="t8" type="button" data-go="fly"><span class="n">2</span><img src="photos/cockpit.jpg" alt="A glass cockpit instrument panel"><span class="c">Flying</span></button>
+      <button class="t8" type="button" data-go="movies" style="background:radial-gradient(circle at 30% 20%,#2f6b2b,#0d1a0c)"><span class="n">3</span><span class="art2" style="color:#b6f09c">HALO 2</span><span class="c">System link only</span></button>
+      <button class="t8" type="button" data-go="movies" style="background:radial-gradient(circle at 70% 20%,#6b5320,#140f05)"><span class="n">4</span><span class="art2" style="color:#f6d98a;font-size:1.2rem">The Fellowship of the Ring</span><span class="c">Movie #1</span></button>
+      <button class="t8" type="button" data-go="explore"><span class="n">5</span><img src="photos/cave.jpg" alt="A sea cave opening onto the ocean"><span class="c">The coast</span></button>
+      <button class="t8" type="button" data-go="field"><span class="n">6</span><img src="photos/survey.jpg" alt="A survey total station on a tripod"><span class="c">Survey days</span></button>
+      <button class="t8" type="button" data-go="phx" style="background:linear-gradient(#ff9a5a,#c8475a 55%,#3b1d3a)"><span class="n">7</span><span class="art2" style="color:#fff">PHX</span><span class="c">Home</span></button>
+      <button class="t8" type="button" data-go="music" style="background:conic-gradient(from 90deg,#2dd4bf,#8b93ff,#4fb3ff,#2dd4bf)"><span class="n">8</span><span class="art2" style="color:#08090b">♫</span><span class="c">Music</span></button>
+    </div>
+  </section>
+  <section class="card box spot" aria-labelledby="inh">
+    <h2 id="inh">Interests</h2>
+    <dl class="interests">
+      <div><dt>General</dt><dd><b>Flying</b>, building things, surveying, exploring the coast, the gym</dd></div>
+      <div><dt>Music</dt><dd>See the playlist in the Music tab</dd></div>
+      <div><dt>Movies</dt><dd><b>Fellowship of the Ring</b>, The Empire Strikes Back, The Dark Knight</dd></div>
+      <div><dt>Games</dt><dd><b>Halo 2</b>, four Xboxes, system link</dd></div>
+      <div><dt>Heroes</dt><dd>Riley, mostly</dd></div>
+      <div><dt>Hometown</dt><dd>Phoenix, where 68° counts as a cold front</dd></div>
+    </dl>
+  </section>
+</div>
+
+<!-- Categories -->
+<div class="tabs" role="tablist" aria-label="Categories">
+  <button class="tab" role="tab" data-t="fly" style="--c:var(--sky)" aria-selected="true"><i></i>Flying</button>
+  <button class="tab" role="tab" data-t="field" style="--c:var(--tq)" aria-selected="false"><i></i>In the field</button>
+  <button class="tab" role="tab" data-t="build" style="--c:var(--sand)" aria-selected="false"><i></i>Building</button>
+  <button class="tab" role="tab" data-t="explore" style="--c:var(--mint)" aria-selected="false"><i></i>Exploring</button>
+  <button class="tab" role="tab" data-t="riley" style="--c:var(--rose)" aria-selected="false"><i></i>Riley</button>
+  <button class="tab" role="tab" data-t="movies" style="--c:var(--sand)" aria-selected="false"><i></i>Movies &amp; games</button>
+  <button class="tab" role="tab" data-t="gym" style="--c:#ff8a5c" aria-selected="false"><i></i>Sports &amp; gym</button>
+  <button class="tab" role="tab" data-t="music" style="--c:var(--peri)" aria-selected="false"><i></i>Music</button>
+</div>
+
+<section class="panel on" id="p-fly" role="tabpanel" style="--c:var(--sky)">
+  <div class="phead"><h2>Flying</h2><p>Move your mouse (or drag your finger) over the instrument to fly it. Keep the yellow wings on the line.</p></div>
+  <div class="split">
+    <div class="card ai-wrap spot">
+      <div class="ai" id="ai" role="img" aria-label="An interactive attitude indicator that tilts as you move the pointer">
+        <div class="horizon"><div class="ladder" aria-hidden="true"><i style="width:40px"></i><i style="width:70px"></i><i style="width:0"></i><i style="width:70px"></i><i style="width:40px"></i></div></div>
+        <div class="plane"></div><div class="dot"></div>
+      </div>
+      <div class="readouts" style="--c:var(--sky)"><div><span class="lbl">Bank</span><b id="bank">0°</b></div><div><span class="lbl">Pitch</span><b id="pitch">0°</b></div><div><span class="lbl">Status</span><b id="stat" style="font-size:.95rem">Level</b></div></div>
+    </div>
+    <div class="pics">
+      <button class="pic big" type="button" data-cap="Preflight"><img src="photos/plane.jpg" alt="A white single-engine airplane on the ramp"><span>Preflight</span></button>
+      <button class="pic" type="button" data-cap="Left seat"><img src="photos/cockpit.jpg" alt="A glass cockpit instrument panel"><span>Left seat</span></button>
+      <button class="pic" type="button" data-cap="Rotor day"><img src="photos/heli.jpg" alt="A small helicopter in a hangar"><span>Rotor day</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-field" role="tabpanel" style="--c:var(--tq)">
+  <div class="phead"><h2>In the field</h2><p>Lot lines, layers and late nights. Toggle the drawing layers, then open the photos.</p></div>
+  <div class="split">
+    <div class="card cad">
+      <div class="cad-bar"><span class="lbl">field-sheet.dwg</span><span class="lbl">Agoura Hills, CA</span></div>
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <g class="layer" data-l="topo"><path d="M-5 50 C 100 20, 220 110, 405 40" stroke="#7ee8a8" fill="none" opacity=".4"/><path d="M-5 130 C 110 100, 220 180, 405 120" stroke="#7ee8a8" fill="none" opacity=".4"/><path d="M-5 220 C 120 180, 240 260, 405 200" stroke="#7ee8a8" fill="none" opacity=".4"/></g>
+        <g class="layer" data-l="lot"><path d="M60 50 L340 30 L370 250 L80 275 Z" stroke="#4fb3ff" stroke-width="1.6" fill="none" stroke-dasharray="14 4 3 4"/><text x="150" y="30" fill="#4fb3ff" transform="rotate(-4 200 36)">N 85°23'10" E  281.6'</text></g>
+        <g class="layer" data-l="bldg"><path d="M150 110 h110 v52 h-44 v64 h-66 z" stroke="#2dd4bf" stroke-width="2" fill="rgba(45,212,191,.12)"/></g>
+        <g class="layer" data-l="pts"><g fill="#e9c46a"><circle cx="60" cy="50" r="3"/><circle cx="340" cy="30" r="3"/><circle cx="370" cy="250" r="3"/><circle cx="80" cy="275" r="3"/></g><text x="66" y="66" fill="#e9c46a">PT 1</text><text x="300" y="46" fill="#e9c46a">PT 2</text><text x="330" y="244" fill="#e9c46a">PT 3</text><text x="88" y="268" fill="#e9c46a">PT 4</text></g>
+      </svg>
+      <div class="chips" role="group" aria-label="Drawing layers">
+        <button class="chip" type="button" aria-pressed="true" data-t="lot" style="--c:#4fb3ff"><i></i>Boundary</button>
+        <button class="chip" type="button" aria-pressed="true" data-t="bldg" style="--c:#2dd4bf"><i></i>Footprint</button>
+        <button class="chip" type="button" aria-pressed="true" data-t="topo" style="--c:#7ee8a8"><i></i>Topo</button>
+        <button class="chip" type="button" aria-pressed="true" data-t="pts" style="--c:#e9c46a"><i></i>Survey points</button>
+      </div>
+    </div>
+    <div class="pics">
+      <button class="pic big" type="button" data-cap="Total station, hillside lot"><img src="photos/survey.jpg" alt="A survey total station on a tripod overlooking a hillside neighborhood"><span>Total station</span></button>
+      <button class="pic" type="button" data-cap="Site plan in CAD"><img src="photos/cad.jpg" alt="A site plan drawn in CAD on a black screen"><span>Site plan</span></button>
+      <button class="pic" type="button" data-cap="Fiber splice tray"><img src="photos/fiber.jpg" alt="Color-coded fiber optic strands in a splice tray"><span>Fiber</span></button>
+      <button class="pic" type="button" data-cap="Data collector and total station"><img src="photos/field/4337.jpg" alt="A survey data collector held up in front of a total station on a hillside" loading="lazy"><span>Data collector</span></button>
+      <button class="pic" type="button" data-cap="Prism on the pole"><img src="photos/field/5498.jpg" alt="A survey prism close up on a job site" loading="lazy"><span>Prism</span></button>
+      <button class="pic big" type="button" data-cap="Topo survey in CAD"><img src="photos/field/5562.jpg" alt="A topographic survey drawing in CAD with colored contour lines" loading="lazy"><span>Topo in CAD</span></button>
+      <button class="pic" type="button" data-cap="Setting up on a sunny lot"><img src="photos/field/5533.jpg" alt="A survey tripod set up on a grassy lot in bright sun" loading="lazy"><span>Set up</span></button>
+      <button class="pic" type="button" data-cap="Contours, zoomed in"><img src="photos/field/5564.jpg" alt="A close view of contour lines in a CAD survey drawing" loading="lazy"><span>Contours</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-build" role="tabpanel" style="--c:var(--sand)">
+  <div class="phead"><h2>Building</h2><p>Demo, dirt, rebuild. Drag the slider to watch a backyard remodel happen.</p></div>
+  <div class="lapse card">
+    <div class="lapse-view" id="lapse">
+      <img src="photos/build/cam1.jpg" alt="Backyard remodel, week one, from a security camera">
+      <img src="photos/build/cam2.jpg" alt="Backyard remodel, week two" loading="lazy">
+      <img src="photos/build/cam3.jpg" alt="Backyard remodel, mid-March" loading="lazy">
+      <img src="photos/build/cam4.jpg" alt="Backyard remodel, early April" loading="lazy">
+      <span class="lapse-date" id="lapseDate">Feb 7, 2024</span>
+    </div>
+    <div class="lapse-ctl"><button class="play" type="button" id="lapsePlay" aria-label="Play time-lapse"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
+      <input type="range" id="lapseR" min="0" max="3" step="0.01" value="0" aria-label="Time-lapse position">
+      <span class="lbl" id="lapseN">1 / 4</span></div>
+  </div>
+  <div class="pics" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;margin-top:14px">
+    <button class="pic big" type="button" data-cap="Backyard, cleared to dirt"><img src="photos/build/3511.jpg" alt="A backyard cleared down to dirt and gravel along a wood fence" loading="lazy"><span>Cleared</span></button>
+    <button class="pic" type="button" data-cap="Fence line, before"><img src="photos/build/3509.jpg" alt="A dirt yard along an old wood fence under a tree" loading="lazy"><span>Before</span></button>
+    <button class="pic" type="button" data-cap="Haul-off day"><img src="photos/build/3510.jpg" alt="A wheelbarrow, pallets and debris in a yard" loading="lazy"><span>Haul-off</span></button>
+    <button class="pic" type="button" data-cap="Bathroom demo"><img src="photos/build/3519.jpg" alt="A bathroom vanity with the sink removed and tools on the counter" loading="lazy"><span>Bathroom demo</span></button>
+    <button class="pic" type="button" data-cap="Vanity out"><img src="photos/build/3521.jpg" alt="A bathroom mid-remodel with tools on the toilet tank" loading="lazy"><span>Vanity out</span></button>
+    <button class="pic" type="button" data-cap="New fixtures waiting"><img src="photos/build/3520.jpg" alt="A new sink basin and supplies on a bathroom floor" loading="lazy"><span>Fixtures</span></button>
+    <button class="pic" type="button" data-cap="Site supervisor (unpaid)"><img src="photos/build/3562.jpg" alt="A gray cat lying on stacked bricks in a garden" loading="lazy"><span>Site supervisor</span></button>
+    <button class="pic big" type="button" data-cap="Scaffolding with a view"><img src="photos/build/3875.jpg" alt="Scaffolding over a pool deck looking out to the ocean" loading="lazy"><span>Scaffolding with a view</span></button>
+    <button class="pic" type="button" data-cap="Exterior paint and frame"><img src="photos/build/3865.jpg" alt="An orange exterior wall with scaffolding beside a pool" loading="lazy"><span>Exterior</span></button>
+    <button class="pic" type="button" data-cap="Entry floor install"><img src="photos/build/6059.jpg" alt="New wood flooring being laid in an entryway" loading="lazy"><span>Entry floor</span></button>
+  </div>
+</section>
+
+<section class="panel" id="p-explore" role="tabpanel" style="--c:var(--mint)">
+  <div class="phead"><h2>Exploring</h2><p>The coast, the hills, red rock country, and whoever I meet along the way.</p></div>
+  <div class="pics" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px">
+    <button class="pic big" type="button" data-cap="Sea caves, Malibu coast"><img src="photos/cave.jpg" alt="Looking out of a sea cave toward the ocean"><span>Sea caves</span></button>
+    <button class="pic" type="button" data-cap="Malibu coast"><img src="photos/coast.jpg" alt="Rocky cliffs on a beach under a cloudy sky"><span>The coast</span></button>
+    <button class="pic" type="button" data-cap="Golden Gate"><img src="photos/bridge.jpg" alt="The Golden Gate Bridge in morning fog"><span>Golden Gate</span></button>
+    <button class="pic" type="button" data-cap="Red rock country"><img src="photos/redrocks.jpg" alt="Red rock cliffs above a pine forest under a blue sky" loading="lazy"><span>Red rock country</span></button>
+    <button class="pic" type="button" data-cap="Cliffside with Riley"><img src="photos/riley/6142.jpg" alt="Riley on a sandstone cliff above the ocean" loading="lazy"><span>With Riley</span></button>
+    <button class="pic" type="button" data-cap="Beach access"><img src="photos/explore/5458.jpg" alt="A gate marked Beach Access leading down to the sand" loading="lazy"><span>Beach access</span></button>
+    <button class="pic" type="button" data-cap="Hilltop with Riley"><img src="photos/riley/7862.jpg" alt="Riley on a hilltop with mountains behind him" loading="lazy"><span>Hilltop</span></button>
+    <button class="pic big" type="button" data-cap="Oak tree over the Pacific"><img src="photos/explore/5451.jpg" alt="A big oak tree on a terrace above the ocean" loading="lazy"><span>Oak over the Pacific</span></button>
+    <button class="pic" type="button" data-cap="Bluffs and contrails"><img src="photos/explore/5610.jpg" alt="Green coastal bluffs dropping to the ocean" loading="lazy"><span>Bluffs</span></button>
+    <button class="pic" type="button" data-cap="Surf below the cliffs"><img src="photos/explore/5613.jpg" alt="Waves breaking below sandy cliffs" loading="lazy"><span>Surf</span></button>
+    <button class="pic" type="button" data-cap="Sun on the water"><img src="photos/explore/5620.jpg" alt="Sun glare on the ocean beside rocky cliffs" loading="lazy"><span>Sun on the water</span></button>
+    <button class="pic" type="button" data-cap="Pier and beach"><img src="photos/explore/4195.jpg" alt="A beach and pier below green hills" loading="lazy"><span>The pier</span></button>
+    <button class="pic" type="button" data-cap="Quiet cove"><img src="photos/explore/5569.jpg" alt="A calm cove with rocks and trees on the point" loading="lazy"><span>Quiet cove</span></button>
+    <button class="pic" type="button" data-cap="Buddha in the fog"><img src="photos/explore/4329.jpg" alt="A small stone Buddha statue on a hilltop in the fog" loading="lazy"><span>Fog and a Buddha</span></button>
+    <button class="pic" type="button" data-cap="Bay at night"><img src="photos/explore/3466.jpg" alt="City lights reflected across a bay at dusk" loading="lazy"><span>Bay at night</span></button>
+    <button class="pic" type="button" data-cap="Low tide walk"><img src="photos/explore/5464.jpg" alt="A long beach with waves rolling in beside a sea wall" loading="lazy"><span>Low tide</span></button>
+    <div class="pic big vid"><video src="photos/explore/waves.mp4" poster="photos/explore/waves.jpg" autoplay muted loop playsinline aria-label="Short clip of waves rolling onto a beach"></video><span>Waves, on loop</span></div>
+  </div>
+  <h3 class="crit">Critters I've met</h3>
+  <div class="pics crits">
+    <button class="pic" type="button" data-cap="A goat with questions"><img src="photos/explore/5302.jpg" alt="A brown goat staring at the camera through a fence" loading="lazy"><span>Goat with questions</span></button>
+    <button class="pic" type="button" data-cap="Snack break"><img src="photos/explore/5309.jpg" alt="A black and white goat eating among branches" loading="lazy"><span>Snack break</span></button>
+    <button class="pic" type="button" data-cap="Neighborhood cat, very friendly"><img src="photos/explore/4480.jpg" alt="A black and white cat getting a chin scratch" loading="lazy"><span>Friendly cat</span></button>
+    <button class="pic" type="button" data-cap="Lizard on the wall"><img src="photos/explore/4586.jpg" alt="A lizard on a sunlit stucco wall" loading="lazy"><span>Lizard</span></button>
+    <button class="pic" type="button" data-cap="Snail, taking its time"><img src="photos/explore/4749.jpg" alt="A snail on a hose among dry pine needles" loading="lazy"><span>Snail</span></button>
+  </div>
+</section>
+
+<section class="panel" id="p-riley" role="tabpanel" style="--c:var(--rose)">
+  <div class="phead"><h2>Riley</h2><p>Co-pilot on every move. Professional sniffer, cake destroyer. Forever the best boy.</p></div>
+  <div class="riley">
+    <button class="pic" type="button" data-cap="Riley, head of security" style="min-height:360px"><img src="photos/riley/2729.jpg" alt="Riley with his paws on a windowsill, looking in" style="object-position:50% 30%"><span>Riley, head of security</span></button>
+    <div class="card file spot">
+      <dl>
+        <div><dt>Job title</dt><dd>Co-pilot &amp; head of security</dd></div>
+        <div><dt>Known for</dt><dd>Sniffing absolutely everything</dd></div>
+        <div><dt>Sworn enemies</dt><dd>Birthday cakes, the lawnmower</dd></div>
+        <div><dt>Favourite seat</dt><dd>Shotgun, window down</dd></div>
+      </dl>
+      <p style="color:var(--muted);font-size:15px">Riley has his own page now, with his best photos and the lawnmower footage.</p>
+      <div class="petrow"><a class="btn pri" href="riley.html">Visit Riley's page →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-movies" role="tabpanel" style="--c:var(--sand)">
+  <div class="phead"><h2>Movies &amp; games</h2><p>Strong opinions, held firmly. Click a card to flip it.</p></div>
+  <div class="flips">
+    <button class="flip" type="button" aria-pressed="false" style="--c:#e9c46a"><span class="in"><span class="face front"><span class="rk">1</span><h3>The Fellowship of the Ring</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>The best start to a hero's journey I have ever seen.</p><span class="lbl">Rank 1 of 3</span></span></span></button>
+    <button class="flip" type="button" aria-pressed="false" style="--c:#4fb3ff"><span class="in"><span class="face front"><span class="rk">2</span><h3>The Empire Strikes Back</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>My favorite villain gets to win at the end of this one.</p><span class="lbl">Rank 2 of 3</span></span></span></button>
+    <button class="flip" type="button" aria-pressed="false" style="--c:#8b93ff"><span class="in"><span class="face front"><span class="rk">3</span><h3>The Dark Knight</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>Heath Ledger. An all-time great performance.</p><span class="lbl">Rank 3 of 3</span></span></span></button>
+    <button class="flip" type="button" aria-pressed="false" style="--c:#7ee8a8"><span class="in"><span class="face front"><span class="rk" style="font-size:3rem">H2</span><h3>Halo 2</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>Four Xboxes, system link. The only correct way to play, and it will never get old.</p><span class="lbl">Game night</span></span></span></button>
+  </div>
+</section>
+
+<section class="panel" id="p-gym" role="tabpanel" style="--c:#ff8a5c">
+  <div class="phead"><h2>Sports &amp; gym</h2><p>Game days, glass seats and a home gym.</p></div>
+  <div class="pics" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;margin-bottom:14px">
+    <button class="pic big" type="button" data-cap="Dodger Stadium with friends"><img src="photos/sports/1104.jpg" alt="Nathan and two friends in Dodgers jerseys at Dodger Stadium" loading="lazy" style="object-position:50% 30%"><span>Ballpark</span></button>
+    <div class="pic vid"><video src="photos/sports/hockey.mp4" poster="photos/sports/hockey.jpg" autoplay muted loop playsinline aria-label="Short clip of a hockey game from the glass"></video><span>On the glass</span></div>
+    <button class="pic" type="button" data-cap="Hockey night"><img src="photos/sports/5414.jpg" alt="Hockey players on the ice under the arena scoreboard" loading="lazy"><span>Hockey night</span></button>
+    <button class="pic" type="button" data-cap="Arena night"><img src="photos/sports/5427.jpg" alt="Outside an arena with high-rise towers behind" loading="lazy"><span>Arena</span></button>
+    <button class="pic" type="button" data-cap="The home gym"><img src="photos/build/4457.jpg" alt="A backyard home gym with a power rack under a shade sail" loading="lazy"><span>Home gym</span></button>
+  </div>
+</section>
+
+<section class="panel" id="p-music" role="tabpanel" style="--c:var(--peri)">
+  <div class="phead"><h2>Music</h2><p>What's on repeat.</p></div>
+  <div class="embeds" style="grid-template-columns:1fr">
+    <div class="embed sp" id="spEmbed" data-pl="3iPBvMHqxK8p5umaEPnEh6"><span class="lbl" style="color:#1ed760">Spotify</span><h3>On repeat</h3><p>Nathan's playlist. It plays right here on the live site.</p><a class="btn pri" href="https://open.spotify.com/playlist/3iPBvMHqxK8p5umaEPnEh6" style="align-self:flex-start">Open in Spotify ↗</a></div>
+  </div>
+</section>
+
+<footer><span class="lbl">Built by Nathan in Phoenix</span><a class="lbl" href="index.html">← Back to the main page</a></footer>
+</main>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" alt=""><div class="bar2"><button type="button" id="lbPrev">← Prev</button><span class="lbl" id="lbCap"></span><span><button type="button" id="lbNext">Next →</button> <button type="button" id="lbClose">Close</button></span></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem('cool:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cool:'+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)};
+
+// Spotlight
+$$('.spot').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+// Customize colour
+const setAcc=c=>{root.style.setProperty('--acc',c);$$('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));store.set('acc',c)};
+$$('.sw').forEach(b=>b.addEventListener('click',()=>{setAcc(b.dataset.c);toast('Profile updated. Tom would be proud.')}));
+setAcc(store.get('acc','#2dd4bf'));
+
+// Spotify playlist: real player on the live site, link card in previews
+(()=>{const el=document.getElementById('spEmbed');if(!el)return;
+ if(/github\.io$|nateshizel/i.test(location.hostname)){el.classList.add('live');
+  el.innerHTML='<iframe title="Nathan\'s Spotify playlist" src="https://open.spotify.com/embed/playlist/'+el.dataset.pl+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'}})();
+// Profile song (visual only until Spotify is connected)
+const pl=$('#player'),pb=$('#play'),prog=$('#prog'),time=$('#time');let t=0,timer=null;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+pb.addEventListener('click',()=>{const on=!pl.classList.contains('playing');pl.classList.toggle('playing',on);pb.setAttribute('aria-label',on?'Pause':'Play');
+  $('#pIcon').innerHTML=on?'<path d="M3 2h4v12H3zM9 2h4v12H9z"/>':'<path d="M4 2l10 6-10 6z"/>';
+  if(on){toast('The full playlist is in the Music tab.');openTab('music',true);timer=setInterval(()=>{t=(t+1)%210;prog.style.setProperty('--w',t/210*100+'%');time.textContent=fmt(t)+' / 3:30'},1000)}else clearInterval(timer)});
+
+// Tabs
+const tabs=$$('.tab');
+const openTab=(k,scroll)=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
+  if(scroll)$('.tabs').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+tabs.forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.t)));
+$('.tabs').addEventListener('keydown',e=>{const i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();openTab(n.dataset.t)}});
+
+// Building time-lapse
+{const imgs=$$('#lapse img'),r=$('#lapseR'),dates=['Feb 7, 2024','Feb 15, 2024','Mar 14, 2024','Apr 4, 2024'];let raf=0;
+ const set=v=>{const i=Math.min(3,Math.floor(v)),f=i<3?v-i:0;imgs.forEach((im,k)=>{im.style.opacity=k===i?1:(k===i+1?f:0)});$('#lapseDate').textContent=dates[Math.round(v)];$('#lapseN').textContent=(Math.round(v)+1)+' / 4'};
+ r.addEventListener('input',()=>set(+r.value));
+ $('#lapsePlay').addEventListener('click',()=>{cancelAnimationFrame(raf);const v0=+r.value>=3?0:+r.value,t0=performance.now();
+   const step=t=>{const v=Math.min(3,v0+(t-t0)/1400);r.value=v;set(v);if(v<3)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)});
+ set(0)}
+
+// Deep links like cool.html#build
+{const k=location.hash.slice(1);if(k&&document.getElementById('p-'+k))openTab(k,true)}
+
+// Top 8 shortcuts
+$$('.t8').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.go;if(k==='phx'){toast('Phoenix: where you open your car door with an oven mitt.');return}openTab(k,true)}));
+
+// Attitude indicator
+const ai=$('#ai'),bank=$('#bank'),pitch=$('#pitch'),stat=$('#stat');
+const fly=(rx,ry)=>{const roll=Math.max(-45,Math.min(45,rx*60)),p=Math.max(-20,Math.min(20,-ry*30));
+  ai.style.setProperty('--roll',-roll+'deg');ai.style.setProperty('--pitch',p*3+'px');
+  bank.textContent=Math.round(roll)+'°';pitch.textContent=Math.round(p)+'°';
+  stat.textContent=Math.abs(roll)<5&&Math.abs(p)<4?'Level':Math.abs(roll)>35?'Steep turn':p>10?'Climbing':p<-10?'Descending':'Turning'};
+ai.addEventListener('pointermove',e=>{const r=ai.getBoundingClientRect();fly((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
+ai.addEventListener('pointerleave',()=>fly(0,0));
+
+// Field layers
+$$('.cad .chip').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$$('.cad [data-l="'+b.dataset.t+'"]').forEach(g=>g.classList.toggle('off',!on))}));
+
+
+// Flip cards
+$$('.flip').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+
+// Records
+
+
+// Lightbox (photos in the open panel)
+const lb=$('#lb');let pool=[],li=0;
+const show=i=>{li=(i+pool.length)%pool.length;const b=pool[li],im=b.querySelector('img');$('#lbImg').src=im.src;$('#lbImg').alt=im.alt;$('#lbCap').textContent=b.dataset.cap+'  ·  '+(li+1)+' / '+pool.length};
+$$('.pic').forEach(b=>{if(!b.querySelector('img'))return;b.addEventListener('click',()=>{pool=[...b.closest('.panel').querySelectorAll('.pic')].filter(x=>x.querySelector('img'));show(pool.indexOf(b));lb.showModal()})});
+$('#lbPrev').onclick=()=>show(li-1);$('#lbNext').onclick=()=>show(li+1);$('#lbClose').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}</script>
+</body>
+</html>
