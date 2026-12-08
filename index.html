@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nk.css?v=202612082300">
+<link rel="stylesheet" href="css/nk.css?v=202612090010">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -38,7 +38,7 @@
 
 <nav class="nav" aria-label="Sections"><div class="pill">
   <span class="ind" aria-hidden="true"></span>
-  <a class="me" href="index.html" aria-current="page"><i aria-hidden="true"></i><span>Nathan</span></a>
+  <a class="me" href="index.html" aria-current="page"><i aria-hidden="true"></i><span>Nate</span></a>
   <a href="work.html">Work</a><a href="projects.html">Projects</a><a href="about.html">About me</a><a href="cool.html">Cool Stuff</a><a href="contact.html">Contact</a>
   <button type="button" id="openK" aria-label="Open search">Search <span class="kbd">⌘K</span></button>
 </div></nav>
@@ -51,7 +51,7 @@
     <p class="role rv">Landlord Support Specialist at HOM Inc.</p>
     <p class="where rv">Seven years across leasing, property management and housing programs, at HOM Inc. since 2022. Finding homes for people and keeping them running well.</p>
     <div class="btns rv"><a class="btn pri" href="contact.html">Get in touch <span>→</span></a><a class="btn" href="work.html">See my work</a></div>
-    <div class="who rv"><img src="photos/me-riley-sq.jpg" alt="Nathan smiling in the car with Riley" style="object-position:78% 45%"><span class="lbl">Fourth-generation Phoenix native.<br>Forever co-pilot: Riley.</span></div>
+    <div class="who rv"><img src="photos/me-riley-sq.jpg" alt="Nate smiling in the car with Riley" style="object-position:78% 45%"><span class="lbl">Fourth-generation Phoenix native.<br>Forever co-pilot: Riley.</span></div>
   </div>
 
   <div class="plan rv"><div class="plan-in">
@@ -101,6 +101,7 @@
         <button class="chip" type="button" aria-pressed="true" data-t="parcels" style="--c:var(--peri)"><i></i>Blocks &amp; parks</button>
         <button class="chip" type="button" aria-pressed="true" data-t="bldg" style="--c:var(--tq)"><i></i>Buildings</button>
         <button class="chip" type="button" aria-pressed="true" data-t="notes" style="--c:var(--sand)"><i></i>Notes</button>
+        <button class="chip sunchip" type="button" id="sunBtn" aria-pressed="false" title="Switch between day and night" style="--c:#ffcf70"><i></i><span id="sunLbl">Day</span></button>
       </div>
       <span class="lbl">Downtown Phoenix, AZ · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
     </div>
@@ -125,7 +126,7 @@
 
 <section class="band" id="about">
   <div class="about">
-    <div class="portrait rv"><div><img src="photos/me-sunset.jpg" alt="Nathan on the beach at sunset, looking out at the horizon" style="object-position:center"></div></div>
+    <div class="portrait rv"><div><img src="photos/me-sunset.jpg" alt="Nate on the beach at sunset, looking out at the horizon" style="object-position:center"></div></div>
     <div class="rv">
       <div class="eyebrow" style="--c:var(--sky)">About me</div>
       <p class="big">Placeholder for a personal bio: a few lines about who you are outside of work, what you love about Phoenix, and what fills your weekends.</p>
@@ -190,7 +191,7 @@
   <div class="btns"><a class="btn pri" href="contact.html">Get in touch <span>→</span></a><a class="btn" href="https://github.com/Nateshizel">GitHub</a></div>
 </div></section>
 
-<footer><span class="lbl">Built by Nathan in Phoenix · Reviewed by Riley</span></footer>
+<footer><span class="lbl">Built by Nate in Phoenix · Reviewed by Riley</span></footer>
 </main>
 
 <dialog class="lb" id="lb" aria-label="Photo viewer">
@@ -198,7 +199,7 @@
   <div class="bar"><button type="button" id="lbPrev">← Prev</button><span class="lbl" id="lbCap"></span><span><button type="button" id="lbNext">Next →</button> <button type="button" id="lbClose">Close</button></span></div>
 </dialog>
 
-<script src="js/nk.js?v=202612082300"></script>
+<script src="js/nk.js?v=202612090010"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -209,14 +210,39 @@ const fmt=(x,y)=>(33.4620-y*0.0235).toFixed(4)+'° N · '+(112.0899-x*0.0368).to
 fetch('assets/map/downtown-phoenix.svg?v=202612082235').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
   const doc=new DOMParser().parseFromString(t,'image/svg+xml'),slot=$('#pmData');
   doc.querySelectorAll('svg > g').forEach(g=>slot.append(document.importNode(g,true)));
-  $$('.chip').forEach(b=>{if(b.getAttribute('aria-pressed')==='false')$$('[data-l="'+b.dataset.t+'"]').forEach(g=>g.classList.add('off'))});
+  $$('.chip[data-t]').forEach(b=>{if(b.getAttribute('aria-pressed')==='false')$$('[data-l="'+b.dataset.t+'"]').forEach(g=>g.classList.add('off'))});
+  // Night lights: copy the building outlines and fill them with lit windows
+  const NS='http://www.w3.org/2000/svg',lights=document.createElementNS(NS,'g');
+  lights.setAttribute('class','layer pm-lights');lights.dataset.l='bldg';
+  slot.querySelectorAll('.pm-bld,.pm-tower').forEach(p=>{['pm-win','pm-win2'].forEach(c=>{const q=p.cloneNode();q.setAttribute('class',c+(p.classList.contains('pm-tower')?' pm-wt':''));lights.append(q)})});
+  const bg=slot.querySelector('[data-l="bldg"]');bg.after(lights);
+  if($('.chip[data-t="bldg"]').getAttribute('aria-pressed')==='false')lights.classList.add('off');
   requestAnimationFrame(()=>cv.classList.add('pm-in'));
 }).catch(()=>cv.classList.add('pm-in'));
+// Window patterns (random lit windows, two sets so a few can twinkle)
+{const defs=$('#canvas defs'),NS='http://www.w3.org/2000/svg',cols=['#ffd27a','#ffc55c','#ffe3a3','#9fd8ff'];
+ ['pmWin','pmWin2'].forEach((id,k)=>{const p=document.createElementNS(NS,'pattern');p.id=id;p.setAttribute('width',k?13:11);p.setAttribute('height',k?13:11);p.setAttribute('patternUnits','userSpaceOnUse');
+  for(let y=0.6;y<(k?13:11);y+=2.4)for(let x=0.6;x<(k?13:11);x+=2.2){if(Math.random()<(k?.25:.5)){const r=document.createElementNS(NS,'rect');r.setAttribute('x',x.toFixed(1));r.setAttribute('y',y.toFixed(1));r.setAttribute('width','1.3');r.setAttribute('height','1.5');r.setAttribute('fill',cols[Math.random()<.85?Math.floor(Math.random()*3):3]);p.append(r)}}
+  defs.append(p)})}
+// Day and night by Phoenix time (Arizona stays on MST, UTC-7, all year)
+const sunTimes=d=>{const n=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1),r=Math.PI/180,
+  eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
+  de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
+  la=33.45*r,ha=Math.acos(Math.cos(90.833*r)/(Math.cos(la)*Math.cos(de))-Math.tan(la)*Math.tan(de))/r;
+  return [720-4*(-112.07+ha)-eq-420,720-4*(-112.07-ha)-eq-420]};
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM')};
+let forced=null;
+const sunTick=()=>{const now=new Date(),phx=new Date(now.getTime()-7*36e5),[rise,set]=sunTimes(phx),m=phx.getUTCHours()*60+phx.getUTCMinutes()+phx.getUTCSeconds()/60;
+  const nightAuto=m<rise||m>=set,night=forced===null?nightAuto:forced;
+  cv.classList.toggle('pm-night',night);$('#sunBtn').setAttribute('aria-pressed',night);
+  $('#sunLbl').textContent=night?(nightAuto?'Night · sunrise '+hm(rise):'Night (preview)'):(nightAuto?'Day (preview)':'Day · sunset '+hm(set))};
+$('#sunBtn').addEventListener('click',()=>{forced=!cv.classList.contains('pm-night');sunTick()});
+sunTick();setInterval(sunTick,60000);
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;cross.style.setProperty('--x',x+'px');cross.style.setProperty('--y',y+'px');
   xy.textContent=fmt(x/r.width,y/r.height)});
 cv.addEventListener('pointerleave',()=>{xy.textContent=home});
 const setLayer=(t,on)=>{const b=$('.chip[data-t="'+t+'"]');b.setAttribute('aria-pressed',on);$$('[data-l="'+t+'"]').forEach(g=>g.classList.toggle('off',!on))};
-$$('.chip').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.t,b.getAttribute('aria-pressed')!=='true')));
+$$('.chip[data-t]').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.t,b.getAttribute('aria-pressed')!=='true')));
 
 // Cool Stuff filters (animated where the browser supports view transitions)
 const cards=$$('#grid .card'),fbtns=$$('.f');

@@ -467,3 +467,30 @@ a.way:hover{border-color:var(--line2)}
 .hero>div:first-child{container-type:inline-size}
 .hero h1.nm{font-size:clamp(2.4rem,14cqi,6rem);line-height:.98}
 .hero h1.nm span{display:block;white-space:nowrap}
+/* Home map: day and night (night = after sunset, Phoenix time) */
+.canvas{transition:background-color 1.2s}
+.canvas.pm-night{background-color:#04050b}
+.canvas #pmData path{transition:fill 1.2s,stroke 1.2s,opacity 1.2s}
+.pm-in #pmData .pm-lights{opacity:0;transition:opacity 1.4s .2s}
+.pm-in.pm-night #pmData .pm-lights{opacity:1}
+.pm-in.pm-night #pmData .pm-lights.off{opacity:0}
+.pm-win{fill:url(#pmWin);stroke:none}
+.pm-win2{fill:url(#pmWin2);stroke:none;animation:pmTw 6s ease-in-out infinite alternate}
+.pm-wt{filter:brightness(1.25)}
+@keyframes pmTw{0%,30%{opacity:1}60%{opacity:.25}100%{opacity:.9}}
+.pm-night .pm-bld{fill:rgba(12,14,26,.95);stroke:rgba(255,199,110,.3)}
+.pm-night .pm-tower{fill:rgba(16,19,34,.92);stroke:#ffcf70}
+.pm-night .pm-land{opacity:.22}
+.pm-night .pm-park{fill:rgba(126,232,168,.03);opacity:.5}
+.pm-night .pm-svc,.pm-night .pm-min{stroke:#6d7a9c;opacity:.35}
+.pm-night .pm-ter,.pm-night .pm-sec{stroke:#b9824c;opacity:.45}
+.pm-night .pm-pri{stroke:#d9954f;opacity:.7}
+.pm-night .pm-mwy{stroke:#e8b070;opacity:.75}
+.pm-night .pm-mwy{filter:drop-shadow(0 0 1.5px rgba(255,170,80,.5))}
+.pm-night .pm-lr{stroke:#7ee8ff;filter:drop-shadow(0 0 2px rgba(126,232,255,.8))}
+.pm-night .stn{fill:#c9d2ff}
+.sunchip i{border-radius:50%;box-shadow:0 0 0 2px rgba(255,207,112,.18)}
+.sunchip[aria-pressed=true] i{background:#c9d2ff;box-shadow:inset -3px -1px 0 0 #8b93ff,0 0 8px rgba(201,210,255,.5)}
+.sunchip[aria-pressed=false]{color:var(--ink);opacity:1}
+.sunchip[aria-pressed=false] i{background:#ffcf70;outline:0}
+@media (prefers-reduced-motion:reduce){.pm-win2{animation:none}}
