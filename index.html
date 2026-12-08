@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nk.css?v=202612082210">
+<link rel="stylesheet" href="css/nk.css?v=202612082235">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -39,31 +39,42 @@
   </div>
 
   <div class="plan rv"><div class="plan-in">
-    <div class="plan-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">downtown-masterplan.dwg</span><span class="lbl" id="xy">E 0.00 · N 0.00</span></div>
-    <div class="canvas" id="canvas" role="img" aria-label="Interactive city development master plan with streets, parcels and buildings in three phases. The layer buttons below show or hide parts of the drawing.">
+    <div class="plan-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">downtown-phoenix.dwg</span><span class="lbl" id="xy">33.4503° N · 112.0715° W</span></div>
+    <div class="canvas" id="canvas" role="img" aria-label="Map of downtown Phoenix, Arizona, drawn from OpenStreetMap: streets, the light rail line, city blocks, parks and building footprints, with landmarks like Chase Field and Civic Space Park. The layer buttons below show or hide parts of the map.">
       <svg viewBox="0 0 600 460" aria-hidden="true">
         <defs>
-          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#e9c46a" stroke-width="1.2" opacity=".7"/></pattern>
-          <linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(45,212,191,.32)"/><stop offset="1" stop-color="rgba(79,179,255,.18)"/></linearGradient>
+          <pattern id="pmHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#e9c46a" stroke-width="1" opacity=".75"/></pattern>
         </defs>
-        <g class="layer topo" data-l="parcels">
-          <path d="M-10 60 C 150 20, 330 140, 610 50"/><path d="M-10 200 C 160 160, 320 270, 610 190"/><path d="M-10 360 C 170 310, 340 410, 610 330"/>
-        </g>
-        <g class="layer" data-l="streets"><path class="curb" d="M150 0V460M170 0V460"/><path class="cl" d="M160 0V460"/><path class="curb" d="M316 0V460M344 0V460"/><path class="cl" d="M330 0V460"/><path class="curb" d="M470 0V460M490 0V460"/><path class="cl" d="M480 0V460"/><path class="curb" d="M0 120H600M0 140H600"/><path class="cl" d="M0 130H600"/><path class="curb" d="M0 280H600M0 300H600"/><path class="cl" d="M0 290H600"/></g>
-        <g class="layer" data-l="parcels"><rect class="blk" x="20" y="20" width="130" height="100"/><path class="pl" d="M85 20V120"/><rect class="blk" x="20" y="140" width="130" height="140"/><path class="pl" d="M85 140V280"/><path class="pl" d="M20 210H150"/><rect class="blk" x="20" y="300" width="130" height="140"/><path class="pl" d="M85 300V440"/><path class="pl" d="M20 370H150"/><rect class="blk" x="170" y="20" width="146" height="100"/><path class="pl" d="M243 20V120"/><rect class="blk" x="170" y="140" width="146" height="140"/><path class="pl" d="M243 140V280"/><path class="pl" d="M170 210H316"/><rect class="blk" x="170" y="300" width="146" height="140"/><path class="pl" d="M243 300V440"/><path class="pl" d="M170 370H316"/><rect class="blk" x="344" y="20" width="126" height="100"/><path class="pl" d="M407 20V120"/><rect class="parkr" x="344" y="140" width="126" height="140" rx="6"/><rect class="blk" x="344" y="300" width="126" height="140"/><path class="pl" d="M407 300V440"/><path class="pl" d="M344 370H470"/><rect class="blk" x="490" y="20" width="90" height="100"/><path class="pl" d="M535 20V120"/><rect class="blk" x="490" y="140" width="90" height="140"/><path class="pl" d="M535 140V280"/><path class="pl" d="M490 210H580"/><rect class="blk" x="490" y="300" width="90" height="140"/><g class="tree"><circle cx="372" cy="170" r="13"/><circle cx="410" cy="160" r="9"/><circle cx="444" cy="182" r="12"/><circle cx="366" cy="240" r="10"/><circle cx="402" cy="226" r="14"/><circle cx="446" cy="250" r="9"/><circle cx="420" cy="200" r="6"/></g></g>
-        <g class="layer" data-l="bldg"><path class="bld ph1" style="--d:0.96s" d="M28 34h34v72h-34z"/><path class="bld ph1" style="--d:1.02s" d="M28 148h31v42h-31z"/><path class="bld ph1" style="--d:1.08s" d="M38 236h33v36h-33z"/><path class="bld ph1" style="--d:1.14s" d="M92 154h51v18h-25v14h-25z"/><path class="bld ph3" style="--d:1.20s" d="M29 320h47v35h-47z"/><path class="bld ph3" style="--d:1.26s" d="M31 393h32v32h-32z"/><path class="bld ph3" style="--d:1.32s" d="M95 318h43v42h-43z"/><path class="bld ph3" style="--d:1.38s" d="M100 386h42v24h-21v20h-21z"/><path class="bld ph1" style="--d:1.44s" d="M193 30h38v63h-38z"/><path class="bld ph2" style="--d:1.50s" d="M182 150h53v45h-53z"/><path class="bld ph2" style="--d:1.56s" d="M185 230h49v42h-49z"/><path class="bld ph2" style="--d:1.62s" d="M264 154h37v48h-37z"/><path class="bld ph2" style="--d:1.68s" d="M250 221h45v26h-22v21h-22z"/><path class="bld ph1" style="--d:1.74s" d="M258 324h38v20h-19v17h-19z"/><path class="bld ph1" style="--d:1.80s" d="M259 380h48v29h-24v24h-24z"/><path class="bld ph2" style="--d:1.86s" d="M363 28h36v45h-18v37h-18z"/><path class="bld ph2" style="--d:1.92s" d="M423 32h34v36h-17v30h-17z"/><path class="bld ph2" style="--d:1.98s" d="M363 315h37v45h-37z"/><path class="bld ph2" style="--d:2.04s" d="M357 396h43v32h-43z"/><path class="bld ph2" style="--d:2.10s" d="M415 317h37v22h-19v18h-19z"/><path class="bld ph2" style="--d:2.16s" d="M419 378h33v19h-17v16h-17z"/><path class="bld ph1" style="--d:2.22s" d="M504 147h19v53h-19z"/><path class="bld ph1" style="--d:2.28s" d="M504 239h23v34h-23z"/><path class="bld ph1" style="--d:2.34s" d="M546 153h20v33h-20z"/></g>
+        <g id="pmData"></g>
         <g class="layer" data-l="notes">
-          <text class="stn" x="24" y="133">W MAIN ST</text><text class="stn" x="24" y="293">W 2ND ST</text>
-          <text class="stn" x="337" y="452" transform="rotate(-90 337 452)">N CENTRAL AVE</text>
-          <text class="stn" x="163" y="452" transform="rotate(-90 163 452)">1ST AVE</text>
-          <text class="stn" x="483" y="452" transform="rotate(-90 483 452)">3RD AVE</text>
-          <text class="note" x="380" y="214">CIVIC PARK</text>
-          <g class="leg"><text x="498" y="318" class="lt">PHASES</text>
-            <rect class="ph1 st" x="498" y="326" width="12" height="9"/><text x="516" y="334">BUILT</text>
-            <rect class="ph2 st" x="498" y="341" width="12" height="9"/><text x="516" y="349">IN PROGRESS</text>
-            <rect class="ph3 st" x="498" y="356" width="12" height="9"/><text x="516" y="364">PLANNED</text></g>
-          <g class="north" transform="translate(560 392)"><circle r="12"/><path d="M0 -18 L4 4 L0 0 L-4 4 Z"/><text x="-3" y="-21">N</text></g>
-          <g class="scale" transform="translate(498 428)"><path d="M0 0h60M0 -4v8M30 -3v6M60 -4v8"/><text x="0" y="-7">0</text><text x="44" y="-7">300'</text></g>
+        <text class="stn" x="8" y="61">ROOSEVELT ST</text>
+        <text class="stn" x="8" y="137">FILLMORE ST</text>
+        <text class="stn" x="8" y="204">VAN BUREN ST</text>
+        <text class="stn" x="8" y="266">WASHINGTON ST</text>
+        <text class="stn" x="470" y="286">JEFFERSON ST</text>
+        <text class="stn" x="150" y="385">LINCOLN ST</text>
+        <text class="stn" x="150" y="30">I-10 PAPAGO FWY</text>
+        <text class="stn" x="126" y="452" transform="rotate(-90 126 452)">7TH AVE</text>
+        <text class="stn" x="206" y="452" transform="rotate(-90 206 452)">3RD AVE</text>
+        <text class="stn" x="269" y="452" transform="rotate(-90 269 452)">CENTRAL AVE</text>
+        <text class="stn" x="333" y="452" transform="rotate(-90 333 452)">3RD ST</text>
+        <text class="stn" x="411" y="452" transform="rotate(-90 411 452)">7TH ST</text>
+        <text class="stn" x="552" y="258" transform="rotate(-90 552 258)">12TH ST</text>
+        <g class="pm-stn"><circle cx="259.3" cy="53.0" r="2.6"/><circle cx="259.7" cy="197.5" r="2.6"/><circle cx="241.9" cy="197.2" r="2.6"/><circle cx="239.0" cy="278.6" r="2.6"/><circle cx="260.4" cy="256.5" r="2.6"/><circle cx="262.1" cy="279.1" r="2.6"/><circle cx="250.8" cy="267.8" r="2.6"/><circle cx="250.8" cy="291.4" r="2.6"/><circle cx="261.3" cy="396.9" r="2.6"/><circle cx="242.9" cy="398.1" r="2.6"/><circle cx="334.9" cy="308.0" r="2.6"/><circle cx="314.3" cy="267.2" r="2.6"/><circle cx="557.7" cy="289.7" r="2.6"/><circle cx="533.8" cy="269.2" r="2.6"/></g>
+        <g class="pm-lm"><circle cx="377.3" cy="326.1" r="1.8"/><text x="382.3" y="329.1">CHASE FIELD</text></g>
+        <g class="pm-lm"><circle cx="304.3" cy="313.1" r="1.8"/><text x="229.3" y="346.1">MORTGAGE MATCHUP CTR</text></g>
+        <g class="pm-lm"><circle cx="251.3" cy="170.6" r="1.8"/><text x="256.3" y="173.6">CIVIC SPACE PARK</text></g>
+        <g class="pm-lm"><circle cx="241.8" cy="11.4" r="1.8"/><text x="246.8" y="28.4">HANCE PARK</text></g>
+        <g class="pm-lm"><circle cx="390.2" cy="230.9" r="1.8"/><text x="395.2" y="233.9">HERITAGE SQ</text></g>
+        <g class="pm-lm"><circle cx="204.3" cy="262.9" r="1.8"/><text x="169.3" y="251.9">CITY HALL</text></g>
+        <g class="pm-lm"><circle cx="335.6" cy="162.4" r="1.8"/><text x="340.6" y="165.4">ARIZONA CENTER</text></g>
+        <g class="pm-lm"><circle cx="282.5" cy="176.0" r="1.8"/><text x="287.5" y="153.0">ASU DOWNTOWN</text></g>
+        <g class="leg"><rect class="pm-legbg" x="480" y="330" width="114" height="104" rx="6"/><text x="488" y="344" class="lt">LEGEND</text>
+          <path class="pm-lr" d="M488 354h14"/><text x="508" y="357">LIGHT RAIL</text>
+          <rect class="pm-tower" x="488" y="363" width="14" height="8"/><text x="508" y="370">TOWERS 45M+</text>
+          <rect class="pm-park" x="488" y="377" width="14" height="8"/><text x="508" y="384">PARKS</text></g>
+        <g class="north" transform="translate(24 428)"><circle r="12"/><path d="M0 -18 L4 4 L0 0 L-4 4 Z"/><text x="-3" y="-21">N</text></g>
+        <g class="scale" transform="translate(492 420)"><path d="M0 0h70.7M0 -4v8M35.4 -3v6M70.7 -4v8"/><text x="0" y="-7">0</text><text x="50" y="-7">¼ MI</text></g>
         </g>
       </svg>
       <div class="cross" id="cross"></div>
@@ -71,11 +82,11 @@
     <div class="plan-foot">
       <div class="chips" role="group" aria-label="Drawing layers">
         <button class="chip" type="button" aria-pressed="true" data-t="streets" style="--c:var(--sky)"><i></i>Streets</button>
-        <button class="chip" type="button" aria-pressed="true" data-t="parcels" style="--c:var(--peri)"><i></i>Parcels</button>
+        <button class="chip" type="button" aria-pressed="true" data-t="parcels" style="--c:var(--peri)"><i></i>Blocks &amp; parks</button>
         <button class="chip" type="button" aria-pressed="true" data-t="bldg" style="--c:var(--tq)"><i></i>Buildings</button>
         <button class="chip" type="button" aria-pressed="true" data-t="notes" style="--c:var(--sand)"><i></i>Notes</button>
       </div>
-      <span class="lbl">Sheet C-1 · 3 phases · Phoenix, AZ</span>
+      <span class="lbl">Downtown Phoenix, AZ · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
     </div>
   </div></div>
 </section>
@@ -171,15 +182,23 @@
   <div class="bar"><button type="button" id="lbPrev">← Prev</button><span class="lbl" id="lbCap"></span><span><button type="button" id="lbNext">Next →</button> <button type="button" id="lbClose">Close</button></span></div>
 </dialog>
 
-<script src="js/nk.js?v=202612082210"></script>
+<script src="js/nk.js?v=202612082235"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Site plan: crosshair, coordinates, layers
-const cv=$('#canvas'),cross=$('#cross'),xy=$('#xy');
+// Downtown Phoenix map: load OpenStreetMap linework, crosshair with real coordinates, layers
+const cv=$('#canvas'),cross=$('#cross'),xy=$('#xy'),home='33.4503° N · 112.0715° W';
+// View edges (see assets/map/downtown-phoenix.svg): lat 33.4620 to 33.4385, lon -112.0899 to -112.0531
+const fmt=(x,y)=>(33.4620-y*0.0235).toFixed(4)+'° N · '+(112.0899-x*0.0368).toFixed(4)+'° W';
+fetch('assets/map/downtown-phoenix.svg?v=202612082235').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  const doc=new DOMParser().parseFromString(t,'image/svg+xml'),slot=$('#pmData');
+  doc.querySelectorAll('svg > g').forEach(g=>slot.append(document.importNode(g,true)));
+  $$('.chip').forEach(b=>{if(b.getAttribute('aria-pressed')==='false')$$('[data-l="'+b.dataset.t+'"]').forEach(g=>g.classList.add('off'))});
+  requestAnimationFrame(()=>cv.classList.add('pm-in'));
+}).catch(()=>cv.classList.add('pm-in'));
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;cross.style.setProperty('--x',x+'px');cross.style.setProperty('--y',y+'px');
-  xy.textContent='E '+(x/r.width*600).toFixed(2)+' · N '+((r.height-y)/r.height*460).toFixed(2)});
-cv.addEventListener('pointerleave',()=>{xy.textContent='E 0.00 · N 0.00'});
+  xy.textContent=fmt(x/r.width,y/r.height)});
+cv.addEventListener('pointerleave',()=>{xy.textContent=home});
 const setLayer=(t,on)=>{const b=$('.chip[data-t="'+t+'"]');b.setAttribute('aria-pressed',on);$$('[data-l="'+t+'"]').forEach(g=>g.classList.toggle('off',!on))};
 $$('.chip').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.t,b.getAttribute('aria-pressed')!=='true')));
 
