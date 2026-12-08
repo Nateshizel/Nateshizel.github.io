@@ -177,6 +177,18 @@ button{font:inherit;color:inherit}
 .heart{position:fixed;z-index:80;pointer-events:none;font-size:24px;color:var(--rose);animation:up 1s ease-out forwards}
 @keyframes up{to{transform:translateY(-90px) scale(1.5);opacity:0}}
 
+/* Movies & games: cover tiles */
+.shelf-h{font-size:1.1rem;margin:6px 0 12px;color:var(--muted);font-weight:500}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:26px}
+.cover{position:relative;display:flex;flex-direction:column;gap:8px;aspect-ratio:3/4;padding:16px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;
+  background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),linear-gradient(160deg,var(--bg),#07080a);
+  border:1px solid color-mix(in srgb,var(--c) 40%,transparent);transition:transform .3s,box-shadow .3s}
+.cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);pointer-events:none}
+.cover:hover,.cover:focus-visible{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 18px 40px -12px color-mix(in srgb,var(--c) 60%,transparent)}
+.cover .lbl{font:500 11px var(--mono);color:color-mix(in srgb,var(--c) 70%,#fff);letter-spacing:.06em}
+.cover b{margin-top:auto;font:800 clamp(1.5rem,2.4vw,2.1rem)/1 var(--sans);letter-spacing:-.02em;color:var(--c);text-shadow:0 2px 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.cover .ct{font-size:13.5px;line-height:1.3;color:rgba(255,255,255,.85)}
+.cover .go{font:500 11px var(--mono);color:var(--muted);opacity:0;transition:opacity .3s}.cover:hover .go{opacity:1}
 /* Movies: flip cards */
 .flips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .flip{display:block;width:100%;perspective:900px;aspect-ratio:3/4;cursor:pointer;background:none;border:0;padding:0;text-align:left}
@@ -294,7 +306,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <button class="t8" type="button" data-go="riley"><span class="n">1</span><img src="photos/riley/2729.jpg" alt="Riley with his paws on a windowsill"><span class="c">Riley</span></button>
       <button class="t8" type="button" data-go="fly"><span class="n">2</span><img src="photos/cockpit.jpg" alt="A glass cockpit instrument panel"><span class="c">Flying</span></button>
       <button class="t8" type="button" data-go="movies" style="background:radial-gradient(circle at 30% 20%,#2f6b2b,#0d1a0c)"><span class="n">3</span><span class="art2" style="color:#b6f09c">HALO 2</span><span class="c">System link only</span></button>
-      <button class="t8" type="button" data-go="movies" style="background:radial-gradient(circle at 70% 20%,#6b5320,#140f05)"><span class="n">4</span><span class="art2" style="color:#f6d98a;font-size:1.2rem">The Fellowship of the Ring</span><span class="c">Movie #1</span></button>
+      <button class="t8" type="button" data-go="movies" style="background:radial-gradient(circle at 70% 20%,#6b5320,#140f05)"><span class="n">4</span><span class="art2" style="color:#f6d98a;font-size:1.3rem">STAR WARS</span><span class="c">Episodes III–VI</span></button>
       <button class="t8" type="button" data-go="explore"><span class="n">5</span><img src="photos/cave.jpg" alt="A sea cave opening onto the ocean"><span class="c">The coast</span></button>
       <button class="t8" type="button" data-go="field"><span class="n">6</span><img src="photos/survey.jpg" alt="A survey total station on a tripod"><span class="c">Survey days</span></button>
       <button class="t8" type="button" data-go="phx" style="background:linear-gradient(#ff9a5a,#c8475a 55%,#3b1d3a)"><span class="n">7</span><span class="art2" style="color:#fff">PHX</span><span class="c">Home</span></button>
@@ -306,8 +318,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <dl class="interests">
       <div><dt>General</dt><dd><b>Flying</b>, building things, surveying, exploring the coast, the gym</dd></div>
       <div><dt>Music</dt><dd>See the playlist in the Music tab</dd></div>
-      <div><dt>Movies</dt><dd><b>Fellowship of the Ring</b>, The Empire Strikes Back, The Dark Knight</dd></div>
-      <div><dt>Games</dt><dd><b>Halo 2</b>, four Xboxes, system link</dd></div>
+      <div><dt>Movies</dt><dd><b>Star Wars</b>, Episodes III to VI</dd></div>
+      <div><dt>Games</dt><dd><b>Halo 2</b>, KOTOR, San Andreas, Vice City, Jak and Daxter</dd></div>
       <div><dt>Heroes</dt><dd>Riley, mostly</dd></div>
       <div><dt>Hometown</dt><dd>Phoenix, where 68° counts as a cold front</dd></div>
     </dl>
@@ -467,13 +479,11 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 </section>
 
 <section class="panel" id="p-movies" role="tabpanel" style="--c:var(--sand)">
-  <div class="phead"><h2>Movies &amp; games</h2><p>Strong opinions, held firmly. Click a card to flip it.</p></div>
-  <div class="flips">
-    <button class="flip" type="button" aria-pressed="false" style="--c:#e9c46a"><span class="in"><span class="face front"><span class="rk">1</span><h3>The Fellowship of the Ring</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>The best start to a hero's journey I have ever seen.</p><span class="lbl">Rank 1 of 3</span></span></span></button>
-    <button class="flip" type="button" aria-pressed="false" style="--c:#4fb3ff"><span class="in"><span class="face front"><span class="rk">2</span><h3>The Empire Strikes Back</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>My favorite villain gets to win at the end of this one.</p><span class="lbl">Rank 2 of 3</span></span></span></button>
-    <button class="flip" type="button" aria-pressed="false" style="--c:#8b93ff"><span class="in"><span class="face front"><span class="rk">3</span><h3>The Dark Knight</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>Heath Ledger. An all-time great performance.</p><span class="lbl">Rank 3 of 3</span></span></span></button>
-    <button class="flip" type="button" aria-pressed="false" style="--c:#7ee8a8"><span class="in"><span class="face front"><span class="rk" style="font-size:3rem">H2</span><h3>Halo 2</h3><span class="lbl">Click to flip</span></span><span class="face back"><p>Four Xboxes, system link. The only correct way to play, and it will never get old.</p><span class="lbl">Game night</span></span></span></button>
-  </div>
+  <div class="phead"><h2>Movies &amp; games</h2><p>The ones I grew up on and still go back to.</p></div>
+  <h3 class="shelf-h">Games</h3>
+  <div class="covers"><a class="cover" href="https://en.wikipedia.org/wiki/Star_Wars:_Knights_of_the_Old_Republic" target="_blank" rel="noopener" style="--c:#c0392b;--bg:#2b0d0b"><span class="lbl">Xbox · PC · 2003</span><b>KOTOR</b><span class="ct">Star Wars: Knights of the Old Republic</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Star_Wars_Knights_of_the_Old_Republic_II:_The_Sith_Lords" target="_blank" rel="noopener" style="--c:#8e44ad;--bg:#1d0b24"><span class="lbl">Xbox · PC · 2004</span><b>KOTOR II</b><span class="ct">Knights of the Old Republic II: The Sith Lords</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Halo:_Combat_Evolved" target="_blank" rel="noopener" style="--c:#3fae6a;--bg:#0b2416"><span class="lbl">Xbox · 2001</span><b>HALO</b><span class="ct">Halo: Combat Evolved</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Halo_2" target="_blank" rel="noopener" style="--c:#4fb3ff;--bg:#0a1d2e"><span class="lbl">Xbox · 2004</span><b>HALO 2</b><span class="ct">Halo 2</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City" target="_blank" rel="noopener" style="--c:#ff5fa2;--bg:#2a0b1f"><span class="lbl">PS2 · 2002</span><b>VICE CITY</b><span class="ct">Grand Theft Auto: Vice City</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas" target="_blank" rel="noopener" style="--c:#e9c46a;--bg:#2a210a"><span class="lbl">PS2 · 2004</span><b>SAN ANDREAS</b><span class="ct">Grand Theft Auto: San Andreas</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy" target="_blank" rel="noopener" style="--c:#f39c12;--bg:#2b1a05"><span class="lbl">PS2 · 2001</span><b>JAK & DAXTER</b><span class="ct">Jak and Daxter: The Precursor Legacy</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Jak_II" target="_blank" rel="noopener" style="--c:#2dd4bf;--bg:#082622"><span class="lbl">PS2 · 2003</span><b>JAK II</b><span class="ct">Jak II</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Jak_3" target="_blank" rel="noopener" style="--c:#ff8a5c;--bg:#2b1208"><span class="lbl">PS2 · 2004</span><b>JAK 3</b><span class="ct">Jak 3</span><span class="go">Read more ↗</span></a></div>
+  <h3 class="shelf-h">Movies</h3>
+  <div class="covers"><a class="cover" href="https://en.wikipedia.org/wiki/Star_Wars:_Episode_III_%E2%80%93_Revenge_of_the_Sith" target="_blank" rel="noopener" style="--c:#ff6a4d;--bg:#2b0f0a"><span class="lbl">Star Wars · 2005</span><b>III</b><span class="ct">Episode III: Revenge of the Sith</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Star_Wars_(film)" target="_blank" rel="noopener" style="--c:#e9c46a;--bg:#26200a"><span class="lbl">Star Wars · 1977</span><b>IV</b><span class="ct">Episode IV: A New Hope</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/The_Empire_Strikes_Back" target="_blank" rel="noopener" style="--c:#4fb3ff;--bg:#0a1a2b"><span class="lbl">Star Wars · 1980</span><b>V</b><span class="ct">Episode V: The Empire Strikes Back</span><span class="go">Read more ↗</span></a><a class="cover" href="https://en.wikipedia.org/wiki/Return_of_the_Jedi" target="_blank" rel="noopener" style="--c:#7ee8a8;--bg:#0b2416"><span class="lbl">Star Wars · 1983</span><b>VI</b><span class="ct">Episode VI: Return of the Jedi</span><span class="go">Read more ↗</span></a></div>
 </section>
 
 <section class="panel" id="p-gym" role="tabpanel" style="--c:#ff8a5c">
