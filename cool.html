@@ -64,7 +64,8 @@ button{font:inherit;color:inherit}
 .btn.pri{border:0;color:#160a06;background:var(--sunset);background-size:180% 100%;transition:background-position .5s;box-shadow:0 10px 34px -10px rgba(255,106,77,.7)}
 .btn.pri:hover{background-position:100% 0}
 .memes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.meme{aspect-ratio:1;border-radius:18px;border:1.5px dashed rgba(255,216,77,.45);background:rgba(255,216,77,.04);display:grid;place-items:center;font:500 12px var(--mono);color:var(--muted)}
+.meme{aspect-ratio:1;overflow:hidden;padding:0;border-radius:18px;border:1.5px dashed rgba(255,216,77,.45);background:rgba(255,216,77,.04);display:grid;place-items:center;font:500 12px var(--mono);color:var(--muted)}
+.meme.pic{border-style:solid;border-color:var(--line);background:#000}.meme img{width:100%;height:100%;object-fit:cover}
 @media (max-width:640px){.memes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ask{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--sand)}
 .ask::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sand)}
@@ -342,6 +343,18 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <button class="pic" type="button" data-cap="Rotor day"><img src="photos/heli.jpg" alt="A small helicopter in a hangar"><span>Rotor day</span></button>
     </div>
   </div>
+  <h3 style="margin:26px 0 12px;font-size:1.2rem">From the air</h3>
+  <div class="pics" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px">
+    <div class="pic big vid"><video src="photos/fly/canopy.mp4" poster="photos/fly/canopy.jpg" autoplay muted loop playsinline aria-label="Short clip looking down through a helicopter canopy at hills and ranches"></video><span>Through the bubble</span></div>
+    <button class="pic" type="button" data-cap="Preflight in the hangar"><img src="photos/fly/heli2.jpg" alt="A small two-seat helicopter in a hangar" loading="lazy"><span>Hangar</span></button>
+    <button class="pic" type="button" data-cap="The panel"><img src="photos/fly/panel.jpg" alt="A helicopter instrument panel with round gauges" loading="lazy"><span>The panel</span></button>
+    <button class="pic big" type="button" data-cap="Canyon below"><img src="photos/fly/canyon.jpg" alt="A green canyon with a winding road seen from the air" loading="lazy"><span>Canyon below</span></button>
+    <button class="pic" type="button" data-cap="Over the ridge"><img src="photos/fly/ridge.jpg" alt="Green mountain ridges from the air under a blue sky" loading="lazy"><span>Over the ridge</span></button>
+    <button class="pic" type="button" data-cap="Interchange from above"><img src="photos/fly/freeway.jpg" alt="A freeway interchange curving through hills, seen from the air" loading="lazy"><span>Interchange</span></button>
+    <button class="pic" type="button" data-cap="Hillside homes"><img src="photos/fly/hills.jpg" alt="Homes built into a hillside, seen from the air" loading="lazy"><span>Hillside homes</span></button>
+    <button class="pic" type="button" data-cap="Neighborhood loop"><img src="photos/fly/neighborhood.jpg" alt="A curving neighborhood street lined with red-roof homes, seen from the air" loading="lazy"><span>Neighborhood</span></button>
+    <button class="pic big" type="button" data-cap="Reservoir"><img src="photos/fly/reservoir.jpg" alt="A large covered reservoir with mountains behind, seen from the air" loading="lazy"><span>Reservoir</span></button>
+  </div>
 </section>
 
 <section class="panel" id="p-field" role="tabpanel" style="--c:var(--tq)">
@@ -422,7 +435,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <button class="pic" type="button" data-cap="Buddha in the fog"><img src="photos/explore/4329.jpg" alt="A small stone Buddha statue on a hilltop in the fog" loading="lazy"><span>Fog and a Buddha</span></button>
     <button class="pic" type="button" data-cap="Bay at night"><img src="photos/explore/3466.jpg" alt="City lights reflected across a bay at dusk" loading="lazy"><span>Bay at night</span></button>
     <button class="pic" type="button" data-cap="Low tide walk"><img src="photos/explore/5464.jpg" alt="A long beach with waves rolling in beside a sea wall" loading="lazy"><span>Low tide</span></button>
-    <div class="pic big vid"><video src="photos/explore/waves.mp4" poster="photos/explore/waves.jpg" autoplay muted loop playsinline aria-label="Short clip of waves rolling onto a beach"></video><span>Waves, on loop</span></div>
+    <div class="pic big vid"><video src="photos/explore/waves.mp4" poster="photos/explore/waves.jpg" autoplay muted loop playsinline aria-label="Short clip of waves rolling onto a beach"></video><span>Waves, on loop</span>    <button class="pic" type="button" data-cap="Glasshouse garden"><img src="photos/explore/garden1.jpg" alt="Giant flowers and a peacock display under a glass ceiling" loading="lazy"><span>Glasshouse garden</span></button>
+    <button class="pic big" type="button" data-cap="Butterflies and birds in bloom"><img src="photos/explore/garden2.jpg" alt="An indoor garden display of giant butterflies and birds under a glass dome" loading="lazy"><span>In bloom</span></button>
+  </div>
   </div>
   <h3 class="crit">Critters I've met</h3>
   <div class="pics crits">
@@ -481,8 +496,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 
 <section class="panel" id="p-memes" role="tabpanel" style="--c:#ffd84d">
   <div class="phead"><h2>Memes</h2><p>The ones that live rent-free in my head.</p></div>
-  <div class="memes"><div class="meme"><span>Meme 1</span></div><div class="meme"><span>Meme 2</span></div><div class="meme"><span>Meme 3</span></div><div class="meme"><span>Meme 4</span></div><div class="meme"><span>Meme 5</span></div><div class="meme"><span>Meme 6</span></div><div class="meme"><span>Meme 7</span></div><div class="meme"><span>Meme 8</span></div><div class="meme"><span>Meme 9</span></div><div class="meme"><span>Meme 10</span></div><div class="meme"><span>Meme 11</span></div><div class="meme"><span>Meme 12</span></div></div>
-  <p class="ask" style="margin-top:16px">Placeholder: send about 12 favorite memes (images or GIFs)</p>
+  <div class="memes"><button class="meme pic" type="button" data-cap="Meme"><img src="photos/memes/m1.jpg" alt="A cartoon bear meme about inaction and biblical meekness" loading="lazy"></button><button class="meme pic" type="button" data-cap="Meme"><img src="photos/memes/m2.jpg" alt="A collage meme reading ok ima abandon all hope, damn, the enduring human spirit got hands" loading="lazy"></button><button class="meme pic" type="button" data-cap="Meme"><img src="photos/memes/m3.jpg" alt="A TV still meme captioned Microsoft Outlook today" loading="lazy"></button><div class="meme"><span>Meme 4</span></div><div class="meme"><span>Meme 5</span></div><div class="meme"><span>Meme 6</span></div><div class="meme"><span>Meme 7</span></div><div class="meme"><span>Meme 8</span></div><div class="meme"><span>Meme 9</span></div><div class="meme"><span>Meme 10</span></div><div class="meme"><span>Meme 11</span></div><div class="meme"><span>Meme 12</span></div></div>
+  <p class="ask" style="margin-top:16px">Placeholder: 3 memes in, send about 9 more (images or GIFs)</p>
 </section>
 
 <footer><span class="lbl">Built by Nathan in Phoenix</span><a class="lbl" href="index.html">← Back to the main page</a></footer>
