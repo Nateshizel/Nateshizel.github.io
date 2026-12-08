@@ -463,3 +463,7 @@ a.way:hover{border-color:var(--line2)}
 @media (prefers-reduced-motion:reduce){#pmData .layer{transition:none}}
 [data-l="notes"] text{stroke-dasharray:none}
 .north circle{fill:rgba(11,13,16,.85)}
+/* Home hero: full name, one line per part, sized to its column */
+.hero>div:first-child{container-type:inline-size}
+.hero h1.nm{font-size:clamp(2.4rem,14cqi,6rem);line-height:.98}
+.hero h1.nm span{display:block;white-space:nowrap}
