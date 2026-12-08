@@ -63,6 +63,9 @@ button{font:inherit;color:inherit}
 .btn:hover{background:rgba(255,255,255,.08)}
 .btn.pri{border:0;color:#160a06;background:var(--sunset);background-size:180% 100%;transition:background-position .5s;box-shadow:0 10px 34px -10px rgba(255,106,77,.7)}
 .btn.pri:hover{background-position:100% 0}
+.memes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.meme{aspect-ratio:1;border-radius:18px;border:1.5px dashed rgba(255,216,77,.45);background:rgba(255,216,77,.04);display:grid;place-items:center;font:500 12px var(--mono);color:var(--muted)}
+@media (max-width:640px){.memes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ask{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--sand)}
 .ask::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sand)}
 
@@ -320,6 +323,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <button class="tab" role="tab" data-t="movies" style="--c:var(--sand)" aria-selected="false"><i></i>Movies &amp; games</button>
   <button class="tab" role="tab" data-t="gym" style="--c:#ff8a5c" aria-selected="false"><i></i>Sports &amp; gym</button>
   <button class="tab" role="tab" data-t="music" style="--c:var(--peri)" aria-selected="false"><i></i>Music</button>
+  <button class="tab" role="tab" data-t="memes" style="--c:#ffd84d" aria-selected="false"><i></i>Memes</button>
 </div>
 
 <section class="panel on" id="p-fly" role="tabpanel" style="--c:var(--sky)">
@@ -473,6 +477,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <div class="embeds" style="grid-template-columns:1fr">
     <div class="embed sp" id="spEmbed" data-pl="3iPBvMHqxK8p5umaEPnEh6"><span class="lbl" style="color:#1ed760">Spotify</span><h3>On repeat</h3><p>Nathan's playlist. It plays right here on the live site.</p><a class="btn pri" href="https://open.spotify.com/playlist/3iPBvMHqxK8p5umaEPnEh6" style="align-self:flex-start">Open in Spotify ↗</a></div>
   </div>
+</section>
+
+<section class="panel" id="p-memes" role="tabpanel" style="--c:#ffd84d">
+  <div class="phead"><h2>Memes</h2><p>The ones that live rent-free in my head.</p></div>
+  <div class="memes"><div class="meme"><span>Meme 1</span></div><div class="meme"><span>Meme 2</span></div><div class="meme"><span>Meme 3</span></div><div class="meme"><span>Meme 4</span></div><div class="meme"><span>Meme 5</span></div><div class="meme"><span>Meme 6</span></div><div class="meme"><span>Meme 7</span></div><div class="meme"><span>Meme 8</span></div><div class="meme"><span>Meme 9</span></div><div class="meme"><span>Meme 10</span></div><div class="meme"><span>Meme 11</span></div><div class="meme"><span>Meme 12</span></div></div>
+  <p class="ask" style="margin-top:16px">Placeholder: send about 12 favorite memes (images or GIFs)</p>
 </section>
 
 <footer><span class="lbl">Built by Nathan in Phoenix</span><a class="lbl" href="index.html">← Back to the main page</a></footer>
