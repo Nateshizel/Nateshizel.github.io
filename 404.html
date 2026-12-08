@@ -1,20 +1,40 @@
----
-layout: default
-title: Room not found
-permalink: /404.html
-sitemap: false
----
-<section class="room-hero not-found">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Just Nate Kane-McClaren</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#08090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/nk.css?v=202612082300">
+<style>
+.nf{min-height:72vh;display:grid;place-items:center;text-align:center;padding:120px 0 40px}
+.nf .code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(72px,16vw,160px);line-height:1;letter-spacing:-.04em;background:linear-gradient(120deg,var(--tq),var(--sky) 55%,var(--peri));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf h1{font-size:clamp(28px,4.4vw,44px);margin:10px 0 12px;letter-spacing:-.02em}
+.nf p{color:var(--muted);max-width:46ch;margin:0 auto 26px}
+.nf .btns{justify-content:center}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<main class="wrap">
+<section class="nf">
   <div>
-    <div class="kicker">Error 404 · Unfinished room</div>
-    <div class="title-row"><h1 class="room-title">This room<br>isn't built yet.</h1><div class="num">404</div></div>
-    <p class="lede">You've found a part of the house that only exists on the blueprints. Maybe it's coming in the next renovation. Maybe Riley ate it. Either way, here's the floor plan.</p>
-    <div class="actions">
-      <a class="btn solid" href="{{ '/' | relative_url }}">Back to the front door</a>
-      <a class="btn" href="{{ '/gazette/' | relative_url }}">Read the Gazette</a>
-    </div>
+    <span class="lbl">Error 404 · Not on the plans</span>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>This page isn't on the map.</h1>
+    <p>The link may be old, or the page moved when the site was rebuilt. Everything lives on one of the pages below.</p>
+    <div class="btns"><a class="btn pri" href="/">Back to home <span>→</span></a><a class="btn" href="/work.html">Work</a><a class="btn" href="/projects.html">Projects</a><a class="btn" href="/cool.html">Cool Stuff</a></div>
   </div>
 </section>
-<section class="block">
-  <div class="plan-frame">{% include plan.html current="none" %}</div>
-</section>
+</main>
+</body>
+</html>
