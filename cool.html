@@ -277,8 +277,47 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .lapse-ctl .play svg{width:16px;height:16px;fill:#1a1406}
 .pic.vid{cursor:default}.pic.vid video{display:block;width:100%;height:100%;object-fit:cover}
 .crit{font-size:1.3rem;margin:26px 0 12px}
-.crits{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:180px}
+.crits{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px}
 @media (max-width:760px){.crits{grid-template-columns:repeat(2,minmax(0,1fr))}#p-explore .pics,#p-build .pics,#p-gym .pics{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:160px!important}}
+/* Music hot sheet */
+.hs{padding:18px 18px 10px;border-radius:20px}
+.hs-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.hs-top h3{font-size:1.35rem;margin-top:4px}
+.hs-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.seg button{font:500 12px var(--mono);color:var(--muted);background:none;border:0;border-radius:999px;padding:6px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.1);color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.sp,.src.sp{--s:#1ed760}.dot.yt,.src.yt{--s:#ff3355}
+.dot{background:var(--s)}
+.hs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows,10),auto);grid-auto-flow:column;column-gap:18px}
+.hs-row{display:grid;grid-template-columns:30px 52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 8px;border-radius:12px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:background .15s}
+.hs-row:hover,.hs-row:focus-visible{background:rgba(255,255,255,.05)}
+.hs-n{font:500 14px var(--mono);color:var(--muted);text-align:right}
+.hs-list li:nth-child(-n+3) .hs-n{color:var(--ink);background:linear-gradient(120deg,var(--tq),var(--sky),var(--peri));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:16px}
+.hs-art{position:relative;width:52px;height:52px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,rgba(139,147,255,.35),rgba(45,212,191,.25));display:grid;place-items:center;font:600 15px var(--mono);color:rgba(255,255,255,.75)}
+.hs-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-art::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transition:opacity .15s}
+.hs-row:hover .hs-art::after,.hs-row:focus-visible .hs-art::after{opacity:1}
+.hs-t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.hs-t b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-t span{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-m{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.srcs{display:flex;gap:4px}
+.src{font:500 10.5px var(--mono);letter-spacing:.02em;padding:2px 7px;border-radius:999px;color:var(--s);border:1px solid color-mix(in srgb,var(--s) 45%,transparent);background:color-mix(in srgb,var(--s) 10%,transparent);white-space:nowrap}
+.hs-pl{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.hs-pl b{color:var(--ink);font-weight:500}
+.hs-bar{display:block;width:72px;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.hs-bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--tq),var(--peri))}
+.hs-sk .hs-art,.hs-sk .hs-t b,.hs-sk .hs-t span{animation:hsPulse 1.2s ease-in-out infinite alternate}
+.hs-sk .hs-t b{width:70%;height:12px;border-radius:4px;background:rgba(255,255,255,.08)}.hs-sk .hs-t span{width:45%;height:10px;border-radius:4px;background:rgba(255,255,255,.05)}
+@keyframes hsPulse{to{opacity:.4}}
+.hs-empty{grid-column:1/-1;padding:28px 10px;color:var(--muted);text-align:center}
+.hs-foot{margin:12px 4px 4px;color:var(--muted)}
+.hs-foot a{color:inherit}
+@media (max-width:900px){.hs-list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
+@media (max-width:640px){.hs{padding:14px 10px 8px}.hs-row{grid-template-columns:22px 46px minmax(0,1fr) auto;gap:10px;padding:8px 4px}.hs-art{width:46px;height:46px}.hs-bar{width:52px}.src{font-size:0;width:9px;height:9px;padding:0;border:0;background:var(--s)}.srcs{gap:5px}}
+@media (prefers-reduced-motion:reduce){.hs-sk *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -432,11 +471,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   </div>
   <div class="pics" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;margin-top:14px">
     <button class="pic big" type="button" data-cap="Backyard, cleared to dirt"><img src="photos/build/3511.jpg" alt="A backyard cleared down to dirt and gravel along a wood fence" loading="lazy"><span>Cleared</span></button>
-    <button class="pic" type="button" data-cap="Fence line, before"><img src="photos/build/3509.jpg" alt="A dirt yard along an old wood fence under a tree" loading="lazy"><span>Before</span></button>
-    <button class="pic" type="button" data-cap="Haul-off day"><img src="photos/build/3510.jpg" alt="A wheelbarrow, pallets and debris in a yard" loading="lazy"><span>Haul-off</span></button>
     <button class="pic" type="button" data-cap="Bathroom demo"><img src="photos/build/3519.jpg" alt="A bathroom vanity with the sink removed and tools on the counter" loading="lazy"><span>Bathroom demo</span></button>
-    <button class="pic" type="button" data-cap="Vanity out"><img src="photos/build/3521.jpg" alt="A bathroom mid-remodel with tools on the toilet tank" loading="lazy"><span>Vanity out</span></button>
-    <button class="pic" type="button" data-cap="New fixtures waiting"><img src="photos/build/3520.jpg" alt="A new sink basin and supplies on a bathroom floor" loading="lazy"><span>Fixtures</span></button>
     <button class="pic" type="button" data-cap="Site supervisor (unpaid)"><img src="photos/build/3562.jpg" alt="A gray cat lying on stacked bricks in a garden" loading="lazy"><span>Site supervisor</span></button>
     <button class="pic big" type="button" data-cap="Scaffolding with a view"><img src="photos/build/3875.jpg" alt="Scaffolding over a pool deck looking out to the ocean" loading="lazy"><span>Scaffolding with a view</span></button>
     <button class="pic" type="button" data-cap="Exterior paint and frame"><img src="photos/build/3865.jpg" alt="An orange exterior wall with scaffolding beside a pool" loading="lazy"><span>Exterior</span></button>
@@ -452,28 +487,19 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <button class="pic" type="button" data-cap="Golden Gate"><img src="photos/bridge.jpg" alt="The Golden Gate Bridge in morning fog"><span>Golden Gate</span></button>
     <button class="pic" type="button" data-cap="Red rock country"><img src="photos/redrocks.jpg" alt="Red rock cliffs above a pine forest under a blue sky" loading="lazy"><span>Red rock country</span></button>
     <button class="pic" type="button" data-cap="Cliffside with Riley"><img src="photos/riley/6142.jpg" alt="Riley on a sandstone cliff above the ocean" loading="lazy"><span>With Riley</span></button>
-    <button class="pic" type="button" data-cap="Beach access"><img src="photos/explore/5458.jpg" alt="A gate marked Beach Access leading down to the sand" loading="lazy"><span>Beach access</span></button>
-    <button class="pic" type="button" data-cap="Hilltop with Riley"><img src="photos/riley/7862.jpg" alt="Riley on a hilltop with mountains behind him" loading="lazy"><span>Hilltop</span></button>
     <button class="pic big" type="button" data-cap="Oak tree over the Pacific"><img src="photos/explore/5451.jpg" alt="A big oak tree on a terrace above the ocean" loading="lazy"><span>Oak over the Pacific</span></button>
-    <button class="pic" type="button" data-cap="Bluffs and contrails"><img src="photos/explore/5610.jpg" alt="Green coastal bluffs dropping to the ocean" loading="lazy"><span>Bluffs</span></button>
-    <button class="pic" type="button" data-cap="Surf below the cliffs"><img src="photos/explore/5613.jpg" alt="Waves breaking below sandy cliffs" loading="lazy"><span>Surf</span></button>
+    <button class="pic" type="button" data-cap="Hilltop with Riley"><img src="photos/riley/7862.jpg" alt="Riley on a hilltop with mountains behind him" loading="lazy"><span>Hilltop</span></button>
     <button class="pic" type="button" data-cap="Sun on the water"><img src="photos/explore/5620.jpg" alt="Sun glare on the ocean beside rocky cliffs" loading="lazy"><span>Sun on the water</span></button>
-    <button class="pic" type="button" data-cap="Pier and beach"><img src="photos/explore/4195.jpg" alt="A beach and pier below green hills" loading="lazy"><span>The pier</span></button>
-    <button class="pic" type="button" data-cap="Quiet cove"><img src="photos/explore/5569.jpg" alt="A calm cove with rocks and trees on the point" loading="lazy"><span>Quiet cove</span></button>
     <button class="pic" type="button" data-cap="Buddha in the fog"><img src="photos/explore/4329.jpg" alt="A small stone Buddha statue on a hilltop in the fog" loading="lazy"><span>Fog and a Buddha</span></button>
     <button class="pic" type="button" data-cap="Bay at night"><img src="photos/explore/3466.jpg" alt="City lights reflected across a bay at dusk" loading="lazy"><span>Bay at night</span></button>
-    <button class="pic" type="button" data-cap="Low tide walk"><img src="photos/explore/5464.jpg" alt="A long beach with waves rolling in beside a sea wall" loading="lazy"><span>Low tide</span></button>
-    <div class="pic big vid"><video src="photos/explore/waves.mp4" poster="photos/explore/waves.jpg" autoplay muted loop playsinline aria-label="Short clip of waves rolling onto a beach"></video><span>Waves, on loop</span>    <button class="pic" type="button" data-cap="Glasshouse garden"><img src="photos/explore/garden1.jpg" alt="Giant flowers and a peacock display under a glass ceiling" loading="lazy"><span>Glasshouse garden</span></button>
+    <div class="pic big vid"><video src="photos/explore/waves.mp4" poster="photos/explore/waves.jpg" autoplay muted loop playsinline aria-label="Short clip of waves rolling onto a beach"></video><span>Waves, on loop</span></div>
     <button class="pic big" type="button" data-cap="Butterflies and birds in bloom"><img src="photos/explore/garden2.jpg" alt="An indoor garden display of giant butterflies and birds under a glass dome" loading="lazy"><span>In bloom</span></button>
-  </div>
   </div>
   <h3 class="crit">Critters I've met</h3>
   <div class="pics crits">
     <button class="pic" type="button" data-cap="A goat with questions"><img src="photos/explore/5302.jpg" alt="A brown goat staring at the camera through a fence" loading="lazy"><span>Goat with questions</span></button>
-    <button class="pic" type="button" data-cap="Snack break"><img src="photos/explore/5309.jpg" alt="A black and white goat eating among branches" loading="lazy"><span>Snack break</span></button>
     <button class="pic" type="button" data-cap="Neighborhood cat, very friendly"><img src="photos/explore/4480.jpg" alt="A black and white cat getting a chin scratch" loading="lazy"><span>Friendly cat</span></button>
     <button class="pic" type="button" data-cap="Lizard on the wall"><img src="photos/explore/4586.jpg" alt="A lizard on a sunlit stucco wall" loading="lazy"><span>Lizard</span></button>
-    <button class="pic" type="button" data-cap="Snail, taking its time"><img src="photos/explore/4749.jpg" alt="A snail on a hose among dry pine needles" loading="lazy"><span>Snail</span></button>
   </div>
 </section>
 
@@ -514,9 +540,24 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 </section>
 
 <section class="panel" id="p-music" role="tabpanel" style="--c:var(--peri)">
-  <div class="phead"><h2>Music</h2><p>What's on repeat.</p></div>
-  <div class="embeds" style="grid-template-columns:1fr">
-    <div class="embed sp" id="spEmbed" data-pl="3iPBvMHqxK8p5umaEPnEh6"><span class="lbl" style="color:#1ed760">Spotify</span><h3>On repeat</h3><p>Nathan's playlist. It plays right here on the live site.</p><a class="btn pri" href="https://open.spotify.com/playlist/3iPBvMHqxK8p5umaEPnEh6" style="align-self:flex-start">Open in Spotify ↗</a></div>
+  <div class="phead"><h2>Music</h2><p>The hot sheet: my 20 most played songs, counted from Spotify and YouTube Music. Tap any song to play it on Spotify.</p></div>
+  <div class="hs card">
+    <div class="hs-top">
+      <div><span class="lbl">Hot sheet</span><h3>Top 20 · <span id="hsPer">past year</span></h3></div>
+      <div class="hs-ctl">
+        <div class="seg" role="group" aria-label="Time period" id="hsP">
+          <button type="button" data-p="1month" aria-pressed="false">Month</button><button type="button" data-p="6month" aria-pressed="false">6 months</button><button type="button" data-p="12month" aria-pressed="true">Year</button><button type="button" data-p="overall" aria-pressed="false">All time</button>
+        </div>
+        <div class="seg" role="group" aria-label="Source" id="hsS">
+          <button type="button" data-s="all" aria-pressed="true">All</button><button type="button" data-s="sp" aria-pressed="false"><i class="dot sp"></i>Spotify</button><button type="button" data-s="yt" aria-pressed="false"><i class="dot yt"></i>YouTube Music</button>
+        </div>
+      </div>
+    </div>
+    <ol class="hs-list" id="hsList" aria-live="polite"></ol>
+    <p class="hs-foot lbl" id="hsFoot">Spotify plays via <a href="https://www.last.fm/user/Nateshizel" target="_blank" rel="noopener">Last.fm</a>, live · YouTube Music from my listening history</p>
+  </div>
+  <div class="embeds" style="grid-template-columns:1fr;margin-top:14px">
+    <div class="embed sp" id="spEmbed" data-pl="3iPBvMHqxK8p5umaEPnEh6"><span class="lbl" style="color:#1ed760">Spotify playlist</span><h3>On repeat</h3><p>Nathan's playlist. It plays right here on the live site.</p><a class="btn pri" href="https://open.spotify.com/playlist/3iPBvMHqxK8p5umaEPnEh6" style="align-self:flex-start">Open in Spotify ↗</a></div>
   </div>
 </section>
 
@@ -548,7 +589,7 @@ setAcc(store.get('acc','#2dd4bf'));
 
 // Spotify playlist: real player on the live site, link card in previews
 (()=>{const el=document.getElementById('spEmbed');if(!el)return;
- if(/github\.io$|nateshizel/i.test(location.hostname)){el.classList.add('live');
+ if(/github\.io$|nateshizel|natekanemcclaren/i.test(location.hostname)){el.classList.add('live');
   el.innerHTML='<iframe title="Nathan\'s Spotify playlist" src="https://open.spotify.com/embed/playlist/'+el.dataset.pl+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'}})();
 // Profile song: live from Last.fm (Nathan's Spotify plays). Now playing if live, else most played this week.
 {const LF='https://ws.audioscrobbler.com/2.0/?format=json&api_key=1312fdb82003af160a4366c4aca7ed94&user=Nateshizel&method=';
@@ -569,6 +610,44 @@ setAcc(store.get('acc','#2dd4bf'));
    }catch(e){/* keep the playlist card if Last.fm is unreachable */}};
  load();setInterval(load,60000);
  pb.addEventListener('click',()=>{if(cur){window.open('https://open.spotify.com/search/'+encodeURIComponent(cur.title+' '+cur.artist),'_blank','noopener')}else{toast('The full playlist is in the Music tab.');openTab('music',true)}});
+}
+
+// Music hot sheet: top 20 songs. Spotify plays come live from Last.fm; YouTube Music plays from data/ytmusic.json (monthly counts from a Google Takeout export).
+{const LF='https://ws.audioscrobbler.com/2.0/?format=json&api_key=1312fdb82003af160a4366c4aca7ed94&user=Nateshizel&method=';
+ const list=$('#hsList'),PER={'1month':'past month','6month':'past 6 months','12month':'past year','overall':'all time'},MON={'1month':1,'6month':6,'12month':12,'overall':1e4};
+ let per='12month',src='all',yt=null;const cache={};
+ const key=(a,t)=>(a+'|'+t).toLowerCase().replace(/\s*[\(\[].*?(feat|ft|remaster|version|edit|live).*?[\)\]]/g,'').replace(/[^a-z0-9|]+/g,' ').trim();
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const spLink=(t,a)=>'https://open.spotify.com/search/'+encodeURIComponent(t+' '+a);
+ const lfImg=l=>{const u=(l||[]).map(i=>i['#text']).filter(Boolean).pop()||'';return /2a96cbd8b46e442fc41c2b86b821562f/.test(u)?'':u};
+ const skeleton=()=>{list.style.setProperty('--rows',5);list.innerHTML=Array.from({length:10},(_,i)=>'<li class="hs-sk"><div class="hs-row"><span class="hs-n">'+String(i+1).padStart(2,'0')+'</span><span class="hs-art"></span><span class="hs-t"><b></b><span></span></span><span></span></div></li>').join('')};
+ const getSp=async p=>{if(cache[p])return cache[p];const r=await fetch(LF+'user.gettoptracks&limit=50&period='+p);if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.error)throw new Error(j.message);
+   return cache[p]=[].concat(j.toptracks.track||[]).map(t=>({title:t.name,artist:t.artist.name,sp:+t.playcount||0,yt:0,img:lfImg(t.image)}))};
+ const getYt=async()=>{if(yt)return yt;try{const r=await fetch('data/ytmusic.json',{cache:'no-cache'});yt=r.ok?(await r.json()).tracks||[]:[]}catch(e){yt=[]}return yt};
+ const ytFor=(tracks,p)=>{const now=new Date(),cut=new Date(now.getFullYear(),now.getMonth()-MON[p],1),ck=cut.getFullYear()+'-'+String(cut.getMonth()+1).padStart(2,'0');
+   return tracks.map(t=>({title:t.title,artist:t.artist,sp:0,img:t.img||'',yt:Object.entries(t.months||{}).reduce((n,[m,c])=>p==='overall'||m>=ck?n+c:n,0)})).filter(t=>t.yt>0)};
+ const art=async t=>{const k='art:'+key(t.artist,t.title),hit=store.get(k,null);if(hit!==null)return hit;let u='';
+   try{const r=await fetch(LF+'track.getInfo&autocorrect=1&artist='+encodeURIComponent(t.artist)+'&track='+encodeURIComponent(t.title));const j=await r.json();u=lfImg(j.track&&j.track.album&&j.track.album.image)}catch(e){}
+   if(!u){try{const r=await fetch('https://itunes.apple.com/search?media=music&entity=song&limit=1&term='+encodeURIComponent(t.artist+' '+t.title));const j=await r.json();u=((j.results||[])[0]||{}).artworkUrl100||'';u=u.replace('100x100bb','200x200bb')}catch(e){}}
+   store.set(k,u);return u};
+ const render=async()=>{const my=per+src;$('#hsPer').textContent=PER[per];skeleton();
+   let sp=[],err=false;if(src!=='yt'){try{sp=await getSp(per)}catch(e){err=true}}
+   const ytl=src==='sp'?[]:ytFor(await getYt(),per);if(my!==per+src)return;
+   const m=new Map();[...sp,...ytl].forEach(t=>{const k=key(t.artist,t.title),o=m.get(k);if(o){o.sp+=t.sp;o.yt+=t.yt;o.img=o.img||t.img}else m.set(k,{...t})});
+   const rows=[...m.values()].sort((a,b)=>(b.sp+b.yt)-(a.sp+a.yt)).slice(0,20),max=rows.length?rows[0].sp+rows[0].yt:1;
+   if(!rows.length){list.innerHTML='<li class="hs-empty">'+(src==='yt'?'YouTube Music plays will show up here as soon as my listening history is added.':err?'Couldn\'t reach Last.fm just now. Try again in a minute.':'No plays in this stretch yet.')+'</li>';return}
+   list.style.setProperty('--rows',Math.ceil(rows.length/2));
+   list.innerHTML=rows.map((t,i)=>{const n=t.sp+t.yt,ini=esc((t.artist.match(/\b\w/g)||['?']).slice(0,2).join('').toUpperCase());
+     return '<li><a class="hs-row" href="'+spLink(t.title,t.artist)+'" target="_blank" rel="noopener" aria-label="'+esc('Number '+(i+1)+': '+t.title+' by '+t.artist+', '+n+' plays. Play on Spotify')+'">'
+     +'<span class="hs-n">'+String(i+1).padStart(2,'0')+'</span><span class="hs-art" data-i="'+i+'">'+ini+(t.img?'<img src="'+esc(t.img)+'" alt="" loading="lazy">':'')+'</span>'
+     +'<span class="hs-t"><b>'+esc(t.title)+'</b><span>'+esc(t.artist)+'</span></span>'
+     +'<span class="hs-m"><span class="srcs">'+(t.sp?'<span class="src sp" title="'+t.sp+' plays on Spotify">Spotify</span>':'')+(t.yt?'<span class="src yt" title="'+t.yt+' plays on YouTube Music">YT Music</span>':'')+'</span>'
+     +'<span class="hs-pl"><b>'+n+'</b> plays</span><span class="hs-bar"><i style="--w:'+Math.max(4,Math.round(n/max*100))+'%"></i></span></span></a></li>'}).join('');
+   rows.forEach((t,i)=>{if(t.img)return;art(t).then(u=>{if(!u||my!==per+src)return;const el=list.querySelector('.hs-art[data-i="'+i+'"]');if(el&&!el.querySelector('img')){const im=new Image();im.alt='';im.src=u;el.append(im)}})})};
+ const seg=(id,attr,set)=>$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset[attr]);render()}));
+ seg('hsP','p',v=>per=v);seg('hsS','s',v=>src=v);
+ let started=false;const start=()=>{if(!started){started=true;render()}};
+ const panel=$('#p-music');if(panel.classList.contains('on'))start();else new MutationObserver((_,o)=>{if(panel.classList.contains('on')){o.disconnect();start()}}).observe(panel,{attributes:true,attributeFilter:['class']});
 }
 
 // Tabs
