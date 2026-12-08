@@ -432,3 +432,4 @@ a.way:hover{border-color:var(--line2)}
 .pj .ask{margin-top:auto}
 .pjnav{justify-content:flex-end}.pjnav .chip{text-decoration:none}
 @media (max-width:900px){.pjnav{justify-content:flex-start}}
+@media (max-width:640px){.pill{max-width:100%;overflow-x:auto;scrollbar-width:none}.pill::-webkit-scrollbar{display:none}.pill a,.pill button{padding:9px 9px;font-size:13px;white-space:nowrap;flex:none}}
