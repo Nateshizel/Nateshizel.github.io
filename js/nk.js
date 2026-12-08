@@ -50,7 +50,7 @@ if(openBtn){
   k.innerHTML='<input type="text" placeholder="Jump to a page or try a command…" autocomplete="off" aria-label="Search"><ul role="listbox"></ul>';document.body.append(k);
   const q=k.querySelector('input'),list=k.querySelector('ul'),nav=u=>()=>{location.href=u};
   const items=[
-    {t:'Home',h:'Page',r:nav('index.html')},{t:'Work',h:'Page',r:nav('work.html')},{t:'About me',h:'Page',r:nav('about.html')},
+    {t:'Home',h:'Page',r:nav('index.html')},{t:'Work',h:'Page',r:nav('work.html')},{t:'Projects',h:'Page',r:nav('projects.html')},{t:'About me',h:'Page',r:nav('about.html')},
     {t:'Cool Stuff',h:'Page',r:nav('cool.html')},{t:'Contact',h:'Page',r:nav('contact.html')},{t:"Riley's page",h:'Page',r:nav('riley.html')},
     {t:'Career timeline',h:'Work',r:nav('work.html#timeline')},{t:'Skills and licenses',h:'Work',r:nav('work.html#skills')},
     {t:'Sports and staying active',h:'About me',r:nav('about.html#active')},

@@ -415,3 +415,21 @@ a.way:hover{border-color:var(--line2)}
 .map .cn{font:500 2.6px var(--mono);fill:rgba(255,255,255,.75);text-anchor:middle;opacity:0;transition:opacity .4s}
 .map .cn.cnf{font-size:3.2px;fill:#fff}
 #usmap[data-z=az] .cn-az,#usmap[data-z=ca] .cn-ca,#usmap[data-z=nc] .cn-nc{opacity:1}
+
+/* Projects page */
+.pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pj{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--c);transition:transform .3s}
+.pj:hover{transform:translateY(-2px)}
+.pj-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pj-top .lbl{color:var(--c)}
+.pj .st{font:500 11px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.pj h3{font-size:1.3rem;letter-spacing:-.02em;margin:0}
+.pj p{color:var(--muted);margin:0;font-size:15.5px}
+.pj .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:4px 0 0}
+.pj .tags li{font:500 11px var(--mono);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.pj-go{margin-top:auto;padding-top:6px;font:500 13px var(--mono);color:var(--c);text-decoration:none}
+.pj-go:hover{text-decoration:underline}
+.pj .ask{margin-top:auto}
+.pjnav{justify-content:flex-end}.pjnav .chip{text-decoration:none}
+@media (max-width:900px){.pjnav{justify-content:flex-start}}
+@media (max-width:640px){.pill{max-width:100%;overflow-x:auto;scrollbar-width:none}.pill::-webkit-scrollbar{display:none}.pill a,.pill button{padding:9px 9px;font-size:13px;white-space:nowrap;flex:none}}
