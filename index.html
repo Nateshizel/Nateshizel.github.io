@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nk.css?v=202612090010">
+<link rel="stylesheet" href="css/nk.css?v=202612111930">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -48,14 +48,68 @@
   <div>
     <span class="status rv"><span class="dot"></span><span>Phoenix, AZ · <span data-clock>MST</span></span></span>
     <h1 class="rv nm"><span>Nate</span> <span>Kane&#8209;McClaren</span></h1>
-    <p class="role rv">Landlord Support Specialist at HOM Inc.</p>
-    <p class="where rv">Seven years across leasing, property management and housing programs, at HOM Inc. since 2022. Finding homes for people and keeping them running well.</p>
+    <p class="role rv">Housing by day. Flying, building and exploring the rest of the time.</p>
     <div class="btns rv"><a class="btn pri" href="contact.html">Get in touch <span>→</span></a><a class="btn" href="work.html">See my work</a></div>
     <div class="who rv"><img src="photos/me-riley-sq.jpg" alt="Nate smiling in the car with Riley" style="object-position:78% 45%"><span class="lbl">Fourth-generation Phoenix native.<br>Forever co-pilot: Riley.</span></div>
   </div>
 
-  <div class="plan rv"><div class="plan-in">
-    <div class="plan-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">downtown-phoenix.dwg</span><span class="lbl" id="xy">33.4503° N · 112.0715° W</span></div>
+  <button class="mapteaser rv" type="button" id="mapOpen" aria-haspopup="dialog" aria-label="Open the interactive map of downtown Phoenix">
+    <span class="mt-svg" id="mtSvg" aria-hidden="true"></span>
+    <span class="mt-cap"><span class="lbl">Downtown Phoenix · drawn from OpenStreetMap</span><b>Explore the map <span>→</span></b></span>
+  </button>
+</section>
+
+<section class="rnow" aria-label="Right now">
+  <div class="nw spot rv" style="--c:var(--tq)"><span class="lbl">On repeat</span><div class="nw-row"><span class="nw-art" id="nwArt" aria-hidden="true">♪</span><div><b id="nwT">My playlist</b><span id="nwA">See what I'm listening to</span></div></div><a class="nw-go" href="cool.html#music">Music →</a></div>
+  <div class="nw spot rv" style="--c:var(--sand)"><span class="lbl">Phoenix right now</span><div class="nw-row"><span class="nw-art sun" id="wxIco" aria-hidden="true">☀</span><div><b id="wxT">Sunny, probably</b><span id="wxS">It usually is</span></div></div><span class="nw-go lbl" data-clock>MST</span></div>
+  <div class="nw spot rv" style="--c:var(--peri)"><span class="lbl">Currently building</span><div class="nw-row"><span class="nw-art" aria-hidden="true">&lt;/&gt;</span><div><b>This website</b><span>Hand-built, no templates</span></div></div><a class="nw-go" href="projects.html">Projects →</a></div>
+</section>
+
+<section class="band" id="work">
+  <div class="head"><div><div class="eyebrow">Work</div><h2>Housing is the foundation.</h2></div><p>A stable address changes everything else in a person's life. My work is about getting people into homes and keeping those homes in good shape.</p></div>
+  <div class="teasers">
+    <a class="teaser spot rv" href="work.html#r-now" style="--c:var(--tq)"><span class="lbl">Now</span><b>Landlord Support Specialist</b><span>HOM Inc.</span></a>
+    <a class="teaser spot rv" href="work.html#r-hom" style="--c:var(--tq)"><span class="lbl">Since 2022</span><b>Housing Location Specialist</b><span>473% more listings at HOM Inc.</span></a>
+    <a class="teaser spot rv" href="work.html#r-urbanity" style="--c:var(--sky)"><span class="lbl">2019 – 2020</span><b>Assistant Asset Manager</b><span>250 units at Urbanity Properties</span></a>
+  </div>
+  <a class="btn pri rv" href="work.html" style="margin-top:22px">See the full timeline <span>→</span></a>
+</section>
+
+<section class="band" id="about">
+  <div class="about">
+    <div class="portrait rv"><div><img src="photos/me-sunset.jpg" alt="Nate on the beach at sunset, looking out at the horizon" style="object-position:center"></div></div>
+    <div class="rv">
+      <div class="eyebrow" style="--c:var(--sky)">About me</div>
+      <p class="big">Placeholder for a personal bio: a few lines about who you are outside of work, what you love about Phoenix, and what fills your weekends.</p>
+      <p class="ask">Placeholder: send the personal bio you'd like here</p>
+      <p class="body">Off the clock I'm into sports and staying active: ballgames, hockey, the gym and anywhere with a trail. I also fly, build things, and taught myself enough code to make this site.</p>
+      <a class="btn pri" href="about.html" style="margin-top:8px">More about me <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cool">
+  <div class="head"><div><div class="eyebrow" style="--c:var(--peri)">Cool Stuff</div><h2>Things I build, fly and explore.</h2></div><p>Pick a corner. The full page has my Top 8, music, movies and more.</p><a class="btn pri" href="cool.html" style="margin-top:16px;justify-self:start">Open my Cool Stuff page <span>→</span></a></div>
+  <div class="cats">
+    <a class="cat spot rv big" href="cool.html#fly" style="--c:var(--sky)"><img src="photos/cockpit.jpg" alt="" loading="lazy"><span class="cat-in"><span class="lbl">11 photos · 1 video</span><b>Fly</b><span>Left seat, rotor days and the view from up there.</span><i>Open →</i></span></a>
+    <a class="cat spot rv" href="cool.html#build" style="--c:var(--tq)"><img src="photos/build/cam3.jpg" alt="" loading="lazy"><span class="cat-in"><span class="lbl">10 photos · time-lapse</span><b>Build</b><span>A backyard remodel, start to finish.</span><i>Open →</i></span></a>
+    <a class="cat spot rv" href="cool.html#explore" style="--c:var(--mint)"><img src="photos/redrocks.jpg" alt="" loading="lazy"><span class="cat-in"><span class="lbl">14 photos</span><b>Explore</b><span>Red rocks, coastlines and back roads.</span><i>Open →</i></span></a>
+    <a class="cat spot rv" href="riley.html" style="--c:var(--sand)"><img src="photos/riley/2729.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="cat-in"><span class="lbl">In memory</span><b>Riley</b><span>My forever co-pilot.</span><i>Open →</i></span></a>
+  </div>
+</section>
+
+<section class="cta rv" id="contact"><div class="cta-in">
+  <div><div class="eyebrow" style="--c:var(--tq)">Contact</div><h2>Let's build something.</h2>
+    <p>Housing, real estate, asset management, or a good movie debate.</p></div>
+  <div class="btns"><a class="btn pri" href="contact.html">Get in touch <span>→</span></a><a class="btn" href="https://github.com/Nateshizel">GitHub</a></div>
+</div></section>
+
+<footer><span class="lbl">Built by Nate in Phoenix · Reviewed by Riley</span></footer>
+</main>
+
+<dialog class="mapdlg" id="mapDlg" aria-label="Map of downtown Phoenix">
+  <div class="plan"><div class="plan-in">
+    <div class="plan-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">downtown-phoenix.dwg</span><span class="lbl" id="xy">33.4503° N · 112.0715° W</span><button class="mapx" type="button" id="mapClose" aria-label="Close map">Close ✕</button></div>
     <div class="canvas" id="canvas" role="img" aria-label="Map of downtown Phoenix, Arizona, drawn from OpenStreetMap: streets, the light rail line, city blocks, parks and building footprints, with landmarks like Chase Field and Civic Space Park. The layer buttons below show or hide parts of the map.">
       <svg viewBox="0 0 600 460" aria-hidden="true">
         <defs>
@@ -106,98 +160,8 @@
       <span class="lbl">Downtown Phoenix, AZ · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
     </div>
   </div></div>
-</section>
-
-<section class="figs" aria-label="At a glance">
-  <div class="fig rv"><b data-count="7" data-suf=" yrs">7 yrs</b><span>in real estate, housing and development</span></div>
-  <div class="fig rv"><b data-count="473" data-suf="%">473%</b><span>more listings accepting housing program participants</span></div>
-  <div class="fig rv"><b data-count="4" data-suf="th gen">4th gen</b><span>Phoenix native</span></div>
-</section>
-
-<section class="band" id="work">
-  <div class="head"><div><div class="eyebrow">Work</div><h2>Housing is the foundation.</h2></div><p>A stable address changes everything else in a person's life. My work is about getting people into homes and keeping those homes in good shape.</p></div>
-  <div class="teasers">
-    <a class="teaser spot rv" href="work.html#r-now" style="--c:var(--tq)"><span class="lbl">Now</span><b>Landlord Support Specialist</b><span>HOM Inc.</span></a>
-    <a class="teaser spot rv" href="work.html#r-hom" style="--c:var(--tq)"><span class="lbl">Since 2022</span><b>Housing Location Specialist</b><span>473% more listings at HOM Inc.</span></a>
-    <a class="teaser spot rv" href="work.html#r-urbanity" style="--c:var(--sky)"><span class="lbl">2019 – 2020</span><b>Assistant Asset Manager</b><span>250 units at Urbanity Properties</span></a>
-  </div>
-  <a class="btn pri rv" href="work.html" style="margin-top:22px">See the full timeline <span>→</span></a>
-</section>
-
-<section class="band" id="about">
-  <div class="about">
-    <div class="portrait rv"><div><img src="photos/me-sunset.jpg" alt="Nate on the beach at sunset, looking out at the horizon" style="object-position:center"></div></div>
-    <div class="rv">
-      <div class="eyebrow" style="--c:var(--sky)">About me</div>
-      <p class="big">Placeholder for a personal bio: a few lines about who you are outside of work, what you love about Phoenix, and what fills your weekends.</p>
-      <p class="ask">Placeholder: send the personal bio you'd like here</p>
-      <p class="body">Off the clock I'm into sports and staying active: ballgames, hockey, the gym and anywhere with a trail. I also fly, build things, and taught myself enough code to make this site.</p>
-      <a class="btn pri" href="about.html" style="margin-top:8px">More about me <span>→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="cool">
-  <div class="head"><div><div class="eyebrow" style="--c:var(--peri)">Cool Stuff</div><h2>Things I build, fly and explore.</h2></div><p>A quick look. The full page has my Top 8, music, movies, Riley and things to click on.</p><a class="btn pri" href="cool.html" style="margin-top:16px;justify-self:start">Open my Cool Stuff page <span>→</span></a></div>
-  <div class="filters" role="group" aria-label="Filter Cool Stuff">
-    <button class="f" type="button" data-f="all" aria-pressed="true" style="--c:var(--ink)"><i></i>All <sup></sup></button>
-    <button class="f" type="button" data-f="build" aria-pressed="false" style="--c:var(--tq)"><i></i>Build <sup></sup></button>
-    <button class="f" type="button" data-f="fly" aria-pressed="false" style="--c:var(--sky)"><i></i>Fly <sup></sup></button>
-    <button class="f" type="button" data-f="explore" aria-pressed="false" style="--c:var(--mint)"><i></i>Explore <sup></sup></button>
-    <button class="f" type="button" data-f="code" aria-pressed="false" style="--c:var(--peri)"><i></i>Code <sup></sup></button>
-  </div>
-  <div class="grid" id="grid">
-    <button class="card spot wide tall" type="button" data-cat="build" style="--c:var(--tq)"><img src="photos/survey.jpg" alt="A survey total station on a tripod overlooking a hillside neighborhood"><span class="cap"><span class="k">Build</span><span>Total station</span></span>
-      <span class="props"><h3>Surveying a hillside lot</h3><dl><dt>Where</dt><dd>Agoura Hills, CA</dd><dt>Tool</dt><dd>Total station</dd><dt>Layer</dt><dd>V-SITE</dd></dl></span></button>
-    <button class="card spot tall" type="button" data-cat="fly" style="--c:var(--sky)"><img src="photos/cockpit.jpg" alt="A glass cockpit instrument panel in a small airplane"><span class="cap"><span class="k">Fly</span><span>Left seat</span></span>
-      <span class="props"><h3>Left seat</h3><dl><dt>Panel</dt><dd>Glass cockpit</dd><dt>Status</dt><dd>Wheels up</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="build" style="--c:var(--tq)"><img src="photos/cad.jpg" alt="A site plan drawn in CAD on a black screen"><span class="cap"><span class="k">Build</span><span>Site plan</span></span>
-      <span class="props"><h3>Site plan in CAD</h3><dl><dt>Where</dt><dd>Agoura Hills, CA</dd><dt>Tool</dt><dd>CAD</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="explore" style="--c:var(--mint)"><img src="photos/cave.jpg" alt="Looking out of a sea cave toward the ocean on the Malibu coast"><span class="cap"><span class="k">Explore</span><span>Sea caves</span></span>
-      <span class="props"><h3>Sea caves</h3><dl><dt>Where</dt><dd>Malibu, CA</dd><dt>Tide</dt><dd>Low, thankfully</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="build" style="--c:var(--tq)"><img src="photos/fiber.jpg" alt="Color-coded fiber optic strands in a splice tray"><span class="cap"><span class="k">Build</span><span>Fiber</span></span>
-      <span class="props"><h3>Fiber splice tray</h3><dl><dt>Where</dt><dd>On the job</dd><dt>Strands</dt><dd>Many. All color-coded.</dd></dl></span></button>
-    <div class="card spot code" data-cat="code" style="--c:var(--peri)">
-      <span class="tag" style="--c:var(--peri);margin:0;align-self:flex-start">Code</span>
-      <h3>This website</h3>
-<pre><span class="kw">const</span> site = {
-  frameworks: <span class="n">0</span>,
-  shortcut: <span class="s">"⌘K"</span>,
-  bugs: <span class="s">"a few, probably"</span>,
-  status: <span class="s">"almost done"</span>
-};</pre>
-      <span class="lbl">Hand-built and hosted on GitHub Pages.</span>
-    </div>
-    <button class="card spot" type="button" data-cat="fly" style="--c:var(--sky)"><img src="photos/heli.jpg" alt="A small helicopter in a hangar"><span class="cap"><span class="k">Fly</span><span>Rotor day</span></span>
-      <span class="props"><h3>Rotor day</h3><dl><dt>Aircraft</dt><dd>Helicopter</dd><dt>Verdict</dt><dd>Harder than it looks</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="build" style="--c:var(--tq)"><img src="photos/fiber-night.jpg" alt="A fiber splicing machine and laptop set up on a table at night beside a street"><span class="cap"><span class="k">Build</span><span>Night shift</span></span>
-      <span class="props"><h3>Night shift</h3><dl><dt>Where</dt><dd>Roadside, after dark</dd><dt>Setup</dt><dd>Splicer, laptop, folding table</dd></dl></span></button>
-    <button class="card spot wide" type="button" data-cat="build" style="--c:var(--tq)"><img src="photos/build/cam3.jpg" alt="A backyard mid-remodel seen from a security camera"><span class="cap"><span class="k">Build</span><span>Backyard remodel</span></span>
-      <span class="props"><h3>Backyard remodel</h3><dl><dt>When</dt><dd>Feb – Apr 2024</dd><dt>Watch it</dt><dd>Time-lapse on Cool Stuff</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="explore" style="--c:var(--mint)"><img src="photos/explore/5610.jpg" alt="Green coastal bluffs dropping to the ocean"><span class="cap"><span class="k">Explore</span><span>Coastal bluffs</span></span>
-      <span class="props"><h3>Coastal bluffs</h3><dl><dt>Where</dt><dd>The California coast</dd><dt>Sky</dt><dd>Contrails included</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="explore" style="--c:var(--mint)"><img src="photos/bridge.jpg" alt="The Golden Gate Bridge in morning fog"><span class="cap"><span class="k">Explore</span><span>Golden Gate</span></span>
-      <span class="props"><h3>Golden Gate</h3><dl><dt>Where</dt><dd>San Francisco, CA</dd><dt>Fog</dt><dd>Present, as required</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="fly" style="--c:var(--sky)"><img src="photos/plane.jpg" alt="A white single-engine airplane on the ramp outside a hangar"><span class="cap"><span class="k">Fly</span><span>Preflight</span></span>
-      <span class="props"><h3>Preflight</h3><dl><dt>Aircraft</dt><dd>Single-engine</dd><dt>Checklist</dt><dd>Complete</dd></dl></span></button>
-    <button class="card spot" type="button" data-cat="explore" style="--c:var(--mint)"><img src="photos/riley/2729.jpg" alt="Riley with his paws on a windowsill, looking in" style="object-position:50% 30%"><span class="cap"><span class="k">Explore</span><span>Riley, head of security</span></span>
-      <span class="props"><h3>Riley, head of security</h3><dl><dt>Duties</dt><dd>Naps, perimeter checks</dd><dt>Rating</dt><dd>The best boy, forever</dd></dl></span></button>
-  </div>
-</section>
-
-<section class="cta rv" id="contact"><div class="cta-in">
-  <div><div class="eyebrow" style="--c:var(--tq)">Contact</div><h2>Let's build something.</h2>
-    <p>Housing, real estate, asset management, or a good movie debate.</p></div>
-  <div class="btns"><a class="btn pri" href="contact.html">Get in touch <span>→</span></a><a class="btn" href="https://github.com/Nateshizel">GitHub</a></div>
-</div></section>
-
-<footer><span class="lbl">Built by Nate in Phoenix · Reviewed by Riley</span></footer>
-</main>
-
-<dialog class="lb" id="lb" aria-label="Photo viewer">
-  <img id="lbImg" alt="">
-  <div class="bar"><button type="button" id="lbPrev">← Prev</button><span class="lbl" id="lbCap"></span><span><button type="button" id="lbNext">Next →</button> <button type="button" id="lbClose">Close</button></span></div>
 </dialog>
+
 
 <script src="js/nk.js?v=202612090010"></script>
 <script>{
@@ -218,6 +182,9 @@ fetch('assets/map/downtown-phoenix.svg?v=202612082235').then(r=>r.ok?r.text():Pr
   const bg=slot.querySelector('[data-l="bldg"]');bg.after(lights);
   if($('.chip[data-t="bldg"]').getAttribute('aria-pressed')==='false')lights.classList.add('off');
   requestAnimationFrame(()=>cv.classList.add('pm-in'));
+  // Quiet preview of the same drawing for the home page (no labels, no controls)
+  const pv=$('#canvas svg').cloneNode(true);pv.querySelectorAll('[id]:not(pattern)').forEach(n=>n.removeAttribute('id'));
+  pv.setAttribute('preserveAspectRatio','xMidYMid slice');pv.querySelectorAll('[data-l="notes"],.pm-lights').forEach(n=>n.remove());$('#mtSvg').append(pv);$('#mapOpen').classList.add('ready');
 }).catch(()=>cv.classList.add('pm-in'));
 // Window patterns (random lit windows, two sets so a few can twinkle)
 {const defs=$('#canvas defs'),NS='http://www.w3.org/2000/svg',cols=['#ffd27a','#ffc55c','#ffe3a3','#9fd8ff'];
@@ -244,21 +211,30 @@ cv.addEventListener('pointerleave',()=>{xy.textContent=home});
 const setLayer=(t,on)=>{const b=$('.chip[data-t="'+t+'"]');b.setAttribute('aria-pressed',on);$$('[data-l="'+t+'"]').forEach(g=>g.classList.toggle('off',!on))};
 $$('.chip[data-t]').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.t,b.getAttribute('aria-pressed')!=='true')));
 
-// Cool Stuff filters (animated where the browser supports view transitions)
-const cards=$$('#grid .card'),fbtns=$$('.f');
-fbtns.forEach(b=>{const n=b.dataset.f==='all'?cards.length:cards.filter(c=>c.dataset.cat===b.dataset.f).length;b.querySelector('sup').textContent=n});
-const applyF=f=>{fbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.cat===f))};
-const filter=f=>{if(document.startViewTransition&&!reduce){cards.forEach((c,i)=>c.style.viewTransitionName='c'+i);document.startViewTransition(()=>applyF(f))}else applyF(f)};
-fbtns.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
+// The interactive map opens only when asked for
+const dlg=$('#mapDlg');
+$('#mapOpen').addEventListener('click',()=>{dlg.showModal();dlg.classList.add('open')});
+$('#mapClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>dlg.classList.remove('open'));
 
-// Lightbox over the visible photo cards
-const lb=$('#lb');let li=0,pool=[];
-const show=i=>{li=(i+pool.length)%pool.length;const t=pool[li],im=t.querySelector('img');$('#lbImg').src=im.src;$('#lbImg').alt=im.alt;$('#lbCap').textContent=t.querySelector('.props h3').textContent+'  ·  '+(li+1)+' / '+pool.length};
-const openLb=card=>{pool=cards.filter(c=>!c.hidden&&c.querySelector('img'));show(Math.max(0,pool.indexOf(card)));lb.showModal()};
-cards.forEach(c=>{if(c.querySelector('img'))c.addEventListener('click',()=>openLb(c))});
-$('#lbPrev').onclick=()=>show(li-1);$('#lbNext').onclick=()=>show(li+1);$('#lbClose').onclick=()=>lb.close();
-lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
-lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+// Right now: what's on repeat (Last.fm) and Phoenix weather (Open-Meteo)
+{const LF='https://ws.audioscrobbler.com/2.0/?format=json&api_key=1312fdb82003af160a4366c4aca7ed94&user=Nateshizel&method=';
+ const get=async m=>{const r=await fetch(LF+m);if(!r.ok)throw 0;const j=await r.json();if(j.error)throw 0;return j};
+ const img=l=>{const u=(l||[]).map(i=>i['#text']).filter(Boolean).pop()||'';return /2a96cbd8b46e442fc41c2b86b821562f/.test(u)?'':u};
+ const put=(lbl,t,a,cover)=>{$('#nwT').textContent=t;$('#nwA').textContent=a;$('.nw .lbl').textContent=lbl;
+   if(cover){const el=$('#nwArt');el.textContent='';el.style.backgroundImage='url("'+cover.replace(/"/g,'')+'")';el.classList.add('img')}};
+ (async()=>{try{const rec=await get('user.getrecenttracks&limit=1'),last=[].concat(rec.recenttracks.track||[])[0];
+   if(last&&last['@attr']&&last['@attr'].nowplaying==='true'){put('Listening right now',last.name,last.artist['#text'],img(last.image));return}
+   const top=await get('user.gettoptracks&period=7day&limit=1'),t=[].concat(top.toptracks.track||[])[0];
+   if(t){put('On repeat this week',t.name,t.artist.name,img(t.image));return}
+   if(last)put('Last played',last.name,last.artist['#text'],img(last.image))}catch(e){}})();
+ const WX={0:['Clear','☀'],1:['Mostly clear','☀'],2:['Partly cloudy','⛅'],3:['Cloudy','☁'],45:['Hazy','🌫'],48:['Hazy','🌫'],51:['Drizzle','🌦'],53:['Drizzle','🌦'],55:['Drizzle','🌦'],61:['Rain','🌧'],63:['Rain','🌧'],65:['Heavy rain','🌧'],80:['Showers','🌦'],81:['Showers','🌦'],82:['Downpour','🌧'],95:['Monsoon storm','⛈'],96:['Monsoon storm','⛈'],99:['Monsoon storm','⛈']};
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=33.45&longitude=-112.07&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max&temperature_unit=fahrenheit&timezone=America%2FPhoenix&forecast_days=1')
+  .then(r=>r.ok?r.json():Promise.reject()).then(j=>{const c=j.current,w=WX[c.weather_code]||['Nice out','☀'],hi=Math.round(j.daily.temperature_2m_max[0]);
+   $('#wxT').textContent=Math.round(c.temperature_2m)+'° and '+w[0].toLowerCase();$('#wxS').textContent='High of '+hi+'° today';
+   $('#wxIco').textContent=!c.is_day&&w[1]==='☀'?'☾':w[1]}).catch(()=>{});
+}
 
 }</script>
 <script src="js/konami.js?v=202612072325" defer></script>
