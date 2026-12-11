@@ -318,6 +318,24 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 @media (max-width:900px){.hs-list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
 @media (max-width:640px){.hs{padding:14px 10px 8px}.hs-row{grid-template-columns:22px 46px minmax(0,1fr) auto;gap:10px;padding:8px 4px}.hs-art{width:46px;height:46px}.hs-bar{width:52px}.src{font-size:0;width:9px;height:9px;padding:0;border:0;background:var(--s)}.srcs{gap:5px}}
 @media (prefers-reduced-motion:reduce){.hs-sk *{animation:none!important}}
+
+/* Profile themes: each swatch re-skins the whole page (background, glow, wallpaper, cards, accent) */
+:root{--g2:var(--sky);--wall:none;--wallsz:auto}
+body,.card,.spot{transition:background-color .6s,border-color .6s}
+.g2{background:var(--g2)}
+.sky::after{content:"";position:absolute;inset:0;background-image:var(--wall);background-size:var(--wallsz);opacity:.55;transition:opacity .6s;
+  mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.glow{opacity:var(--glowo,.28)}
+[data-theme=monsoon]{--bg:#060a14;--bg2:#0b1222;--line:rgba(120,170,255,.10);--line2:rgba(120,170,255,.2);--acc:#4fb3ff;--g2:#8b93ff;--glowo:.36;
+  --wall:repeating-linear-gradient(105deg,rgba(140,190,255,.10) 0 1px,transparent 1px 22px)}
+[data-theme=sunset]{--bg:#130907;--bg2:#1c0f0b;--line:rgba(255,170,120,.10);--line2:rgba(255,170,120,.2);--acc:#ff9a4d;--g2:#ff5fa2;--glowo:.4;
+  --wall:repeating-radial-gradient(ellipse 140% 60% at 50% 120%,transparent 0 26px,rgba(255,160,90,.10) 26px 27px)}
+[data-theme=saguaro]{--bg:#06100b;--bg2:#0b1712;--line:rgba(126,232,168,.10);--line2:rgba(126,232,168,.2);--acc:#7ee8a8;--g2:#e9c46a;--glowo:.3;
+  --wall:repeating-radial-gradient(circle at 20% 10%,transparent 0 30px,rgba(126,232,168,.09) 30px 31px)}
+[data-theme=neon]{--bg:#0e0612;--bg2:#170a1c;--line:rgba(255,122,168,.11);--line2:rgba(255,122,168,.22);--acc:#ff7aa8;--g2:#8b93ff;--glowo:.4;
+  --wall:radial-gradient(rgba(255,180,220,.35) 1px,transparent 1.4px);--wallsz:26px 26px}
+[data-theme] .sky::before{opacity:.25}
+.swatches .lbl b{color:var(--acc);font-weight:500}
 </style>
 </head>
 <body>
@@ -338,12 +356,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="meta"><span><b>Phoenix, AZ</b></span><span>Fourth-generation native</span><span>Forever co-pilot: <a href="riley.html"><b>Riley</b></a></span></div>
     <div class="mood"><span>Mood</span> 72° in December and not apologizing</div>
     <div class="swatches" role="group" aria-label="Pick this page's color">
-      <span class="lbl">Customize my profile:</span>
-      <button class="sw" type="button" style="--c:#2dd4bf" data-c="#2dd4bf" aria-label="Turquoise" aria-pressed="true"></button>
-      <button class="sw" type="button" style="--c:#4fb3ff" data-c="#4fb3ff" aria-label="Sky blue" aria-pressed="false"></button>
-      <button class="sw" type="button" style="--c:#8b93ff" data-c="#8b93ff" aria-label="Periwinkle" aria-pressed="false"></button>
-      <button class="sw" type="button" style="--c:#e9c46a" data-c="#e9c46a" aria-label="Desert gold" aria-pressed="false"></button>
-      <button class="sw" type="button" style="--c:#ff7aa8" data-c="#ff7aa8" aria-label="Pink" aria-pressed="false"></button>
+      <span class="lbl">Profile theme: <b id="thName">Midnight</b></span>
+      <button class="sw" type="button" style="--c:#2dd4bf" data-th="midnight" data-n="Midnight" aria-label="Midnight theme" aria-pressed="true"></button>
+      <button class="sw" type="button" style="--c:#4fb3ff" data-th="monsoon" data-n="Monsoon" aria-label="Monsoon theme" aria-pressed="false"></button>
+      <button class="sw" type="button" style="--c:#ff9a4d" data-th="sunset" data-n="Desert sunset" aria-label="Desert sunset theme" aria-pressed="false"></button>
+      <button class="sw" type="button" style="--c:#7ee8a8" data-th="saguaro" data-n="Saguaro" aria-label="Saguaro theme" aria-pressed="false"></button>
+      <button class="sw" type="button" style="--c:#ff7aa8" data-th="neon" data-n="Neon" aria-label="Neon theme" aria-pressed="false"></button>
     </div>
   </div>
   <div class="player" id="player">
@@ -583,9 +601,10 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clea
 $$('.spot').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 
 // Customize colour
-const setAcc=c=>{root.style.setProperty('--acc',c);$$('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));store.set('acc',c)};
-$$('.sw').forEach(b=>b.addEventListener('click',()=>{setAcc(b.dataset.c);toast('Profile updated. Tom would be proud.')}));
-setAcc(store.get('acc','#2dd4bf'));
+const setTheme=t=>{const b=$('.sw[data-th="'+t+'"]')||$('.sw');t=b.dataset.th;if(t==='midnight')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);
+  $$('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#thName').textContent=b.dataset.n;store.set('theme',t)};
+$$('.sw').forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.th);toast(b.dataset.n+' theme on. Tom would be proud.')}));
+setTheme(new URLSearchParams(location.search).get('theme')||store.get('theme','midnight'));
 
 // Spotify playlist: real player on the live site, link card in previews
 (()=>{const el=document.getElementById('spEmbed');if(!el)return;
