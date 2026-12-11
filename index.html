@@ -89,12 +89,19 @@
 </section>
 
 <section class="band" id="cool">
-  <div class="head"><div><div class="eyebrow" style="--c:var(--peri)">Cool Stuff</div><h2>Things I build, fly and explore.</h2></div><p>Pick a corner. The full page has my Top 8, music, movies and more.</p><a class="btn pri" href="cool.html" style="margin-top:16px;justify-self:start">Open my Cool Stuff page <span>→</span></a></div>
-  <div class="cats">
-    <a class="cat spot rv big" href="cool.html#fly" style="--c:var(--sky)"><img src="photos/cockpit.jpg" alt="" loading="lazy"><span class="cat-in"><span class="lbl">11 photos · 1 video</span><b>Fly</b><span>Left seat, rotor days and the view from up there.</span><i>Open →</i></span></a>
-    <a class="cat spot rv" href="cool.html#build" style="--c:var(--tq)"><img src="photos/build/cam3.jpg" alt="" loading="lazy"><span class="cat-in"><span class="lbl">10 photos · time-lapse</span><b>Build</b><span>A backyard remodel, start to finish.</span><i>Open →</i></span></a>
-    <a class="cat spot rv" href="cool.html#explore" style="--c:var(--mint)"><img src="photos/redrocks.jpg" alt="" loading="lazy"><span class="cat-in"><span class="lbl">14 photos</span><b>Explore</b><span>Red rocks, coastlines and back roads.</span><i>Open →</i></span></a>
-    <a class="cat spot rv" href="riley.html" style="--c:var(--sand)"><img src="photos/riley/2729.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="cat-in"><span class="lbl">In memory</span><b>Riley</b><span>My forever co-pilot.</span><i>Open →</i></span></a>
+  <div class="head"><div><div class="eyebrow" style="--c:var(--peri)">Cool Stuff</div><h2>Things I build, fly and explore.</h2></div><p>Hover a word to look around. The full page has my Top 8, music, movies and Riley.</p><a class="btn pri" href="cool.html" style="margin-top:16px;justify-self:start">Open my Cool Stuff page <span>→</span></a></div>
+  <div class="hov rv">
+    <div class="hov-words" role="list">
+      <a role="listitem" href="cool.html#fly" class="on" data-i="0" style="--c:var(--sky)">Fly</a>
+      <a role="listitem" href="cool.html#build" data-i="1" style="--c:var(--tq)">Build</a>
+      <a role="listitem" href="cool.html#explore" data-i="2" style="--c:var(--mint)">Explore</a>
+      <p class="hov-txt" id="hovTxt" aria-live="polite">Left seat, rotor days and the view from up there.</p>
+    </div>
+    <div class="hov-ph" aria-hidden="true">
+      <img src="photos/cockpit.jpg" alt="" class="on" data-t="Left seat, rotor days and the view from up there.">
+      <img src="photos/build/cam3.jpg" alt="" loading="lazy" data-t="A backyard remodel, start to finish. The time-lapse is on Cool Stuff.">
+      <img src="photos/redrocks.jpg" alt="" loading="lazy" data-t="Red rocks, coastlines and back roads.">
+    </div>
   </div>
 </section>
 
@@ -217,6 +224,14 @@ $('#mapOpen').addEventListener('click',()=>{dlg.showModal();dlg.classList.add('o
 $('#mapClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>dlg.classList.remove('open'));
+
+// Cool Stuff preview: hover or focus a word to swap the photo; cycles on its own until someone points at it
+{const ws=$$('.hov-words a'),ims=$$('.hov-ph img'),txt=$('#hovTxt');let cur=0,auto=null;
+ const pick=i=>{cur=i;ws.forEach((w,k)=>w.classList.toggle('on',k===i));ims.forEach((m,k)=>m.classList.toggle('on',k===i));txt.textContent=ims[i].dataset.t};
+ ws.forEach((w,i)=>{w.addEventListener('mouseenter',()=>{stop();pick(i)});w.addEventListener('focus',()=>{stop();pick(i)})});
+ const stop=()=>{clearInterval(auto);auto=null};
+ if(!reduce)auto=setInterval(()=>pick((cur+1)%ws.length),4500);
+ $('.hov').addEventListener('mouseenter',stop);}
 
 // Right now: what's on repeat (Last.fm) and Phoenix weather (Open-Meteo)
 {const LF='https://ws.audioscrobbler.com/2.0/?format=json&api_key=1312fdb82003af160a4366c4aca7ed94&user=Nateshizel&method=';
