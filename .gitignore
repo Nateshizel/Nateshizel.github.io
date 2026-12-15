@@ -5,3 +5,6 @@ _site/
 .bundle/
 vendor/
 Gemfile.lock
+
+# Personal Claude notes (not shared)
+CLAUDE.local.md
